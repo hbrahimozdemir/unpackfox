@@ -11,7 +11,7 @@ UnpackFox brings the familiar layout of classic Windows archivers to the Mac: a 
 buttons, an address bar, a file list with columns and a status bar. You browse inside archives just
 like folders. If you are coming from WinRAR, you will feel at home.
 
-> UnpackFox was called **Kesto** before version 1.2.1. Old links to the project redirect here.
+> UnpackFox was called **Kesto** before version 1.2.0. Old links to the project redirect here.
 
 <p align="center"><img src="docs/screenshots/unpackfox-en.gif" width="760" alt="UnpackFox: browsing a RAR archive, the Wizard and Settings"></p>
 
