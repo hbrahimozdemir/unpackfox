@@ -218,7 +218,13 @@ final class BrowserModel: ObservableObject {
         }
     }
 
+    /// Aynı çift tıklama hem hücreden hem tablodan gelebilir: ikincisi yok sayılır.
+    private var lastActivation: (id: String, time: Date)?
+
     func activate(_ item: Item) {
+        let now = Date()
+        if let last = lastActivation, last.id == item.id, now.timeIntervalSince(last.time) < 0.5 { return }
+        lastActivation = (item.id, now)
         if item.isParent { goUp(); return }
         switch location {
         case .folder:
