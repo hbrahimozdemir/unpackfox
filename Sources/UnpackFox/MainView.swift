@@ -309,9 +309,6 @@ struct FileTable: View {
                         .lineLimit(1).truncationMode(.middle)
                     Spacer(minLength: 0)
                 }
-                .contentShape(Rectangle())
-                // Finder'a sürükle: arşivdeki öğe sürükleme başlarken geçici klasöre çıkartılır
-                .onDrag { model.dragProvider(for: item) ?? NSItemProvider() }
             }
             .width(min: 180, ideal: 340)
 
@@ -334,7 +331,13 @@ struct FileTable: View {
             .width(min: 110, ideal: 140)
         } rows: {
             ForEach(model.items) { item in
-                TableRow(item)
+                // Finder'a sürükle: sürükleme satırın kendisinden başlar, böylece ad sütununda
+                // tıklama/çift tıklama (seçme, klasöre girme) bozulmaz.
+                if item.isParent {
+                    TableRow(item)
+                } else {
+                    TableRow(item).itemProvider { model.dragProvider(for: item) }
+                }
             }
         }
         .contextMenu(forSelectionType: Item.ID.self) { ids in
