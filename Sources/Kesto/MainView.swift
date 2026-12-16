@@ -3,8 +3,13 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct MainView: View {
-    @StateObject private var model = BrowserModel()
+    @StateObject private var model: BrowserModel
     @EnvironmentObject private var router: OpenRouter
+
+    /// `model` yalnızca önizleme/ekran görüntüsü üretimi içindir; uygulama kendi modelini oluşturur.
+    init(model: BrowserModel? = nil) {
+        _model = StateObject(wrappedValue: model ?? BrowserModel())
+    }
     @AppStorage(AppLanguage.defaultsKey) private var language = ""
     @AppStorage(LegacyEncoding.defaultsKey) private var zipEncoding = ""
 

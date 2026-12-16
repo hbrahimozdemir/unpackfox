@@ -12,6 +12,16 @@ Kesto, Windows'taki klasik arşiv programlarının alışık olduğunuz düzenin
 büyük düğmeli komut şeridi, adres çubuğu, sütunlu dosya listesi ve durum çubuğu.
 Arşivlerin içinde klasör gezer gibi dolaşırsınız.
 
+
+<p align="center"><img src="docs/screenshots/kesto-tr.gif" width="760" alt="Kesto: RAR arşivinde gezinme, Sihirbaz ve Ayarlar"></p>
+
+<table>
+<tr><td><img src="docs/screenshots/tr-2-archive.png" alt="RAR arşivinin içinde gezinme"></td>
+<td><img src="docs/screenshots/tr-3-wizard.png" alt="Sihirbaz: arşiv adıyla klasöre Masaüstü'ne çıkartma"></td></tr>
+<tr><td align="center"><sub>RAR arşivinin içinde klasör gibi gezinin</sub></td>
+<td align="center"><sub>Sihirbaz: varsayılan hedef Masaüstü, tek tıkla çıkartma</sub></td></tr>
+</table>
+
 ## Özellikler
 
 - **Açma / çıkartma:** RAR (RAR4 ve RAR5), ZIP, 7Z, TAR, TAR.GZ, TAR.XZ, TAR.BZ2, CAB, ISO, LZH, CPIO, XAR…

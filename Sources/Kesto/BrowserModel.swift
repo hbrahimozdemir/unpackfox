@@ -134,11 +134,16 @@ final class BrowserModel: ObservableObject {
         }
     }
 
+    /// Yalnızca ekran görüntüsü üretimi için: gösterilen yolu kısaltır.
+    nonisolated(unsafe) static var pathDisplayRewrite: ((String) -> String)?
+
     var pathDisplay: String {
+        let path: String
         switch location {
-        case .folder(let u): return u.path
-        case .archive(let u, let p): return p.isEmpty ? u.path : u.path + "/" + p
+        case .folder(let u): path = u.path
+        case .archive(let u, let p): path = p.isEmpty ? u.path : u.path + "/" + p
         }
+        return Self.pathDisplayRewrite?(path) ?? path
     }
 
     var selectedItems: [Item] { items.filter { selection.contains($0.id) && !$0.isParent } }

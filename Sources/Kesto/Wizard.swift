@@ -250,7 +250,7 @@ struct WizardSheet: View {
         HStack(spacing: 8) {
             if let url {
                 Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable().frame(width: 20, height: 20)
-                Text(url.path).lineLimit(1).truncationMode(.middle)
+                Text((url.path as NSString).abbreviatingWithTildeInPath).lineLimit(1).truncationMode(.middle)
             } else {
                 Text(placeholder).foregroundStyle(.secondary)
             }

@@ -12,6 +12,15 @@ Kesto brings the familiar layout of classic Windows archivers to the Mac: a comm
 buttons, an address bar, a file list with columns and a status bar. You browse inside archives just
 like folders. If you are coming from WinRAR, you will feel at home.
 
+<p align="center"><img src="docs/screenshots/kesto-en.gif" width="760" alt="Kesto: browsing a RAR archive, the Wizard and Settings"></p>
+
+<table>
+<tr><td><img src="docs/screenshots/en-2-archive.png" alt="Browsing inside a RAR archive"></td>
+<td><img src="docs/screenshots/en-3-wizard.png" alt="Wizard: extract to the Desktop into a folder named after the archive"></td></tr>
+<tr><td align="center"><sub>Browse inside a RAR archive like a folder</sub></td>
+<td align="center"><sub>Wizard: Desktop by default, one click to extract</sub></td></tr>
+</table>
+
 ## Features
 
 - **Open and extract:** RAR (RAR4 and RAR5), ZIP, 7Z, TAR, TAR.GZ, TAR.XZ, TAR.BZ2, CAB, ISO, LZH, CPIO, XAR…

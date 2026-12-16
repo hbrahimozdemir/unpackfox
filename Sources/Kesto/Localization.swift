@@ -38,8 +38,14 @@ enum AppLanguage {
         return Bundle.preferredLocalizations(from: supported, forPreferences: Locale.preferredLanguages).first ?? "en"
     }
 
+    /// Testlerde (uygulama paketi dışında) çevirilerin okunacağı klasör, ör. proje/Resources.
+    nonisolated(unsafe) static var resourcesDirectory: URL?
+
     static var bundle: Bundle {
         let sel = selected
+        if !sel.isEmpty, let dir = resourcesDirectory, let b = Bundle(path: dir.appendingPathComponent("\(sel).lproj").path) {
+            return b
+        }
         guard !sel.isEmpty,
               let path = Bundle.main.path(forResource: sel, ofType: "lproj"),
               let b = Bundle(path: path) else { return .main }
