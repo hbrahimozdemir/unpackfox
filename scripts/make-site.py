@@ -16,7 +16,7 @@ T = {
         lang="en", path="", other="tr/", other_label="Türkçe",
         title="UnpackFox — Free RAR Extractor for Mac (WinRAR alternative)",
         desc="UnpackFox is a free, open-source RAR, ZIP and 7Z extractor for macOS with a classic "
-             "WinRAR-style interface, a step-by-step wizard and 28 languages. No ads, no tracking.",
+             "archiver interface, a step-by-step wizard and 28 languages. A free alternative to WinRAR. No ads, no tracking.",
         h1="Open RAR files on your Mac",
         lead="UnpackFox is a free, open-source archive manager for macOS. Extract RAR, ZIP and 7Z, "
              "create ZIP and 7Z, and browse inside archives like folders — with the classic layout "
@@ -51,13 +51,13 @@ T = {
              "UnpackFox is not notarized by Apple yet. Right-click UnpackFox in Applications and choose Open, then confirm once."),
         ],
         footer="UnpackFox is free and open-source software (MIT). RAR and WinRAR are trademarks of their respective owners; "
-               "UnpackFox is not affiliated with them.",
+               "UnpackFox is not affiliated with or endorsed by them. Mac and macOS are trademarks of Apple Inc.",
     ),
     "tr": dict(
         lang="tr", path="tr/", other="../", other_label="English",
         title="UnpackFox — Mac için ücretsiz RAR açıcı (WinRAR alternatifi)",
-        desc="UnpackFox, Mac için ücretsiz ve açık kaynak RAR, ZIP ve 7Z açıcıdır. WinRAR'a benzer klasik "
-             "arayüz, adım adım sihirbaz ve 28 dil. Reklam yok, veri toplamaz.",
+        desc="UnpackFox, Mac için ücretsiz ve açık kaynak RAR, ZIP ve 7Z açıcıdır. Klasik arşiv arayüzü, "
+             "adım adım sihirbaz ve 28 dil. WinRAR'a ücretsiz bir alternatif. Reklam yok, veri toplamaz.",
         h1="Mac'te RAR dosyalarını açın",
         lead="UnpackFox, macOS için ücretsiz ve açık kaynak bir arşiv yöneticisidir. RAR, ZIP ve 7Z açar; "
              "ZIP ve 7Z oluşturur; arşivlerin içinde klasör gezer gibi dolaşırsınız — WinRAR'dan "
@@ -92,7 +92,7 @@ T = {
              "UnpackFox henüz Apple onaylı (notarized) değil. Uygulamalar klasöründe UnpackFox'a sağ tıklayıp Aç deyin ve bir kez onaylayın."),
         ],
         footer="UnpackFox ücretsiz ve açık kaynak bir yazılımdır (MIT). RAR ve WinRAR, sahiplerinin ticari markalarıdır; "
-               "UnpackFox onlarla bağlantılı değildir.",
+               "UnpackFox onlarla bağlantılı değildir ve onlar tarafından desteklenmez. Mac ve macOS, Apple Inc.'in ticari markalarıdır.",
     ),
 }
 
