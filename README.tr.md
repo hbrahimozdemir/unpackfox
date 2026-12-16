@@ -168,14 +168,7 @@ Resources/
 Tests/             motor, RAR4/RAR5, çok parçalı ve güvenlik testleri
 ```
 
-## Yol haritası
-
-- [x] Finder sağ tık menüsü (Servisler / Hızlı İşlemler)
-- [x] Finder'da arşiv içeriği için Quick Look önizlemesi
-- [x] Şifreleri Anahtar Zinciri'nde saklama
-- [x] Arşivden Finder'a sürükleyerek çıkartma
-- [x] Çok parçalı arşiv oluşturma (bölme)
-- [ ] Apple onaylı (notarized) sürüm (Apple Developer hesabı gerektirir)
+## Katkıda bulunma
 
 Katkılarınızı bekliyoruz — issue açabilir ya da pull request gönderebilirsiniz.
 

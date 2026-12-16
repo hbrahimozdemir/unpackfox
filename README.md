@@ -166,14 +166,7 @@ Resources/
 Tests/             engine, RAR4/RAR5, multi-part and security tests
 ```
 
-## Roadmap
-
-- [x] Finder right-click menu (Services / Quick Actions)
-- [x] Quick Look preview of archive contents in Finder
-- [x] Saving passwords in the Keychain
-- [x] Dragging files out of an archive into Finder
-- [x] Creating split (multi-part) archives
-- [ ] Notarized builds (requires an Apple Developer account)
+## Contributing
 
 Contributions are welcome — open an issue or send a pull request.
 
