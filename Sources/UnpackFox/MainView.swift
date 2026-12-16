@@ -163,7 +163,7 @@ struct WizardButton: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 3) {
-                WizardIcon(size: 34)
+                WizardIcon(size: 36)
                 Text(L("Sihirbaz"))
                     .font(.system(size: 12, weight: .semibold))
                     .lineLimit(1)
