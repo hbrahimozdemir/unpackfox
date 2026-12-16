@@ -1,4 +1,5 @@
 import AppKit
+import OSLog
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -855,31 +856,47 @@ final class BrowserModel: ObservableObject {
         guard !item.isParent else { return nil }
         switch location {
         case .folder:
-            return item.fileURL.flatMap { NSItemProvider(contentsOf: $0) }
+            // Finder dosya adresini (public.file-url) bekler; NSURL bunu verir.
+            return item.fileURL.map(Self.fileDragProvider)
         case .archive(let url, let inner):
-            let pw = knownPassword(url)
-            let provider = NSItemProvider()
-            provider.suggestedName = item.name
-            let type: UTType = item.isDirectory ? .folder
-                : (UTType(filenameExtension: (item.name as NSString).pathExtension) ?? .data)
-            provider.registerFileRepresentation(forTypeIdentifier: type.identifier, fileOptions: [],
-                                                visibility: .all) { done in
-                let progress = Progress(totalUnitCount: 1)
-                DispatchQueue.global(qos: .userInitiated).async {
-                    do {
-                        let file = try Self.extractForDrag(archive: url, id: item.id, name: item.name,
-                                                           inner: inner, password: pw)
-                        done(file, false, nil)
-                    } catch {
-                        done(nil, false, error)
-                    }
-                    progress.completedUnitCount = 1
-                }
-                return progress
+            // WinRAR gibi: sürükleme başlarken öğe geçici klasöre çıkartılır ve Finder'a gerçek bir
+            // dosya olarak verilir. (Bırakınca çıkartma sözü — file promise — SwiftUI tablosunda
+            // Finder'a ulaşmıyor.) Finder dosyayı bırakılan yere taşır ya da kopyalar.
+            // SwiftUI bu kapanışı tek sürüklemede birkaç kez çağırabilir: aynı öğe yeniden çıkartılmasın.
+            let key = url.path + "\u{0}" + item.id
+            if let cached = dragCache[key], FileManager.default.fileExists(atPath: cached.path) {
+                return Self.fileDragProvider(cached)
             }
-            return provider
+            Self.dragLog.notice("drag start: \(item.name, privacy: .public)")
+            do {
+                let file = try Self.extractForDrag(archive: url, id: item.id, name: item.name,
+                                                   inner: inner, password: knownPassword(url))
+                dragCache[key] = file
+                Self.dragLog.notice("drag ready: \(file.lastPathComponent, privacy: .public)")
+                return Self.fileDragProvider(file)
+            } catch {
+                Self.dragLog.error("drag failed: \(error.localizedDescription, privacy: .public)")
+                if handlePasswordError(error, archive: url, retry: {}) { return nil }
+                show(error)
+                return nil
+            }
         }
     }
+
+    static let dragLog = Logger(subsystem: "io.github.kesto-app.Kesto", category: "drag")
+
+    /// Finder'ın dosya olarak kabul ettiği tür "public.file-url"dir. NSItemProvider(object: NSURL)
+    /// SwiftUI'de yalnızca "public.url" olarak gidiyor ve Finder bırakılanı yok sayıyor.
+    nonisolated static func fileDragProvider(_ url: URL) -> NSItemProvider {
+        let provider = NSItemProvider()
+        provider.suggestedName = url.lastPathComponent
+        provider.registerDataRepresentation(forTypeIdentifier: UTType.fileURL.identifier, visibility: .all) { done in
+            done(url.absoluteURL.dataRepresentation, nil)
+            return nil
+        }
+        return provider
+    }
+    private var dragCache: [String: URL] = [:]
 
     nonisolated static func extractForDrag(archive: URL, id: String, name: String, inner: String,
                                            password: String?) throws -> URL {

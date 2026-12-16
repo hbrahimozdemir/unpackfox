@@ -344,6 +344,33 @@ struct FileTable: View {
             return .handled
         }
         .onDeleteCommand { model.deleteCommand() }
+        .background(ExternalDragEnabler())
+    }
+}
+
+/// SwiftUI Table'ın altındaki NSTableView, varsayılan olarak yalnızca uygulama içine
+/// sürüklemeye izin verir; Finder'a bırakılan öğe yok sayılır. Uygulama dışına da kopyalamayı açar.
+struct ExternalDragEnabler: NSViewRepresentable {
+    final class Probe: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            DispatchQueue.main.async { [weak self] in self?.enable() }
+        }
+        func enable() {
+            guard let root = window?.contentView else { return }
+            func visit(_ v: NSView) {
+                if let table = v as? NSTableView {
+                    table.setDraggingSourceOperationMask(.copy, forLocal: false)
+                }
+                v.subviews.forEach(visit)
+            }
+            visit(root)
+        }
+    }
+    func makeNSView(context: Context) -> Probe { Probe() }
+    func updateNSView(_ view: Probe, context: Context) {
+        // Tablo yeniden oluşturulmuş olabilir (ör. klasör/arşiv değişince)
+        DispatchQueue.main.async { view.enable() }
     }
 }
 
