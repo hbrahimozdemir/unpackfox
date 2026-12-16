@@ -1,212 +1,187 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Kesto ikonu"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Kesto icon"></p>
 
 <h1 align="center">Kesto</h1>
-<p align="center"><b>Mac için ücretsiz RAR, ZIP ve 7Z açıcı — açık kaynak, klasik görünümlü arşiv yöneticisi</b><br>
-<i>Kesto</i>, Esperanto dilinde "sandık, kutu" demektir.<br>
-RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO ve daha fazlası<br><br>
-<a href="../../releases/latest"><b>⬇︎ Son sürümü indir</b></a> · <a href="#english">English</a></p>
+<p align="center"><b>Free RAR, ZIP and 7Z extractor for Mac — an open-source, classic-style archive manager</b><br>
+<i>Kesto</i> means "box, chest" in Esperanto.<br>
+RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO and more<br><br>
+<a href="../../releases/latest"><b>⬇︎ Download the latest release</b></a> · <a href="README.tr.md">Türkçe</a></p>
 
 ---
 
-Kesto, Windows'taki klasik arşiv programlarının alışık olduğunuz düzenini Mac'e getirir:
-büyük düğmeli komut şeridi, adres çubuğu, sütunlu dosya listesi ve durum çubuğu.
-Arşivlerin içinde klasör gezer gibi dolaşırsınız.
+Kesto brings the familiar layout of classic Windows archivers to the Mac: a command strip with big
+buttons, an address bar, a file list with columns and a status bar. You browse inside archives just
+like folders. If you are coming from WinRAR, you will feel at home.
 
-## Özellikler
+## Features
 
-- **Açma / çıkartma:** RAR (RAR4 ve RAR5), ZIP, 7Z, TAR, TAR.GZ, TAR.XZ, TAR.BZ2, CAB, ISO, LZH, CPIO, XAR…
-- **Arşiv oluşturma:** ZIP, 7Z, TAR.GZ, TAR.XZ, TAR.BZ2, TAR — 6 sıkıştırma seviyesi
-- **Şifreli ZIP** oluşturma (AES-256) ve şifreli ZIP / 7Z açma
-- **Mevcut arşive ekleme ve arşivden silme** (ZIP, 7Z, TAR ailesi)
-- **Test Et:** arşivdeki tüm dosyaları CRC/bütünlük hatalarına karşı denetler
-- **Klasöre Çıkart:** tek tıkla arşivin yanına, arşiv adıyla bir klasöre çıkartma
-  (sağ tık menüsünde ayrıca doğrudan **Buraya Çıkart**)
-- **Sihirbaz:** yeni başlayanlar için adım adım çıkartma, arşiv oluşturma ve arşive ekleme;
-  hedef varsayılan olarak Masaüstü, dosyalar arşiv adlı klasöre açılır
-- **Çok parçalı RAR:** `ad.part1.rar, ad.part2.rar…` ve `ad.rar, ad.r00, ad.r01…` arşivleri tek seferde açılır
-- Büyük arşivlerde hızlı: arşiv iki kez okunmaz, tek dosya görüntülerken gerisi okunmaz
-- **27 dil:** dünyada en çok konuşulan 21 dil ve Türk dilleri (aşağıya bakın); sistem diline göre
-  otomatik seçilir, **Ayarlar**'dan uygulama içinde değiştirilebilir
-- **Ayarlar:** dil, varsayılan çıkartma hedefi (Masaüstü / arşivin klasörü), arşiv adlı klasör,
-  varsayılan arşiv biçimi ve sıkıştırma seviyesi
-- Arşiv içindeki dosyaya çift tıklayınca doğrudan açma
-- Sürükle-bırak: dosyaları pencereye bırakın → arşivleyin; arşivi bırakın → açılsın
-- **Türkçe dosya adı desteği:** Windows'ta oluşturulmuş (CP857) ZIP'lerdeki ş, ğ, ı, İ… doğru görünür;
-  oluşturulan arşivlerde adlar Windows'ta da düzgün görünecek şekilde (NFC) yazılır
-- `.DS_Store` / `._*` gibi macOS çöplerini arşive koymama seçeneği
-- **Güvenli çıkartma:** `../`, sembolik bağlantı ve hard link saldırılarına karşı korumalı;
-  internetten indirilen arşivlerden çıkan dosyalar macOS karantina işaretini taşır, yani içinden
-  çıkan uygulamalar Gatekeeper denetiminden geçer. Arşivden çalıştırılabilir dosya açarken uyarır.
-- **Finder sağ tık menüsü:** dosyalara sağ tıklayın → Hızlı İşlemler / Servisler →
-  *Kesto: Buraya Çıkart*, *Kesto: Klasöre Çıkart*, *Kesto: Sıkıştır*
-- **Akıllı çıkartma:** arşivde zaten tek bir klasör varsa iç içe `proje/proje` oluşturmaz
-- İsteğe bağlı: başarıyla çıkartılan arşivi (tüm parçalarıyla) çöp sepetine taşıma
-- **Eski ZIP dosya adları:** Kiril (CP866), Japonca, Çince, Korece, Arapça… kodlamaları; Ayarlar'dan seçilir
-- **Varsayılan uygulama yap** düğmesi (Ayarlar → Finder) ve Dock simgesinde ilerleme yüzdesi
-- Apple Silicon ve Intel için evrensel (Universal) uygulama, harici bağımlılık yok
+- **Open and extract:** RAR (RAR4 and RAR5), ZIP, 7Z, TAR, TAR.GZ, TAR.XZ, TAR.BZ2, CAB, ISO, LZH, CPIO, XAR…
+- **Create archives:** ZIP, 7Z, TAR.GZ, TAR.XZ, TAR.BZ2, TAR — 6 compression levels
+- **Encrypted ZIP** creation (AES-256) and opening encrypted ZIP / 7Z
+- **Add to and delete from existing archives** (ZIP, 7Z, TAR family)
+- **Test:** checks every file in an archive for CRC / integrity errors
+- **Extract to Folder:** one click extracts next to the archive into a folder named after it
+  (plus **Extract Here** for extracting directly)
+- **Wizard:** step-by-step extracting, creating and adding for beginners; the destination defaults
+  to the Desktop and files go into a folder named after the archive
+- **Multi-part RAR:** `name.part1.rar, name.part2.rar…` and `name.rar, name.r00, name.r01…` open in one go,
+  whichever part you click
+- Fast on large archives: the archive is read only once, and viewing a single file stops early
+- **27 languages:** the 21 most spoken languages plus Turkic languages (see below); chosen from the
+  system language automatically and changeable in **Settings**
+- **Settings:** language, default extraction destination (Desktop / archive's folder), named folder,
+  default archive format and compression level
+- Double-click a file inside an archive to open it
+- Drag and drop: drop files on the window to archive them; drop an archive to open it
+- **Finder right-click menu:** right-click files → Quick Actions / Services →
+  *Kesto: Extract Here*, *Kesto: Extract to Folder*, *Kesto: Compress*
+- **Smart extract:** no nested `project/project` folder when the archive already has a single top folder
+- Optional: move a successfully extracted archive (all of its parts) to the Trash
+- **Old ZIP file names:** Turkish (CP857), Cyrillic (CP866), Japanese, Chinese, Korean, Arabic… encodings,
+  selectable in Settings; new archives store names in a form that also looks right on Windows (NFC)
+- Option to keep macOS junk such as `.DS_Store` / `._*` out of archives
+- **Safe extraction:** protected against `../`, symbolic-link and hard-link attacks; files extracted from
+  downloaded archives keep the macOS quarantine flag, so apps inside still go through Gatekeeper; warns
+  before opening executables from an archive; zip-bomb, file-count and disk-space limits
+- **Make Default** button (Settings → Finder) and progress percentage on the Dock icon
+- Universal app for Apple Silicon and Intel, no third-party dependencies, no ads, no tracking
 
-> **RAR oluşturma hakkında:** RAR biçimi RARLAB'e aittir ve RAR arşivi *oluşturmak* yalnızca
-> lisanslı `rar` aracıyla mümkündür. Kesto RAR arşivlerini **açar ve çıkartır**, ancak RAR oluşturmaz.
-> Yeni arşivler için 7Z (en iyi sıkıştırma) ya da ZIP (en geniş uyumluluk) önerilir.
+> **About creating RAR files:** the RAR format belongs to RARLAB, and *creating* RAR archives is only
+> possible with their licensed `rar` tool. Kesto **opens and extracts** RAR archives but does not create
+> them. For new archives, 7Z (best compression) or ZIP (widest compatibility) is recommended.
 
-## Kurulum
+## Installation
 
-1. [Releases](../../releases) sayfasından son `Kesto-x.y.z.dmg` dosyasını indirin.
-2. DMG'yi açın, **Kesto**'yu **Uygulamalar** klasörüne sürükleyin.
-3. İlk açılışta: uygulama Apple tarafından imzalanmadığı için macOS uyarı verebilir.
-   **Sistem Ayarları → Gizlilik ve Güvenlik → "Yine de Aç"** deyin ya da Terminal'de:
+1. Download the latest `Kesto-x.y.z.dmg` from the [Releases](../../releases) page.
+2. Open the DMG and drag **Kesto** into **Applications**.
+3. On first launch macOS may warn you, because the app is not notarized by Apple.
+   Go to **System Settings → Privacy & Security → "Open Anyway"**, or run in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Kesto.app
    ```
 
-Arşiv dosyalarına sağ tıklayıp **Birlikte Aç → Kesto** diyebilirsiniz. Varsayılan yapmak için:
-dosyaya sağ tık → **Bilgi Al → Birlikte aç: Kesto → Tümünü Değiştir**.
+You can right-click archives and choose **Open With → Kesto**. To make it the default: right-click
+a file → **Get Info → Open with: Kesto → Change All**, or use **Settings → Finder → Make Default**.
 
-## Sık sorulan sorular
+## FAQ
 
-**Mac'te RAR dosyası nasıl açılır?**
-Kesto'yu kurun, `.rar` dosyasına çift tıklayın (ya da sağ tık → **Birlikte Aç → Kesto**). İçeriği
-klasör gibi gezebilir, **Buraya Çıkart** ya da **Klasöre Çıkart** ile tek tıkla açabilirsiniz.
-Finder'da sağ tık → **Hızlı İşlemler → Kesto: Buraya Çıkart** da çalışır.
+**How do I open a RAR file on a Mac?**
+Install Kesto and double-click the `.rar` file (or right-click → **Open With → Kesto**). Browse its
+contents like a folder, then use **Extract Here** or **Extract to Folder**. Right-clicking in Finder →
+**Quick Actions → Kesto: Extract Here** works too.
 
-**WinRAR'ın Mac sürümü var mı? Kesto WinRAR alternatifi mi?**
-WinRAR'ın grafik arayüzlü bir Mac sürümü yoktur. Kesto, WinRAR'a alışkın kullanıcılar için
-benzer düzende (komut şeridi, adres çubuğu, dosya listesi, sihirbaz) **ücretsiz bir alternatiftir**.
-Kesto, RARLAB ya da WinRAR ile bağlantılı değildir.
+**Is there WinRAR for Mac? Is Kesto a WinRAR alternative?**
+WinRAR has no graphical Mac version. Kesto is a **free WinRAR alternative for Mac** with a similar
+layout (command strip, address bar, file list, wizard). Kesto is not affiliated with RARLAB or WinRAR.
 
-**Çok parçalı (part1.rar, part2.rar) arşivleri açabilir mi?**
-Evet. `ad.part1.rar, ad.part2.rar…` ve `ad.rar, ad.r00, ad.r01…` arşivleri, hangi parçaya
-tıklarsanız tıklayın tek seferde açılır.
+**Can it open multi-part archives (part1.rar, part2.rar)?**
+Yes. `name.part1.rar, name.part2.rar…` and `name.rar, name.r00, name.r01…` archives open in one go,
+whichever part you click.
 
-**Şifreli RAR açılabilir mi?**
-Şifreli ZIP ve 7Z açılabilir. Şifreli RAR, kullanılan libarchive kitaplığı tarafından henüz
-desteklenmiyor.
+**Can it open password-protected RAR files?**
+Encrypted ZIP and 7Z archives are supported. Encrypted RAR is not yet supported by libarchive, the
+library Kesto uses.
 
-**Kesto RAR oluşturabilir mi?**
-Hayır. RAR biçimiyle arşiv oluşturmak yalnızca RARLAB'in lisanslı aracıyla mümkündür.
-Kesto ZIP, 7Z ve TAR.GZ/XZ/BZ2 oluşturur.
+**Can Kesto create RAR files?**
+No. Creating RAR archives requires RARLAB's licensed tool. Kesto creates ZIP, 7Z and TAR.GZ/XZ/BZ2.
 
-**Ücretsiz mi? Reklam var mı?**
-Tamamen ücretsiz, reklamsız ve açık kaynaklıdır (MIT lisansı). İnternete bağlanmaz, veri toplamaz.
+**Is it free? Are there ads?**
+Completely free, ad-free and open source (MIT license). It never connects to the internet and
+collects no data.
 
-**Hangi macOS sürümlerinde çalışır?**
-macOS 14 Sonoma ve sonrası; Apple Silicon (M1, M2, M3, M4…) ve Intel Mac'lerde.
+**Which macOS versions are supported?**
+macOS 14 Sonoma and later, on Apple Silicon (M1, M2, M3, M4…) and Intel Macs.
 
-## Kısayollar
+## Keyboard shortcuts
 
-| Kısayol | Komut |
+| Shortcut | Command |
 |---|---|
-| ⌘O | Arşiv aç |
-| ⌥⌘A | Arşive ekle |
-| ⌥⌘E | Çıkart… |
-| ⌥⌘X | Buraya çıkart (doğrudan) |
-| ⇧⌥⌘X | Arşiv adlı klasöre çıkart (Klasöre Çıkart düğmesi) |
-| ⌥⌘Z | Sihirbaz |
-| ⌘, | Ayarlar |
-| ⌥⌘K | Test et |
-| ⌘I | Bilgi |
-| ⌘↑ | Üst klasör |
-| ↩ / çift tık | Aç / içine gir |
-| ⌫ | Sil |
+| ⌘O | Open archive |
+| ⌥⌘A | Add to archive |
+| ⌥⌘E | Extract… |
+| ⌥⌘X | Extract Here |
+| ⇧⌥⌘X | Extract to Folder (named after the archive) |
+| ⌥⌘Z | Wizard |
+| ⌘, | Settings |
+| ⌥⌘K | Test |
+| ⌘I | Info |
+| ⌘↑ | Parent folder |
+| ↩ / double-click | Open / enter |
+| ⌫ | Delete |
 
-## Kaynaktan derleme
+## Building from source
 
-Gereksinimler: macOS 14+, Xcode 15+ (ya da Command Line Tools).
+Requirements: macOS 14+, Xcode 15+ (or the Command Line Tools).
 
 ```bash
 git clone https://github.com/hbrahimozdemir/Kesto.git
 cd Kesto
-./scripts/build-app.sh 1.0.0 --dmg   # build/Kesto.app ve build/Kesto-1.0.0.dmg
-swift test                           # motor testleri
+./scripts/build-app.sh 1.0.0 --dmg   # build/Kesto.app and build/Kesto-1.0.0.dmg
+swift test                           # engine and security tests
 ```
 
-Geliştirirken hızlı çalıştırma: `swift run`
+For quick runs while developing: `swift run`
 
-## Nasıl çalışır?
+## How it works
 
-Kesto, macOS'in içinde zaten bulunan **libarchive** kütüphanesini (BSD lisanslı) doğrudan kullanır;
-arayüz SwiftUI ile yazılmıştır. Harici bir program ya da indirilmesi gereken bileşen yoktur.
+Kesto uses the **libarchive** library (BSD license) that already ships with macOS; the interface is
+written in SwiftUI. There is no external program or component to download.
 
 ```
 Sources/
-  CArchive/        libarchive için C köprüsü (başlık bildirimleri)
+  CArchive/        C bridge for libarchive (header declarations)
   Kesto/
-    ArchiveEngine.swift   listeleme, çıkartma, test, oluşturma, ekleme/silme
-    BrowserModel.swift    gezinme, seçim, komutlar
-    MainView.swift        komut şeridi, adres çubuğu, liste, durum çubuğu
-    Sheets.swift          Ekle / Çıkart / Şifre / İlerleme / Bilgi pencereleri
-    Wizard.swift          adım adım Sihirbaz
-    Localization.swift    L("…") çeviri yardımcısı, uygulama içi dil seçimi
-    SettingsView.swift    Ayarlar penceresi
-    KestoApp.swift         uygulama girişi ve menüler
+    ArchiveEngine.swift   listing, extracting, testing, creating, adding/deleting
+    BrowserModel.swift    navigation, selection, commands
+    MainView.swift        command strip, address bar, list, status bar
+    Sheets.swift          Add / Extract / Password / Progress / Info sheets
+    Wizard.swift          step-by-step Wizard
+    Localization.swift    L("…") translation helper, in-app language choice
+    SettingsView.swift    Settings window
+    LegacyEncoding.swift  legacy ZIP file-name encodings
+    KestoApp.swift        app entry, menus, Finder services
 scripts/
-  build-app.sh     .app + DMG oluşturma
-  make-icon.swift  ikonu kodla çizer
-  check-strings.py eksik çevirileri denetler
+  build-app.sh      builds the .app and DMG
+  check-strings.py  checks for missing translations
+  make-icon.swift   fallback icon drawing (if AppIcon.png is missing)
+  publish-github.sh GitHub repository settings
 Resources/
-  Info.plist, en.lproj/, tr.lproj/
-Tests/             motor, RAR4/RAR5, çok parçalı ve güvenlik testleri
+  Info.plist, AppIcon.png, <code>.lproj/ for 27 languages
+Tests/             engine, RAR4/RAR5, multi-part and security tests
 ```
 
-## Yol haritası
+## Roadmap
 
-- [x] Finder sağ tık menüsü (Servisler / Hızlı İşlemler)
-- [ ] Finder'da arşiv içeriği için Quick Look önizlemesi
-- [ ] Sık kullanılan şifreleri Anahtar Zinciri'nde saklama
-- [ ] Arşivden Finder'a sürükleyerek çıkartma
-- [ ] Çok parçalı arşiv oluşturma (bölme)
+- [x] Finder right-click menu (Services / Quick Actions)
+- [ ] Quick Look preview of archive contents in Finder
+- [ ] Saving frequently used passwords in the Keychain
+- [ ] Dragging files out of an archive into Finder
+- [ ] Creating split (multi-part) archives
 
-Katkılarınızı bekliyoruz — issue açabilir ya da pull request gönderebilirsiniz.
+Contributions are welcome — open an issue or send a pull request.
 
-## Diller
+## Languages
 
 English · 简体中文 · Español · हिन्दी · العربية · Português (Brasil) · বাংলা · Русский · 日本語 ·
 Deutsch · Français · Türkçe · 한국어 · Italiano · Tiếng Việt · Bahasa Indonesia · Polski ·
 Українська · فارسی · ไทย · Nederlands · Azərbaycan · Oʻzbek · Қазақ · Кыргызча · Türkmen · Татар
 
-Çeviriler yapay zekâ yardımıyla hazırlandı; ana dili bu dillerden biri olanların düzeltmelerini
-memnuniyetle kabul ediyoruz.
+Translations were made with AI assistance; corrections from native speakers are very welcome.
 
-## Yeni dil ekleme
+## Adding a language
 
-Metinlerin anahtarı Türkçe metnin kendisidir. Yeni bir dil için `Resources/en.lproj` klasörünü
-örneğin `Resources/de.lproj` olarak kopyalayın, sağ taraftaki metinleri çevirin ve
-`Resources/Info.plist` içindeki `CFBundleLocalizations` listesine ve
-`Sources/Kesto/Localization.swift` içindeki `AppLanguage.supported` listesine dil kodunu ekleyin.
-Eksik çeviri olup olmadığını denetlemek için:
+The translation keys are the Turkish source strings. For a new language, copy `Resources/en.lproj`
+to, for example, `Resources/de.lproj`, translate the right-hand side, and add the language code to
+`CFBundleLocalizations` in `Resources/Info.plist` and to `AppLanguage.supported` in
+`Sources/Kesto/Localization.swift`. To check for missing translations:
 
 ```bash
 python3 scripts/check-strings.py
 ```
 
-## Lisans
+## License
 
-[MIT](LICENSE). libarchive BSD-2-Clause lisanslıdır ve macOS ile birlikte gelir.
-"RAR" ve "WinRAR", sahiplerinin ticari markalarıdır; Kesto bu ürünlerle bağlantılı değildir.
-
----
-
-<a id="english"></a>
-### English
-
-**Kesto** (Esperanto for "box, chest") is a **free RAR, ZIP and 7Z extractor for Mac** — an open-source
-(MIT) archive manager with a classic, WinRAR-style interface (command strip, address bar, file list,
-wizard), available in 27 languages.
-
-- **Open RAR files on Mac:** RAR4 and RAR5, including multi-part `name.part1.rar` / `name.r00` archives,
-  plus ZIP, 7Z, TAR, GZ, XZ, BZ2, CAB, ISO and more
-- **Create** ZIP (with AES-256 encryption), 7Z and TAR.* archives; add to or delete from existing ones
-- **Extract Here / Extract to Folder** in one click, or from the Finder right-click menu (Quick Actions)
-- **Safe extraction:** protection against path-traversal and link attacks, Gatekeeper quarantine
-  propagation, zip-bomb and disk-space limits
-- Universal app for Apple Silicon and Intel, no third-party dependencies, no ads, no tracking
-
-**Is there WinRAR for Mac?** WinRAR has no graphical Mac version. Kesto is a free **WinRAR alternative
-for Mac** with a familiar layout. It is not affiliated with RARLAB or WinRAR, and it cannot *create* RAR
-archives (that requires RARLAB's licensed tool); it opens and extracts them.
-
-**Download:** [latest release](../../releases/latest) · **Build:** `./scripts/build-app.sh 1.0.0 --dmg`.
-The UI follows the system language and can be changed in Settings; translation fixes are welcome — see `Resources/`.
+[MIT](LICENSE). libarchive is BSD-2-Clause licensed and ships with macOS.
+"RAR" and "WinRAR" are trademarks of their respective owners; Kesto is not affiliated with them.
 
 <sub>Keywords: mac rar, rar for mac, open rar on mac, unrar mac, winrar mac, winrar alternative mac,
 rar extractor, 7z mac, zip mac, archive utility, macOS archiver, RAR açma, Mac RAR açıcı.</sub>
