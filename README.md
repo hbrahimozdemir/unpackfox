@@ -35,7 +35,7 @@ like folders. If you are coming from WinRAR, you will feel at home.
 - **Multi-part RAR:** `name.part1.rar, name.part2.rar…` and `name.rar, name.r00, name.r01…` open in one go,
   whichever part you click
 - Fast on large archives: the archive is read only once, and viewing a single file stops early
-- **27 languages:** the 21 most spoken languages plus Turkic languages (see below); chosen from the
+- **28 languages:** the 21 most spoken languages, Traditional Chinese and Turkic languages (see below); chosen from the
   system language automatically and changeable in **Settings**
 - **Settings:** language, default extraction destination (Desktop / archive's folder), named folder,
   default archive format and compression level
@@ -154,7 +154,7 @@ scripts/
   make-icon.swift   fallback icon drawing (if AppIcon.png is missing)
   publish-github.sh GitHub repository settings
 Resources/
-  Info.plist, AppIcon.png, <code>.lproj/ for 27 languages
+  Info.plist, AppIcon.png, <code>.lproj/ for 28 languages
 Tests/             engine, RAR4/RAR5, multi-part and security tests
 ```
 
@@ -170,7 +170,7 @@ Contributions are welcome — open an issue or send a pull request.
 
 ## Languages
 
-English · 简体中文 · Español · हिन्दी · العربية · Português (Brasil) · বাংলা · Русский · 日本語 ·
+English · 简体中文 · 繁體中文 · Español · हिन्दी · العربية · Português (Brasil) · বাংলা · Русский · 日本語 ·
 Deutsch · Français · Türkçe · 한국어 · Italiano · Tiếng Việt · Bahasa Indonesia · Polski ·
 Українська · فارسی · ไทย · Nederlands · Azərbaycan · Oʻzbek · Қазақ · Кыргызча · Türkmen · Татар
 

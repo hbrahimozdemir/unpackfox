@@ -26,6 +26,7 @@ enum LegacyEncoding: String, CaseIterable, Identifiable {
         case "vi": return .cp1258
         case "ja": return .shiftJIS
         case "zh-Hans": return .gbk
+        case "zh-Hant": return .big5
         case "ko": return .cp949
         case "de", "fr", "es", "it", "nl", "pt-BR", "id": return .cp850
         default: return .cp437

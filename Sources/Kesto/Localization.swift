@@ -21,7 +21,7 @@ enum AppLanguage {
 
     /// Dünyada en çok konuşulan 21 dil + Türk dilleri.
     static let supported: [String] = [
-        "en", "zh-Hans", "es", "hi", "ar", "pt-BR", "bn", "ru", "ja", "de", "fr",
+        "en", "zh-Hans", "zh-Hant", "es", "hi", "ar", "pt-BR", "bn", "ru", "ja", "de", "fr",
         "tr", "ko", "it", "vi", "id", "pl", "uk", "fa", "th", "nl",
         "az", "uz", "kk", "ky", "tk", "tt",
     ]

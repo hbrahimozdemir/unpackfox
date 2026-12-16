@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO="${1:-hbrahimozdemir/Kesto}"
-DESC="Free RAR, ZIP and 7Z extractor for macOS — an open-source WinRAR alternative with a classic archiver interface, in 27 languages"
+DESC="Free RAR, ZIP and 7Z extractor for macOS — an open-source WinRAR alternative with a classic archiver interface, in 28 languages"
 TOPICS="rar,unrar,rar-extractor,winrar-alternative,mac,macos,macos-app,swift,swiftui,archive,archive-manager,zip,7z,7zip,extractor,decompression,libarchive,turkish,open-source"
 
 if gh repo view "$REPO" >/dev/null 2>&1; then

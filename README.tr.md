@@ -35,7 +35,7 @@ Arşivlerin içinde klasör gezer gibi dolaşırsınız.
   hedef varsayılan olarak Masaüstü, dosyalar arşiv adlı klasöre açılır
 - **Çok parçalı RAR:** `ad.part1.rar, ad.part2.rar…` ve `ad.rar, ad.r00, ad.r01…` arşivleri tek seferde açılır
 - Büyük arşivlerde hızlı: arşiv iki kez okunmaz, tek dosya görüntülerken gerisi okunmaz
-- **27 dil:** dünyada en çok konuşulan 21 dil ve Türk dilleri (aşağıya bakın); sistem diline göre
+- **28 dil:** dünyada en çok konuşulan 21 dil, Geleneksel Çince ve Türk dilleri (aşağıya bakın); sistem diline göre
   otomatik seçilir, **Ayarlar**'dan uygulama içinde değiştirilebilir
 - **Ayarlar:** dil, varsayılan çıkartma hedefi (Masaüstü / arşivin klasörü), arşiv adlı klasör,
   varsayılan arşiv biçimi ve sıkıştırma seviyesi
@@ -156,7 +156,7 @@ scripts/
   make-icon.swift  yedek ikon çizimi (AppIcon.png yoksa)
   publish-github.sh GitHub deposu ayarları
 Resources/
-  Info.plist, AppIcon.png, 27 dil için <kod>.lproj/
+  Info.plist, AppIcon.png, 28 dil için <kod>.lproj/
 Tests/             motor, RAR4/RAR5, çok parçalı ve güvenlik testleri
 ```
 
@@ -172,7 +172,7 @@ Katkılarınızı bekliyoruz — issue açabilir ya da pull request gönderebili
 
 ## Diller
 
-English · 简体中文 · Español · हिन्दी · العربية · Português (Brasil) · বাংলা · Русский · 日本語 ·
+English · 简体中文 · 繁體中文 · Español · हिन्दी · العربية · Português (Brasil) · বাংলা · Русский · 日本語 ·
 Deutsch · Français · Türkçe · 한국어 · Italiano · Tiếng Việt · Bahasa Indonesia · Polski ·
 Українська · فارسی · ไทย · Nederlands · Azərbaycan · Oʻzbek · Қазақ · Кыргызча · Türkmen · Татар
 

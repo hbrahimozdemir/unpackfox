@@ -92,7 +92,7 @@ final class ScreenshotTests: XCTestCase {
             let url = src.appendingPathComponent(path)
             try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             var data = Data(count: size)
-            data.withUnsafeMutableBytes { p in for i in stride(from: 0, to: size, by: 97) { p[i] = UInt8(truncatingIfNeeded: i &* 31) } }
+            data.withUnsafeMutableBytes { (p: UnsafeMutableRawBufferPointer) -> Void in for i in stride(from: 0, to: size, by: 97) { p[i] = UInt8(truncatingIfNeeded: i &* 31) } }
             try data.write(to: url)
         }
         let photos = n("Fotoğraflar"), docs = n("Belgeler")
