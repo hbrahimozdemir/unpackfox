@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Недостатньо вільного місця. Видобування зупинено, щоб не заповнити диск (записано %@).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Архів стиснуто з надзвичайно високим ступенем (можливо, це zip-бомба). Видобування зупинено з міркувань безпеки (записано %@).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "В архіві забагато файлів (понад %ld). Видобування зупинено з міркувань безпеки.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Забагато частин (не більше 999). Виберіть більший розмір частини.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "«%@» уже існує. Виберіть іншу назву архіву.";
+"Parçalara bölünüyor…" = "Поділ на частини…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Зберігати введені паролі у Зв’язці ключів";
+"Kayıtlı şifre: %ld" = "Збережені паролі: %ld";
+"Tümünü Sil" = "Видалити всі";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Паролі зберігаються лише у Зв’язці ключів цього Mac; Kesto нікуди їх не надсилає.";
+"Şifreler" = "Паролі";
+"Parçalara böl" = "Поділити на частини";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Зберегти пароль цього архіву у Зв’язці ключів";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto не питатиме пароль наступного разу, коли ви відкриєте цей архів. Він надійно зберігається у Зв’язці ключів macOS.";
+"Bölme" = "Не ділити";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Частини: назва.розш.001, .002… — відкриваються в 7-Zip, WinRAR і Kesto.";

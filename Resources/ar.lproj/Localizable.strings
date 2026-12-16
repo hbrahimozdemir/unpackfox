@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "لا توجد مساحة كافية على القرص. تم إيقاف الاستخراج حتى لا يمتلئ القرص (تمت كتابة %@).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "هذا الأرشيف مضغوط بنسبة عالية بشكل غير عادي (قد يكون قنبلة zip). تم إيقاف الاستخراج للأمان (تمت كتابة %@).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "يحتوي الأرشيف على عدد كبير جدًا من الملفات (أكثر من %ld). تم إيقاف الاستخراج للأمان.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "عدد الأجزاء كبير جدًا (999 كحد أقصى). اختر حجم جزء أكبر.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” موجود بالفعل. اختر اسمًا آخر للأرشيف.";
+"Parçalara bölünüyor…" = "جارٍ التقسيم إلى أجزاء…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "حفظ كلمات السر المُدخلة في سلسلة المفاتيح";
+"Kayıtlı şifre: %ld" = "كلمات السر المحفوظة: %ld";
+"Tümünü Sil" = "إزالة الكل";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "تُحفظ كلمات السر في سلسلة مفاتيح هذا الـ Mac فقط؛ ولا يرسلها Kesto إلى أي مكان.";
+"Şifreler" = "كلمات السر";
+"Parçalara böl" = "تقسيم إلى أجزاء";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "حفظ كلمة سر هذا الأرشيف في سلسلة المفاتيح";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "لن يطلب Kesto كلمة السر عند فتح هذا الأرشيف في المرة القادمة. تُحفظ بأمان في سلسلة مفاتيح macOS.";
+"Bölme" = "بدون تقسيم";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "الأجزاء: الاسم.الامتداد.001، ‎.002… — تُفتح باستخدام 7-Zip وWinRAR وKesto.";

@@ -34,6 +34,11 @@ like folders. If you are coming from WinRAR, you will feel at home.
   to the Desktop and files go into a folder named after the archive
 - **Multi-part RAR:** `name.part1.rar, name.part2.rar…` and `name.rar, name.r00, name.r01…` open in one go,
   whichever part you click
+- **Split archives:** create 7Z, ZIP or TAR archives in parts (100 MB, 700 MB, 1 GB, 4 GB, 4.7 GB) as
+  `name.7z.001, name.7z.002…`, the same format 7-Zip and WinRAR use; Kesto opens them from any part
+- **Quick Look:** select an archive in Finder and press Space to see the files inside without opening it
+- **Drag files out** of an archive straight into Finder or any other app
+- **Keychain:** optionally save archive passwords in the macOS Keychain so you aren't asked again
 - Fast on large archives: the archive is read only once, and viewing a single file stops early
 - **28 languages:** the 21 most spoken languages, Traditional Chinese and Turkic languages (see below); chosen from the
   system language automatically and changeable in **Settings**
@@ -148,6 +153,9 @@ Sources/
     SettingsView.swift    Settings window
     LegacyEncoding.swift  legacy ZIP file-name encodings
     KestoApp.swift        app entry, menus, Finder services
+    PasswordStore.swift   saving archive passwords in the Keychain
+  KestoQuickLook/
+    PreviewProvider.swift Quick Look extension: lists archive contents in Finder
 scripts/
   build-app.sh      builds the .app and DMG
   check-strings.py  checks for missing translations
@@ -161,10 +169,11 @@ Tests/             engine, RAR4/RAR5, multi-part and security tests
 ## Roadmap
 
 - [x] Finder right-click menu (Services / Quick Actions)
-- [ ] Quick Look preview of archive contents in Finder
-- [ ] Saving frequently used passwords in the Keychain
-- [ ] Dragging files out of an archive into Finder
-- [ ] Creating split (multi-part) archives
+- [x] Quick Look preview of archive contents in Finder
+- [x] Saving passwords in the Keychain
+- [x] Dragging files out of an archive into Finder
+- [x] Creating split (multi-part) archives
+- [ ] Notarized builds (requires an Apple Developer account)
 
 Contributions are welcome — open an issue or send a pull request.
 

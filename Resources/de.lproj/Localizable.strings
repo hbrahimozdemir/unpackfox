@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Nicht genug freier Speicherplatz. Das Entpacken wurde gestoppt, damit das Volume nicht vollläuft (%@ geschrieben).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Dieses Archiv ist ungewöhnlich stark komprimiert (möglicherweise eine Zip-Bombe). Das Entpacken wurde aus Sicherheitsgründen gestoppt (%@ geschrieben).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Das Archiv enthält zu viele Dateien (über %ld). Das Entpacken wurde aus Sicherheitsgründen gestoppt.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Zu viele Teile (höchstens 999). Wähle eine größere Teilgröße.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "„%@“ existiert bereits. Wähle einen anderen Archivnamen.";
+"Parçalara bölünüyor…" = "In Teile aufteilen …";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Eingegebene Passwörter im Schlüsselbund sichern";
+"Kayıtlı şifre: %ld" = "Gesicherte Passwörter: %ld";
+"Tümünü Sil" = "Alle entfernen";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Passwörter werden nur im Schlüsselbund dieses Mac gespeichert; Kesto sendet sie nirgendwohin.";
+"Şifreler" = "Passwörter";
+"Parçalara böl" = "In Teile aufteilen";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Passwort dieses Archivs im Schlüsselbund sichern";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto fragt beim nächsten Öffnen dieses Archivs nicht nach dem Passwort. Es wird sicher im macOS-Schlüsselbund gespeichert.";
+"Bölme" = "Nicht aufteilen";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Teile: Name.Endung.001, .002 … – lassen sich mit 7-Zip, WinRAR und Kesto öffnen.";

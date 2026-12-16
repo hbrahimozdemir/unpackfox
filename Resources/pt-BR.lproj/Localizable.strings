@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Espaço livre insuficiente. A extração foi interrompida para não encher o disco (%@ gravados).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Este arquivo está compactado com uma taxa incomumente alta (pode ser uma bomba zip). A extração foi interrompida por segurança (%@ gravados).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "O arquivo contém arquivos demais (mais de %ld). A extração foi interrompida por segurança.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Partes demais (no máximo 999). Escolha um tamanho de parte maior.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” já existe. Escolha outro nome de arquivo.";
+"Parçalara bölünüyor…" = "Dividindo em partes…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Salvar as senhas digitadas nas Chaves";
+"Kayıtlı şifre: %ld" = "Senhas salvas: %ld";
+"Tümünü Sil" = "Remover Todas";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "As senhas ficam apenas nas Chaves deste Mac; o Kesto nunca as envia para lugar nenhum.";
+"Şifreler" = "Senhas";
+"Parçalara böl" = "Dividir em partes";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Salvar a senha deste arquivo nas Chaves";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "O Kesto não pedirá a senha na próxima vez que você abrir este arquivo. Ela é guardada com segurança nas Chaves do macOS.";
+"Bölme" = "Não dividir";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Partes: nome.ext.001, .002… — abrem no 7-Zip, WinRAR e Kesto.";

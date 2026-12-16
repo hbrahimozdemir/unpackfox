@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "ディスクの空き容量が不足しています。ディスクがいっぱいにならないよう展開を停止しました（%@ 書き込み済み）。";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "このアーカイブは異常に高い圧縮率です（zip 爆弾の可能性があります）。安全のため展開を停止しました（%@ 書き込み済み）。";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "アーカイブ内のファイルが多すぎます（%ld 個超）。安全のため展開を停止しました。";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "分割数が多すぎます（最大999）。より大きな分割サイズを選択してください。";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@”はすでに存在します。別のアーカイブ名を選択してください。";
+"Parçalara bölünüyor…" = "分割しています…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "入力したパスワードをキーチェーンに保存";
+"Kayıtlı şifre: %ld" = "保存済みのパスワード：%ld";
+"Tümünü Sil" = "すべて削除";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "パスワードはこのMacのキーチェーンにのみ保存されます。Kestoがどこかへ送信することはありません。";
+"Şifreler" = "パスワード";
+"Parçalara böl" = "分割";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "このアーカイブのパスワードをキーチェーンに保存";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "次回このアーカイブを開くとき、Kestoはパスワードを要求しません。パスワードはmacOSのキーチェーンに安全に保存されます。";
+"Bölme" = "分割しない";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "分割ファイル：名前.拡張子.001、.002… — 7-Zip、WinRAR、Kestoで開けます。";

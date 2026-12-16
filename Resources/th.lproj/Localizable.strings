@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "พื้นที่ว่างในดิสก์ไม่พอ หยุดการแตกไฟล์เพื่อไม่ให้ดิสก์เต็ม (เขียนแล้ว %@)";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "ไฟล์บีบอัดนี้มีอัตราการบีบอัดสูงผิดปกติ (อาจเป็น zip bomb) หยุดการแตกไฟล์เพื่อความปลอดภัย (เขียนแล้ว %@)";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "ไฟล์บีบอัดมีไฟล์มากเกินไป (เกิน %ld) หยุดการแตกไฟล์เพื่อความปลอดภัย";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "ส่วนมากเกินไป (สูงสุด 999) โปรดเลือกขนาดส่วนที่ใหญ่ขึ้น";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "มี “%@” อยู่แล้ว โปรดเลือกชื่อไฟล์บีบอัดอื่น";
+"Parçalara bölünüyor…" = "กำลังแบ่งเป็นส่วน…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "บันทึกรหัสผ่านที่ป้อนไว้ในพวงกุญแจ";
+"Kayıtlı şifre: %ld" = "รหัสผ่านที่บันทึกไว้: %ld";
+"Tümünü Sil" = "ลบทั้งหมด";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "รหัสผ่านจะถูกเก็บไว้ในพวงกุญแจของ Mac เครื่องนี้เท่านั้น Kesto จะไม่ส่งไปที่ใดเลย";
+"Şifreler" = "รหัสผ่าน";
+"Parçalara böl" = "แบ่งเป็นส่วน";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "บันทึกรหัสผ่านของไฟล์บีบอัดนี้ในพวงกุญแจ";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto จะไม่ถามรหัสผ่านในครั้งต่อไปที่คุณเปิดไฟล์บีบอัดนี้ รหัสผ่านจะถูกเก็บอย่างปลอดภัยในพวงกุญแจ macOS";
+"Bölme" = "ไม่แบ่ง";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "ส่วน: ชื่อ.นามสกุล.001, .002… — เปิดได้ด้วย 7-Zip, WinRAR และ Kesto";

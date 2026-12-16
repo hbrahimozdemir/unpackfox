@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 /// Kalıcı ayarların anahtarları ve varsayılanları.
 enum Prefs {
+    static let rememberPasswords = "rememberPasswords"
     static let extractDestination = "extractDestination"   // "desktop" | "archiveFolder"
     static let extractIntoNamedFolder = "extractIntoNamedFolder"
     static let revealAfterExtract = "revealAfterExtract"
@@ -80,6 +81,8 @@ struct SettingsView: View {
     @AppStorage(Prefs.extractIntoNamedFolder) private var namedFolder = true
     @AppStorage(Prefs.revealAfterExtract) private var reveal = true
     @AppStorage(Prefs.excludeMacJunk) private var excludeJunk = true
+    @AppStorage(Prefs.rememberPasswords) private var rememberPasswords = false
+    @State private var savedPasswords = 0
     @AppStorage(Prefs.lastFormat) private var format = ArchiveFormat.zip.rawValue
     @AppStorage(Prefs.lastLevel) private var level = CompressionLevel.normal.rawValue
     @AppStorage(Prefs.smartExtractKey) private var smart = true
@@ -140,6 +143,24 @@ struct SettingsView: View {
             } header: {
                 Label(L("Arşiv oluşturma"), systemImage: "archivebox")
             }
+
+            Section {
+                Toggle(L("Girilen şifreleri Anahtar Zinciri'ne kaydet"), isOn: $rememberPasswords)
+                HStack {
+                    Text(L("Kayıtlı şifre: %ld", savedPasswords))
+                    Spacer()
+                    Button(L("Tümünü Sil")) {
+                        PasswordStore.removeAll()
+                        savedPasswords = PasswordStore.count()
+                    }
+                    .disabled(savedPasswords == 0)
+                }
+                Text(L("Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez."))
+                    .font(.caption).foregroundStyle(.secondary)
+            } header: {
+                Label(L("Şifreler"), systemImage: "key")
+            }
+            .onAppear { savedPasswords = PasswordStore.count() }
 
             Section {
                 HStack {

@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Espace disque insuffisant. L’extraction a été arrêtée pour ne pas remplir le disque (%@ écrits).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Cette archive est compressée à un taux anormalement élevé (il peut s’agir d’une bombe zip). L’extraction a été arrêtée par sécurité (%@ écrits).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "L’archive contient trop de fichiers (plus de %ld). L’extraction a été arrêtée par sécurité.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Trop de parties (999 au maximum). Choisissez une taille de partie plus grande.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "« %@ » existe déjà. Choisissez un autre nom d’archive.";
+"Parçalara bölünüyor…" = "Découpage en parties…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Enregistrer les mots de passe saisis dans le trousseau";
+"Kayıtlı şifre: %ld" = "Mots de passe enregistrés : %ld";
+"Tümünü Sil" = "Tout supprimer";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Les mots de passe sont stockés uniquement dans le trousseau de ce Mac ; Kesto ne les envoie jamais nulle part.";
+"Şifreler" = "Mots de passe";
+"Parçalara böl" = "Découper en parties";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Enregistrer le mot de passe de cette archive dans le trousseau";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto ne vous demandera plus le mot de passe à la prochaine ouverture de cette archive. Il est stocké en toute sécurité dans le trousseau macOS.";
+"Bölme" = "Ne pas découper";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Parties : nom.ext.001, .002… — s’ouvrent avec 7-Zip, WinRAR et Kesto.";

@@ -11,7 +11,8 @@ APP="build/Kesto.app"
 
 echo "▸ Derleniyor (release, Apple Silicon + Intel)…"
 swift build -c release --arch arm64 --arch x86_64
-BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Kesto"
+BINDIR="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+BIN="$BINDIR/Kesto"
 
 echo "▸ Paketleniyor: $APP"
 rm -rf "$APP"
@@ -19,6 +20,12 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Kesto"
 sed "s/__VERSION__/$VERSION/g" Resources/Info.plist > "$APP/Contents/Info.plist"
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
+
+echo "▸ Quick Look eklentisi paketleniyor…"
+APPEX="$APP/Contents/PlugIns/KestoQuickLook.appex"
+mkdir -p "$APPEX/Contents/MacOS"
+cp "$BINDIR/KestoQuickLook" "$APPEX/Contents/MacOS/KestoQuickLook"
+sed "s/__VERSION__/$VERSION/g" Resources/QuickLook/Info.plist > "$APPEX/Contents/Info.plist"
 
 echo "▸ Çeviriler denetleniyor…"
 python3 scripts/check-strings.py
@@ -39,7 +46,10 @@ fi
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 
 echo "▸ Ad-hoc imzalanıyor…"
-codesign --force --deep --sign - "$APP"
+# Önce eklenti (sandbox yetkisiyle), sonra uygulama. --deep eklentinin yetkilerini silerdi.
+codesign --force --sign - --entitlements Resources/QuickLook/QuickLook.entitlements "$APPEX"
+codesign --force --sign - "$APP"
+codesign --verify --deep --strict "$APP"
 
 if [[ "${2:-}" == "--dmg" ]]; then
     echo "▸ DMG oluşturuluyor…"

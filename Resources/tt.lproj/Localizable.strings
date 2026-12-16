@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Дискта буш урын җитми. Диск тулмасын өчен чыгару туктатылды (%@ язылды).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Бу архив гадәттән тыш югары дәрәҗәдә кысылган (zip-бомба булырга мөмкин). Куркынычсызлык өчен чыгару туктатылды (%@ язылды).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Архивта файллар бик күп (%ld артык). Куркынычсызлык өчен чыгару туктатылды.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Өлешләр бик күп (иң күбе 999). Зуррак өлеш күләмен сайлагыз.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "«%@» инде бар. Архивның башка исемен сайлагыз.";
+"Parçalara bölünüyor…" = "Өлешләргә бүленә…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Кертелгән серсүзләрне Ачкычлар бәйләмендә (Keychain) саклау";
+"Kayıtlı şifre: %ld" = "Сакланган серсүзләр: %ld";
+"Tümünü Sil" = "Барысын да бетерү";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Серсүзләр бары тик бу Mac’ның Ачкычлар бәйләмендә саклана; Kesto аларны беркая да җибәрми.";
+"Şifreler" = "Серсүзләр";
+"Parçalara böl" = "Өлешләргә бүлү";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Бу архивның серсүзен Ачкычлар бәйләмендә саклау";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Бу архивны киләсе тапкыр ачканда Kesto серсүз сорамаячак. Ул macOS Ачкычлар бәйләмендә куркынычсыз саклана.";
+"Bölme" = "Бүлмәскә";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Өлешләр: исем.киңәйтү.001, .002… — 7-Zip, WinRAR һәм Kesto белән ачыла.";

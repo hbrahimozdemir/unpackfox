@@ -102,8 +102,18 @@ enum ArchiveFormat: String, CaseIterable, Identifiable, Sendable {
         return nil
     }
 
+    /// Parçalara bölünmüş arşivin (7-Zip tarzı "ad.7z.001, ad.7z.002…") parça numarası olmadan adı.
+    /// "yedek.7z.003" → "yedek.7z"; parçalı değilse nil.
+    static func splitBaseName(_ name: String) -> String? {
+        guard let r = name.range(of: #"\.[0-9]{3}$"#, options: .regularExpression) else { return nil }
+        let base = String(name[..<r.lowerBound])
+        let ext = (base as NSString).pathExtension.lowercased()
+        return readableExtensions.contains(ext) ? base : nil
+    }
+
     /// Bilinen arşiv uzantısını adın sonundan siler.
     static func stripExtension(_ name: String) -> String {
+        let name = splitBaseName(name) ?? name
         let lower = name.lowercased()
         for ext in ["tar.gz", "tar.xz", "tar.bz2", "tgz", "txz", "tbz2", "tbz", "zip", "7z", "rar", "tar",
                     "gz", "xz", "bz2", "cab", "iso", "lzh", "lha", "arj", "cpio", "xar", "jar", "apk"] {
@@ -126,6 +136,7 @@ enum ArchiveFormat: String, CaseIterable, Identifiable, Sendable {
 
     static func isArchive(_ url: URL) -> Bool {
         if url.lastPathComponent.lowercased().contains(".part") && url.pathExtension.lowercased() == "rar" { return true }
+        if splitBaseName(url.lastPathComponent) != nil { return true }
         return readableExtensions.contains(url.pathExtension.lowercased())
     }
 }
@@ -184,12 +195,26 @@ enum ArchiveEngine {
 
     // MARK: Çok parçalı arşivler
 
-    /// Çok parçalı bir RAR'ın tüm parçaları, sırayla. Tek parçalıysa [url].
-    /// Desteklenen adlar: "ad.part1.rar, ad.part2.rar…" ve "ad.rar, ad.r00, ad.r01…"
+    /// Çok parçalı bir arşivin tüm parçaları, sırayla. Tek parçalıysa [url].
+    /// Desteklenen adlar: "ad.part1.rar, ad.part2.rar…", "ad.rar, ad.r00, ad.r01…"
+    /// ve 7-Zip tarzı bölünmüş arşivler "ad.7z.001, ad.7z.002…" (ZIP, TAR… için de).
     static func volumes(for url: URL) -> [URL] {
         let fm = FileManager.default
         let dir = url.deletingLastPathComponent()
         let name = url.lastPathComponent
+
+        if let base = ArchiveFormat.splitBaseName(name) {
+            // 001'den başlayan kesintisiz dizi
+            var seq: [URL] = []
+            var i = 1
+            while i < 1000 {
+                let part = dir.appendingPathComponent(base + String(format: ".%03d", i))
+                guard fm.fileExists(atPath: part.path) else { break }
+                seq.append(part)
+                i += 1
+            }
+            return seq.contains(where: { $0.lastPathComponent == name }) ? seq : [url]
+        }
         let partRegex = try! NSRegularExpression(pattern: #"^(.*)\.part([0-9]+)\.rar$"#, options: .caseInsensitive)
 
         if let m = partRegex.firstMatch(in: name, range: NSRange(name.startIndex..., in: name)),
@@ -230,6 +255,51 @@ enum ArchiveEngine {
             if list.count > 1, fm.fileExists(atPath: first.path) { return list }
         }
         return [url]
+    }
+
+    /// Bir arşivi "ad.7z.001, ad.7z.002…" parçalarına böler ve asıl dosyayı siler.
+    /// Arşiv tek parçaya sığıyorsa dokunulmaz. 7-Zip, WinRAR ve The Unarchiver bu parçaları açabilir.
+    static func split(_ url: URL, partSize: Int64, cancel: CancelToken) throws -> [URL] {
+        precondition(partSize > 0)
+        guard fileSize(url) > partSize else { return [url] }
+        let fm = FileManager.default
+        guard let input = FileHandle(forReadingAtPath: url.path) else {
+            throw ArchiveError.read(L("%@ okunamadı", url.lastPathComponent))
+        }
+        defer { try? input.close() }
+        var parts: [URL] = []
+        do {
+            var index = 1
+            while true {
+                let part = URL(fileURLWithPath: url.path + String(format: ".%03d", index))
+                guard fm.createFile(atPath: part.path, contents: nil),
+                      let out = FileHandle(forWritingAtPath: part.path) else {
+                    throw ArchiveError.write(part.lastPathComponent)
+                }
+                parts.append(part)
+                var written: Int64 = 0
+                var eof = false
+                while written < partSize {
+                    if cancel.isCancelled { try? out.close(); throw ArchiveError.cancelled }
+                    let chunk = try input.read(upToCount: Int(min(4 << 20, partSize - written))) ?? Data()
+                    if chunk.isEmpty { eof = true; break }
+                    try out.write(contentsOf: chunk)
+                    written += Int64(chunk.count)
+                }
+                try out.close()
+                if eof && written == 0 { try fm.removeItem(at: part); parts.removeLast() }
+                if eof || written < partSize { break }
+                // Tam sınırda biten dosyada son boş parça oluşmasın
+                if (try input.offset()) >= UInt64(fileSize(url)) { break }
+                index += 1
+                if index > 999 { throw ArchiveError.write(L("Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin.")) }
+            }
+        } catch {
+            for p in parts { try? fm.removeItem(at: p) }
+            throw error
+        }
+        try fm.removeItem(at: url)
+        return parts
     }
 
     /// Çok parçalı arşivde ilk parça; değilse kendisi.

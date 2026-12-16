@@ -16,6 +16,18 @@ let package = Package(
             dependencies: ["CArchive"],
             path: "Sources/Kesto"
         ),
+        // Finder Quick Look eklentisi (boşluk tuşu): arşivin içindekileri listeler.
+        // build-app.sh bunu Kesto.app/Contents/PlugIns/KestoQuickLook.appex olarak paketler.
+        .executableTarget(
+            name: "KestoQuickLook",
+            dependencies: ["CArchive"],
+            path: "Sources/KestoQuickLook",
+            swiftSettings: [.unsafeFlags(["-application-extension"])],
+            linkerSettings: [
+                .unsafeFlags(["-Xlinker", "-e", "-Xlinker", "_NSExtensionMain", "-Xlinker", "-application_extension"]),
+                .linkedFramework("QuickLookUI"),
+            ]
+        ),
     ]
 )
 

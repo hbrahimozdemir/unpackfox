@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Diskde ýeterlik boş ýer ýok. Disk dolmaz ýaly çykarmak saklandy (%@ ýazyldy).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Bu arhiw adatdan daşary ýokary derejede gysylypdyr (zip bombasy bolup biler). Howpsuzlyk üçin çykarmak saklandy (%@ ýazyldy).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Arhiwde faýllar gaty köp (%ld-den köp). Howpsuzlyk üçin çykarmak saklandy.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Bölekler örän köp (iň köp 999). Has uly bölek ölçegini saýlaň.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” eýýäm bar. Arhiwe başga at saýlaň.";
+"Parçalara bölünüyor…" = "Böleklere bölünýär…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Girizilen açarsözleri Açar toplumynda (Keychain) sakla";
+"Kayıtlı şifre: %ld" = "Saklanan açarsözler: %ld";
+"Tümünü Sil" = "Hemmesini poz";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Açarsözler diňe şu Mac-iň Açar toplumynda saklanýar; Kesto olary hiç ýere ibermeýär.";
+"Şifreler" = "Açarsözler";
+"Parçalara böl" = "Böleklere böl";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Bu arhiwiň açarsözüni Açar toplumynda sakla";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Bu arhiwi indiki gezek açanyňyzda Kesto açarsöz soramaz. Ol macOS Açar toplumynda howpsuz saklanýar.";
+"Bölme" = "Bölme";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Bölekler: at.giňeltme.001, .002… — 7-Zip, WinRAR we Kesto bilen açylýar.";

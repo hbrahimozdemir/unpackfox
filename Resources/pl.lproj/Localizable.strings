@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Za mało wolnego miejsca. Rozpakowywanie zatrzymano, aby nie zapełnić dysku (zapisano %@).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "To archiwum ma nietypowo wysoki stopień kompresji (może to być bomba zip). Rozpakowywanie zatrzymano ze względów bezpieczeństwa (zapisano %@).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Archiwum zawiera zbyt wiele plików (ponad %ld). Rozpakowywanie zatrzymano ze względów bezpieczeństwa.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Zbyt wiele części (maksymalnie 999). Wybierz większy rozmiar części.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "„%@” już istnieje. Wybierz inną nazwę archiwum.";
+"Parçalara bölünüyor…" = "Dzielenie na części…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Zachowuj wpisane hasła w pęku kluczy";
+"Kayıtlı şifre: %ld" = "Zachowane hasła: %ld";
+"Tümünü Sil" = "Usuń wszystkie";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Hasła są przechowywane tylko w pęku kluczy tego Maca; Kesto nigdzie ich nie wysyła.";
+"Şifreler" = "Hasła";
+"Parçalara böl" = "Podziel na części";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Zachowaj hasło tego archiwum w pęku kluczy";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto nie zapyta o hasło przy następnym otwarciu tego archiwum. Jest ono bezpiecznie przechowywane w pęku kluczy macOS.";
+"Bölme" = "Nie dziel";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Części: nazwa.rozszerzenie.001, .002… — otwierają się w 7-Zip, WinRAR i Kesto.";

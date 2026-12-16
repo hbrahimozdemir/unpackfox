@@ -40,6 +40,7 @@ struct WizardSheet: View {
     @State private var archiveName = ""
     @State private var format: ArchiveFormat = .zip
     @State private var level: CompressionLevel = .normal
+    @State private var splitSize: Int64 = 0
     @State private var usePassword = false
     @State private var password = ""
     @State private var password2 = ""
@@ -196,6 +197,10 @@ struct WizardSheet: View {
                         ForEach(CompressionLevel.allCases) { Text($0.displayName).tag($0) }
                     }
                     .labelsHidden().disabled(!format.supportsLevel)
+                }
+                HStack(alignment: .top) {
+                    Text(L("Parçalara böl")).frame(width: 110, alignment: .leading)
+                    SplitSizePicker(size: $splitSize)
                 }
                 Text(formatHint).font(.caption).foregroundStyle(.secondary)
                 if format.supportsPassword {
@@ -395,7 +400,8 @@ struct WizardSheet: View {
             if archiveName.isEmpty, let first = files.first { archiveName = first.lastPathComponent }
             let url = destination.appendingPathComponent(archiveName.trimmingCharacters(in: .whitespaces))
                 .appendingPathExtension(format.fileExtension)
-            model.performAdd(AddRequest(sources: files, archiveURL: url, format: format, intoExisting: false, innerFolder: ""),
+            model.performAdd(AddRequest(sources: files, archiveURL: url, format: format, intoExisting: false, innerFolder: "",
+                                        splitSize: splitSize),
                              level: format.supportsLevel ? level : .store,
                              password: usePassword && format.supportsPassword ? password : nil,
                              excludeJunk: true, trashSources: false)

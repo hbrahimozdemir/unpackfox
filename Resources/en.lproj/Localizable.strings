@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Not enough free disk space. Extraction was stopped so the disk doesn't fill up (%@ written).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "This archive is compressed at an unusually high ratio (it may be a zip bomb). Extraction was stopped for safety (%@ written).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "The archive contains too many files (over %ld). Extraction was stopped for safety.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Too many parts (999 at most). Choose a larger part size.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” already exists. Choose a different archive name.";
+"Parçalara bölünüyor…" = "Splitting into parts…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Save entered passwords in the Keychain";
+"Kayıtlı şifre: %ld" = "Saved passwords: %ld";
+"Tümünü Sil" = "Remove All";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Passwords are stored only in this Mac’s Keychain; Kesto never sends them anywhere.";
+"Şifreler" = "Passwords";
+"Parçalara böl" = "Split into parts";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Save this archive’s password in the Keychain";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto won’t ask for the password the next time you open this archive. It is stored securely in the macOS Keychain.";
+"Bölme" = "Don’t split";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Parts: name.ext.001, .002… — opens with 7-Zip, WinRAR and Kesto.";

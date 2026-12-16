@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "磁盘可用空间不足。为避免磁盘被占满，已停止解压（已写入 %@）。";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "此压缩包的压缩率异常高（可能是 zip 炸弹）。为安全起见已停止解压（已写入 %@）。";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "压缩包中的文件过多（超过 %ld 个）。为安全起见已停止解压。";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "分卷过多（最多 999 个）。请选择更大的分卷大小。";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@”已存在。请选择其他归档名称。";
+"Parçalara bölünüyor…" = "正在分卷…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "将输入的密码存储在钥匙串中";
+"Kayıtlı şifre: %ld" = "已存储的密码：%ld";
+"Tümünü Sil" = "全部移除";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "密码仅存储在这台 Mac 的钥匙串中；Kesto 绝不会将其发送到任何地方。";
+"Şifreler" = "密码";
+"Parçalara böl" = "分卷";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "将此归档的密码存储在钥匙串中";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "下次打开此归档时，Kesto 不会再要求输入密码。密码安全地存储在 macOS 钥匙串中。";
+"Bölme" = "不分卷";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "分卷：名称.扩展名.001、.002… — 可用 7-Zip、WinRAR 和 Kesto 打开。";

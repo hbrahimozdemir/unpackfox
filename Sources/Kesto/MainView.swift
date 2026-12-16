@@ -279,7 +279,7 @@ struct FileTable: View {
     @ObservedObject var model: BrowserModel
 
     var body: some View {
-        Table(model.items, selection: $model.selection, sortOrder: $model.sortOrder) {
+        Table(of: Item.self, selection: $model.selection, sortOrder: $model.sortOrder) {
             TableColumn(L("Ad"), value: \Item.nameKey) { item in
                 HStack(spacing: 6) {
                     if item.isParent {
@@ -310,6 +310,11 @@ struct FileTable: View {
                 Text(Fmt.date(item.modified)).monospacedDigit().foregroundStyle(.secondary)
             }
             .width(min: 110, ideal: 140)
+        } rows: {
+            ForEach(model.items) { item in
+                // Finder'a sürükle: arşivdeki öğe bırakıldığı yere çıkartılır
+                TableRow(item).itemProvider { model.dragProvider(for: item) }
+            }
         }
         .contextMenu(forSelectionType: Item.ID.self) { ids in
             if !ids.isEmpty && !(ids.count == 1 && ids.first == "..") {

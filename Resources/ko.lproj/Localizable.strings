@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "디스크 여유 공간이 부족합니다. 디스크가 가득 차지 않도록 압축 해제를 중단했습니다(%@ 기록됨).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "이 압축 파일은 압축률이 비정상적으로 높습니다(zip 폭탄일 수 있음). 안전을 위해 압축 해제를 중단했습니다(%@ 기록됨).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "압축 파일에 파일이 너무 많습니다(%ld개 초과). 안전을 위해 압축 해제를 중단했습니다.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "분할 파일이 너무 많습니다(최대 999개). 더 큰 분할 크기를 선택하십시오.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "‘%@’이(가) 이미 있습니다. 다른 압축 파일 이름을 선택하십시오.";
+"Parçalara bölünüyor…" = "분할하는 중…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "입력한 암호를 키체인에 저장";
+"Kayıtlı şifre: %ld" = "저장된 암호: %ld";
+"Tümünü Sil" = "모두 제거";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "암호는 이 Mac의 키체인에만 저장되며, Kesto는 어디로도 보내지 않습니다.";
+"Şifreler" = "암호";
+"Parçalara böl" = "분할";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "이 압축 파일의 암호를 키체인에 저장";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "다음에 이 압축 파일을 열 때 Kesto가 암호를 묻지 않습니다. 암호는 macOS 키체인에 안전하게 저장됩니다.";
+"Bölme" = "분할 안 함";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "분할 파일: 이름.확장자.001, .002… — 7-Zip, WinRAR, Kesto로 열 수 있습니다.";

@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Diskdə kifayət qədər boş yer yoxdur. Disk dolmasın deyə çıxarma dayandırıldı (%@ yazıldı).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Bu arxiv qeyri-adi yüksək nisbətdə sıxılıb (zip bombası ola bilər). Təhlükəsizlik üçün çıxarma dayandırıldı (%@ yazıldı).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Arxivdə həddən artıq fayl var (%ld-dən çox). Təhlükəsizlik üçün çıxarma dayandırıldı.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Hissələr çox çoxdur (ən çox 999). Daha böyük hissə ölçüsü seçin.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” artıq mövcuddur. Başqa arxiv adı seçin.";
+"Parçalara bölünüyor…" = "Hissələrə bölünür…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Daxil edilən şifrələri Keychain-də (Açar zənciri) saxla";
+"Kayıtlı şifre: %ld" = "Saxlanmış şifrələr: %ld";
+"Tümünü Sil" = "Hamısını sil";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Şifrələr yalnız bu Mac-in Açar zəncirində saxlanılır; Kesto onları heç yerə göndərmir.";
+"Şifreler" = "Şifrələr";
+"Parçalara böl" = "Hissələrə böl";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Bu arxivin şifrəsini Açar zəncirində saxla";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Bu arxivi növbəti dəfə açanda Kesto şifrə soruşmayacaq. Şifrə macOS Açar zəncirində təhlükəsiz saxlanılır.";
+"Bölme" = "Bölmə";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Hissələr: ad.uzantı.001, .002… — 7-Zip, WinRAR və Kesto ilə açılır.";

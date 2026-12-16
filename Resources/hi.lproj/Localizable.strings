@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "डिस्क में पर्याप्त खाली जगह नहीं है। डिस्क भरने से बचाने के लिए निकालना रोक दिया गया (%@ लिखा गया)।";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "यह आर्काइव असामान्य रूप से अधिक संपीड़ित है (यह zip बम हो सकता है)। सुरक्षा के लिए निकालना रोक दिया गया (%@ लिखा गया)।";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "आर्काइव में बहुत अधिक फ़ाइलें हैं (%ld से अधिक)। सुरक्षा के लिए निकालना रोक दिया गया।";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "बहुत अधिक भाग (अधिकतम 999)। बड़ा भाग आकार चुनें।";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” पहले से मौजूद है। आर्काइव का कोई और नाम चुनें।";
+"Parçalara bölünüyor…" = "भागों में बाँटा जा रहा है…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "दर्ज किए गए पासवर्ड कीचेन में सहेजें";
+"Kayıtlı şifre: %ld" = "सहेजे गए पासवर्ड: %ld";
+"Tümünü Sil" = "सभी हटाएँ";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "पासवर्ड केवल इस Mac के कीचेन में सहेजे जाते हैं; Kesto उन्हें कहीं नहीं भेजता।";
+"Şifreler" = "पासवर्ड";
+"Parçalara böl" = "भागों में बाँटें";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "इस आर्काइव का पासवर्ड कीचेन में सहेजें";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "अगली बार यह आर्काइव खोलने पर Kesto पासवर्ड नहीं पूछेगा। पासवर्ड macOS कीचेन में सुरक्षित रूप से सहेजा जाता है।";
+"Bölme" = "न बाँटें";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "भाग: नाम.एक्सटेंशन.001, .002… — 7-Zip, WinRAR और Kesto से खुलते हैं।";

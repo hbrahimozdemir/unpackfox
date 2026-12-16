@@ -72,6 +72,17 @@
 	<key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict>
+			<key>UTTypeIdentifier</key><string>io.github.kesto-app.split-archive</string>
+			<key>UTTypeDescription</key><string>Split Archive Part</string>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string><string>public.archive</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array><string>001</string></array>
+			</dict>
+		</dict>
+		<dict>
 			<key>UTTypeIdentifier</key><string>com.rarlab.rar-archive</string>
 			<key>UTTypeDescription</key><string>RAR Archive</string>
 			<key>UTTypeConformsTo</key><array><string>public.data</string><string>public.archive</string></array>
@@ -114,6 +125,7 @@
 				<string>public.cpio-archive</string>
 				<string>com.apple.xar-archive</string>
 				<string>public.archive</string>
+				<string>io.github.kesto-app.split-archive</string>
 			</array>
 		</dict>
 		<dict>

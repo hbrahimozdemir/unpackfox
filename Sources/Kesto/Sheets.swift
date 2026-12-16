@@ -13,6 +13,7 @@ struct AddSheet: View {
     @State private var password2 = ""
     @State private var excludeJunk = Prefs.excludeJunk
     @State private var trashSources = false
+    @State private var splitSize: Int64 = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -47,6 +48,11 @@ struct AddSheet: View {
                         .labelsHidden()
                         .disabled(!request.format.supportsLevel)
                         .padding(4)
+                    }
+                    GroupBox(L("Parçalara böl")) {
+                        SplitSizePicker(size: $splitSize)
+                            .disabled(request.intoExisting)
+                            .padding(4)
                     }
                     GroupBox(L("Arşivleme seçenekleri")) {
                         VStack(alignment: .leading, spacing: 6) {
@@ -115,6 +121,7 @@ struct AddSheet: View {
             url = url.appendingPathExtension(req.format.fileExtension)
         }
         req.archiveURL = url
+        req.splitSize = splitSize
         model.performAdd(req, level: request.format.supportsLevel ? level : .store,
                          password: usePassword && req.format.supportsPassword ? password : nil,
                          excludeJunk: excludeJunk, trashSources: trashSources)
@@ -202,6 +209,7 @@ struct PasswordSheet: View {
     let request: PasswordRequest
     let dismiss: () -> Void
     @State private var password = ""
+    @AppStorage(Prefs.rememberPasswords) private var remember = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -210,6 +218,8 @@ struct PasswordSheet: View {
             Text(request.message)
             SecureField(L("Şifre"), text: $password)
                 .onSubmit(submit)
+            Toggle(L("Bu arşivin şifresini Anahtar Zinciri'ne kaydet"), isOn: $remember)
+                .help(L("Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır."))
             HStack {
                 Spacer()
                 Button(L("İptal"), action: dismiss).keyboardShortcut(.cancelAction)
@@ -222,9 +232,9 @@ struct PasswordSheet: View {
 
     private func submit() {
         guard !password.isEmpty else { return }
-        let pw = password
+        let pw = password, save = remember
         dismiss()
-        DispatchQueue.main.async { request.onSubmit(pw) }
+        DispatchQueue.main.async { request.onSubmit(pw, save) }
     }
 }
 
@@ -286,6 +296,32 @@ struct InfoSheet: View {
         GridRow {
             Text(k).foregroundStyle(.secondary)
             Text(v).textSelection(.enabled)
+        }
+    }
+}
+
+
+/// Arşivi parçalara bölme boyutu seçimi (WinRAR'daki "Birimlere böl").
+struct SplitSizePicker: View {
+    @Binding var size: Int64
+
+    static let presets: [(String, Int64)] = [
+        ("100 MB", 100_000_000), ("700 MB (CD)", 700 * 1_048_576), ("1 GB", 1_000_000_000),
+        ("4 GB (FAT32)", 4_294_967_295), ("4,7 GB (DVD)", 4_700_000_000),
+    ]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Picker("", selection: $size) {
+                Text(L("Bölme")).tag(Int64(0))
+                ForEach(Self.presets, id: \.1) { Text($0.0).tag($0.1) }
+            }
+            .labelsHidden()
+            if size > 0 {
+                Text(L("Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır."))
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }

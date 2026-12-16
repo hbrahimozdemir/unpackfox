@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "فضای خالی دیسک کافی نیست. استخراج متوقف شد تا دیسک پر نشود (%@ نوشته شد).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "این بایگانی با نسبت غیرعادی بالایی فشرده شده است (ممکن است بمب زیپ باشد). استخراج برای امنیت متوقف شد (%@ نوشته شد).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "بایگانی فایل‌های بسیار زیادی دارد (بیش از %ld). استخراج برای امنیت متوقف شد.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "تعداد بخش‌ها زیاد است (حداکثر ۹۹۹). اندازهٔ بخش بزرگ‌تری انتخاب کنید.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "«%@» از قبل وجود دارد. نام دیگری برای بایگانی انتخاب کنید.";
+"Parçalara bölünüyor…" = "در حال تقسیم به بخش‌ها…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "ذخیرهٔ گذرواژه‌های واردشده در زنجیرهٔ کلید";
+"Kayıtlı şifre: %ld" = "گذرواژه‌های ذخیره‌شده: %ld";
+"Tümünü Sil" = "حذف همه";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "گذرواژه‌ها فقط در زنجیرهٔ کلید این Mac ذخیره می‌شوند؛ Kesto آن‌ها را به هیچ جا نمی‌فرستد.";
+"Şifreler" = "گذرواژه‌ها";
+"Parçalara böl" = "تقسیم به بخش‌ها";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "ذخیرهٔ گذرواژهٔ این بایگانی در زنجیرهٔ کلید";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "دفعهٔ بعد که این بایگانی را باز کنید، Kesto گذرواژه را نمی‌پرسد. گذرواژه به‌طور امن در زنجیرهٔ کلید macOS ذخیره می‌شود.";
+"Bölme" = "بدون تقسیم";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "بخش‌ها: نام.پسوند.001، ‎.002… — با 7-Zip، WinRAR و Kesto باز می‌شوند.";

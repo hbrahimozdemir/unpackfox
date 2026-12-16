@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Niet genoeg vrije schijfruimte. Uitpakken is gestopt zodat de schijf niet volloopt (%@ geschreven).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Dit archief is ongewoon sterk gecomprimeerd (mogelijk een zipbom). Uitpakken is uit veiligheid gestopt (%@ geschreven).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Het archief bevat te veel bestanden (meer dan %ld). Uitpakken is uit veiligheid gestopt.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Te veel delen (maximaal 999). Kies een grotere deelgrootte.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "‘%@’ bestaat al. Kies een andere archiefnaam.";
+"Parçalara bölünüyor…" = "Opsplitsen in delen…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Ingevoerde wachtwoorden bewaren in de sleutelhanger";
+"Kayıtlı şifre: %ld" = "Bewaarde wachtwoorden: %ld";
+"Tümünü Sil" = "Verwijder alle";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Wachtwoorden worden alleen in de sleutelhanger van deze Mac bewaard; Kesto stuurt ze nergens heen.";
+"Şifreler" = "Wachtwoorden";
+"Parçalara böl" = "Opsplitsen in delen";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Wachtwoord van dit archief bewaren in de sleutelhanger";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto vraagt niet om het wachtwoord wanneer je dit archief de volgende keer opent. Het wordt veilig bewaard in de macOS-sleutelhanger.";
+"Bölme" = "Niet opsplitsen";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Delen: naam.ext.001, .002… — te openen met 7-Zip, WinRAR en Kesto.";

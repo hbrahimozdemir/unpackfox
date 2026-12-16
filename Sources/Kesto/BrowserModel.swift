@@ -49,6 +49,8 @@ struct AddRequest: Identifiable {
     var format: ArchiveFormat
     var intoExisting: Bool
     var innerFolder: String
+    /// 0 değilse arşiv bu boyutta parçalara bölünür ("ad.7z.001, ad.7z.002…").
+    var splitSize: Int64 = 0
 }
 
 struct ExtractRequest: Identifiable {
@@ -74,7 +76,7 @@ struct PasswordRequest: Identifiable {
     let id = UUID()
     var url: URL
     var message: String
-    var onSubmit: (String) -> Void
+    var onSubmit: (_ password: String, _ remember: Bool) -> Void
 }
 
 struct Message: Identifiable {
@@ -103,6 +105,23 @@ final class BrowserModel: ObservableObject {
     private var archiveListing: ArchiveListing?
     private var tree: [String: [Item]] = [:]
     private var passwords: [URL: String] = [:]
+    private var keychainChecked = Set<URL>()
+
+    /// Bu oturumda girilen ya da Anahtar Zinciri'nde kayıtlı şifre.
+    private func knownPassword(_ url: URL) -> String? {
+        if let p = passwords[url] { return p }
+        guard !keychainChecked.contains(url) else { return nil }
+        keychainChecked.insert(url)
+        let p = PasswordStore.password(for: url)
+        if let p { passwords[url] = p }
+        return p
+    }
+
+    /// Birden çok arşivin şifresini (varsa) önceden yükler; arka plan işine anlık kopya verilir.
+    private func passwordSnapshot(_ urls: [URL]) -> [URL: String] {
+        for u in urls { _ = knownPassword(u) }
+        return passwords
+    }
     private var rawItems: [Item] = []
 
     init() {
@@ -258,7 +277,7 @@ final class BrowserModel: ObservableObject {
     }
 
     private func loadArchive(_ url: URL, then: @escaping () -> Void) {
-        let password = passwords[url]
+        let password = knownPassword(url)
         Task {
             let result = await Task.detached { Result { try ArchiveEngine.list(url, password: password) } }.value
             switch result {
@@ -281,8 +300,14 @@ final class BrowserModel: ObservableObject {
     }
 
     private func askPassword(for url: URL, message: String, retry: @escaping () -> Void) {
-        let request = PasswordRequest(url: url, message: message) { [weak self] pw in
+        // Elimizdeki şifre işe yaramadıysa (ör. Anahtar Zinciri'ndeki eski şifre) onu unut.
+        if passwords[url] != nil {
+            passwords[url] = nil
+            PasswordStore.remove(for: url)
+        }
+        let request = PasswordRequest(url: url, message: message) { [weak self] pw, remember in
             self?.passwords[url] = pw
+            if remember { PasswordStore.save(pw, for: url) }
             retry()
         }
         // İlerleme sayfası kapanırken aynı anda yeni sayfa açılırsa SwiftUI onu gösteremeyebilir.
@@ -497,9 +522,19 @@ final class BrowserModel: ObservableObject {
                               text: L("Arşiv, eklenen “%@” ile aynı yerde olamaz. Başka bir arşiv adı seçin.", clash.lastPathComponent))
             return
         }
+        let splitSize = req.intoExisting ? 0 : req.splitSize
+        if splitSize > 0 {
+            // Bölünecek arşiv var olan bir arşive eklenmez; eski parçaların üzerine de yazılmaz.
+            let firstPart = URL(fileURLWithPath: dest.path + ".001")
+            if let taken = [dest, firstPart].first(where: { FileManager.default.fileExists(atPath: $0.path) }) {
+                message = Message(title: L("Arşivleme başarısız"),
+                                  text: L("“%@” zaten var. Başka bir arşiv adı seçin.", taken.lastPathComponent))
+                return
+            }
+        }
         UserDefaults.standard.set(req.format.rawValue, forKey: "lastFormat")
         if req.format != .tar { UserDefaults.standard.set(level.rawValue, forKey: "lastLevel") }
-        let existingPW = passwords[dest]
+        let existingPW = knownPassword(dest)
         // Aynı biçimde bir arşiv zaten varsa, WinRAR gibi ona ekle.
         let existing: URL? = FileManager.default.fileExists(atPath: dest.path) && ArchiveFormat.detect(dest) == req.format ? dest : nil
         let writePW = (password?.isEmpty == false) ? password : (existing != nil ? existingPW : nil)
@@ -511,23 +546,30 @@ final class BrowserModel: ObservableObject {
             try ArchiveEngine.write(to: dest, format: format, level: level, password: writePW,
                                     existing: existing, existingPassword: existingPW, remove: [],
                                     add: add, progress: progress, cancel: cancel)
+            if splitSize > 0 {
+                progress(1, L("Parçalara bölünüyor…"))
+                _ = try ArchiveEngine.split(dest, partSize: splitSize, cancel: cancel)
+            }
         } completion: { [weak self] result in
             guard let self else { return }
             switch result {
             case .success:
-                if let writePW { self.passwords[dest] = writePW }
+                // Bölündüyse artık ilk parça ("ad.7z.001") arşivin kendisidir
+                let made = FileManager.default.fileExists(atPath: dest.path) ? dest : URL(fileURLWithPath: dest.path + ".001")
+                if let writePW { self.passwords[made] = writePW }
                 if trashSources {
                     // Yalnızca arşiv gerçekten oluştuysa; arşivin kendisi asla çöpe gitmez.
-                    let ok = (try? dest.checkResourceIsReachable()) ?? false
+                    let ok = (try? made.checkResourceIsReachable()) ?? false
                     for s in sources where ok && s.standardizedFileURL != dest {
                         try? FileManager.default.trashItem(at: s, resultingItemURL: nil)
                     }
                 }
                 if self.currentArchive == dest { self.refresh() } else {
                     self.rebuild()
-                    self.selection = [dest.path]
+                    self.selection = [made.path]
                 }
-                self.notifyDone(L("%@ oluşturuldu", dest.lastPathComponent))
+                self.notifyDone(L("%@ oluşturuldu", made == dest ? dest.lastPathComponent
+                                  : dest.lastPathComponent + ".001…"))
             case .failure(let error):
                 if case ArchiveError.cancelled = error { return }
                 // Şifreli bir arşive ekleniyorsa şifre sor ve tekrar dene.
@@ -603,7 +645,7 @@ final class BrowserModel: ObservableObject {
         extractRequest = nil
         let archives = Self.uniqueVolumes(req.archives)
         guard startAt < archives.count else { return }
-        let pw = passwords
+        let pw = passwordSnapshot(archives)
         let fullExtract = req.selectionOnly == nil && req.stripPrefix.isEmpty
         let smart = fullExtract && Prefs.smartExtract
         let trashArchive = fullExtract && Prefs.trashArchiveAfterExtract
@@ -724,7 +766,7 @@ final class BrowserModel: ObservableObject {
             message = Message(title: L("Test Et"), text: L("Test etmek için bir arşiv seçin."))
             return
         }
-        let pw = passwords
+        let pw = passwordSnapshot(archives)
         run(L("Arşiv test ediliyor")) { cancel, progress in
             var lines: [String] = []
             var errors = 0
@@ -771,7 +813,7 @@ final class BrowserModel: ObservableObject {
             guard !targets.isEmpty else { return }
             let tmp = Self.viewFolder.appendingPathComponent(UUID().uuidString)
             let ids = Set(targets.map(\.id))
-            let pw = passwords[url]
+            let pw = knownPassword(url)
             run(L("Açılıyor")) { cancel, progress in
                 try ArchiveEngine.extract(url, to: tmp, only: ids, stripPrefix: "", password: pw,
                                           overwrite: .overwrite, progress: progress, cancel: cancel)
@@ -799,10 +841,59 @@ final class BrowserModel: ObservableObject {
         }
     }
 
-    /// Uygulama, betik, komut dosyası gibi çalıştırılabilir içerik mi?
-    /// "Görüntüle" ile açılan dosyaların geçici klasörü (yalnızca Kesto'ya ait).
+    /// "Görüntüle" ile açılan ve Finder'a sürüklenen dosyaların geçici klasörü (yalnızca Kesto'ya ait).
     nonisolated static var viewFolder: URL {
         FileManager.default.temporaryDirectory.appendingPathComponent("io.github.kesto-app.Kesto/view", isDirectory: true)
+    }
+
+    // MARK: Sürükle-bırak
+
+    /// Listedeki bir öğeyi Finder'a (ya da başka bir uygulamaya) sürüklemek için.
+    /// Arşivdeki öğeler, bırakıldıkları anda geçici klasöre çıkartılır; karantina ve güvenlik
+    /// denetimleri normal çıkartmadaki gibi uygulanır. Alıcı uygulama dosyayı kendi yerine kopyalar.
+    func dragProvider(for item: Item) -> NSItemProvider? {
+        guard !item.isParent else { return nil }
+        switch location {
+        case .folder:
+            return item.fileURL.flatMap { NSItemProvider(contentsOf: $0) }
+        case .archive(let url, let inner):
+            let pw = knownPassword(url)
+            let provider = NSItemProvider()
+            provider.suggestedName = item.name
+            let type: UTType = item.isDirectory ? .folder
+                : (UTType(filenameExtension: (item.name as NSString).pathExtension) ?? .data)
+            provider.registerFileRepresentation(forTypeIdentifier: type.identifier, fileOptions: [],
+                                                visibility: .all) { done in
+                let progress = Progress(totalUnitCount: 1)
+                DispatchQueue.global(qos: .userInitiated).async {
+                    do {
+                        let file = try Self.extractForDrag(archive: url, id: item.id, name: item.name,
+                                                           inner: inner, password: pw)
+                        done(file, false, nil)
+                    } catch {
+                        done(nil, false, error)
+                    }
+                    progress.completedUnitCount = 1
+                }
+                return progress
+            }
+            return provider
+        }
+    }
+
+    nonisolated static func extractForDrag(archive: URL, id: String, name: String, inner: String,
+                                           password: String?) throws -> URL {
+        let tmp = viewFolder.appendingPathComponent("drag-" + UUID().uuidString, isDirectory: true)
+        _ = try ArchiveEngine.extract(archive, to: tmp, only: [id], stripPrefix: inner, password: password,
+                                      overwrite: .overwrite, progress: { _, _ in }, cancel: CancelToken())
+        let out = tmp.appendingPathComponent(name)
+        // Yalnızca normal dosya ya da klasör verilir; sembolik bağlantı verilmez.
+        var st = stat()
+        guard lstat(out.path, &st) == 0,
+              (st.st_mode & S_IFMT) == S_IFREG || (st.st_mode & S_IFMT) == S_IFDIR else {
+            throw ArchiveError.read(L("“%@” normal bir dosya değil (ör. bağlantı); güvenlik nedeniyle açılmadı.", name))
+        }
+        return out
     }
 
     nonisolated static func isExecutable(_ url: URL) -> Bool {
@@ -860,7 +951,7 @@ final class BrowserModel: ObservableObject {
 
     private func performDelete(_ remove: Set<String>, from url: URL, format: ArchiveFormat) {
         do {
-            let pw = passwords[url]
+            let pw = knownPassword(url)
             // Kayıt yoksa ya da son arşiv TAR ise (seviye "saklama") normal sıkıştırma kullanılır.
             let saved = UserDefaults.standard.object(forKey: "lastLevel") as? Int
             let level = saved.flatMap(CompressionLevel.init(rawValue:)).flatMap { $0 == .store ? nil : $0 } ?? .normal
@@ -890,7 +981,7 @@ final class BrowserModel: ObservableObject {
             message = Message(title: L("Bilgi"), text: L("Bilgi görmek için bir arşiv açın ya da seçin."))
             return
         }
-        let pw = passwords[url]
+        let pw = knownPassword(url)
         let cached = url == currentArchive ? archiveListing : nil
         Task {
             let result: Result<ArchiveListing, Error>
@@ -966,6 +1057,9 @@ final class BrowserModel: ObservableObject {
     // MARK: Sürükle-bırak
 
     func handleDrop(_ urls: [URL]) {
+        // Kesto'nun kendi listesinden sürüklenip yine Kesto'ya bırakılanları yok say
+        let own = Self.viewFolder.resolvingSymlinksInPath().path + "/"
+        let urls = urls.filter { !$0.resolvingSymlinksInPath().path.hasPrefix(own) }
         guard !urls.isEmpty else { return }
         if isInArchive || urls.contains(where: { !ArchiveFormat.isArchive($0) }) || urls.count > 1 {
             beginAdd(sources: urls)

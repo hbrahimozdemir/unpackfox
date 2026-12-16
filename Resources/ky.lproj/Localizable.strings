@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Дискте бош орун жетишсиз. Диск толуп калбашы үчүн чыгаруу токтотулду (%@ жазылды).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Бул архив адаттан тыш жогору даражада кысылган (zip-бомба болушу мүмкүн). Коопсуздук үчүн чыгаруу токтотулду (%@ жазылды).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Архивде файлдар өтө көп (%ld ашык). Коопсуздук үчүн чыгаруу токтотулду.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Бөлүктөр өтө көп (эң көп 999). Чоңураак бөлүк өлчөмүн тандаңыз.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "«%@» мурунтан эле бар. Архивдин башка атын тандаңыз.";
+"Parçalara bölünüyor…" = "Бөлүктөргө бөлүнүүдө…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Киргизилген сырсөздөрдү Ачкычтар топтомунда (Keychain) сактоо";
+"Kayıtlı şifre: %ld" = "Сакталган сырсөздөр: %ld";
+"Tümünü Sil" = "Баарын өчүрүү";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Сырсөздөр ушул Mac’тин Ачкычтар топтомунда гана сакталат; Kesto аларды эч жакка жөнөтпөйт.";
+"Şifreler" = "Сырсөздөр";
+"Parçalara böl" = "Бөлүктөргө бөлүү";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Бул архивдин сырсөзүн Ачкычтар топтомунда сактоо";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Бул архивди кийинки жолу ачканыңызда Kesto сырсөз сурабайт. Ал macOS Ачкычтар топтомунда коопсуз сакталат.";
+"Bölme" = "Бөлбөө";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Бөлүктөр: аты.кеңейтүү.001, .002… — 7-Zip, WinRAR жана Kesto менен ачылат.";

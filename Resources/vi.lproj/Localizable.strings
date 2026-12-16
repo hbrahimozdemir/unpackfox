@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Không đủ dung lượng trống. Đã dừng giải nén để ổ đĩa không bị đầy (đã ghi %@).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Tệp nén này có tỷ lệ nén cao bất thường (có thể là bom zip). Đã dừng giải nén để an toàn (đã ghi %@).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Tệp nén chứa quá nhiều tệp (hơn %ld). Đã dừng giải nén để an toàn.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Quá nhiều phần (tối đa 999). Hãy chọn kích thước phần lớn hơn.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” đã tồn tại. Hãy chọn tên kho lưu trữ khác.";
+"Parçalara bölünüyor…" = "Đang chia thành các phần…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Lưu mật khẩu đã nhập vào Chuỗi khóa";
+"Kayıtlı şifre: %ld" = "Mật khẩu đã lưu: %ld";
+"Tümünü Sil" = "Xóa tất cả";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Mật khẩu chỉ được lưu trong Chuỗi khóa của máy Mac này; Kesto không bao giờ gửi đi đâu.";
+"Şifreler" = "Mật khẩu";
+"Parçalara böl" = "Chia thành các phần";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Lưu mật khẩu của kho lưu trữ này vào Chuỗi khóa";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto sẽ không hỏi mật khẩu lần sau khi bạn mở kho lưu trữ này. Mật khẩu được lưu an toàn trong Chuỗi khóa macOS.";
+"Bölme" = "Không chia";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Các phần: tên.đuôi.001, .002… — mở được bằng 7-Zip, WinRAR và Kesto.";

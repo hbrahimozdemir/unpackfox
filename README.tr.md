@@ -34,6 +34,11 @@ Arşivlerin içinde klasör gezer gibi dolaşırsınız.
 - **Sihirbaz:** yeni başlayanlar için adım adım çıkartma, arşiv oluşturma ve arşive ekleme;
   hedef varsayılan olarak Masaüstü, dosyalar arşiv adlı klasöre açılır
 - **Çok parçalı RAR:** `ad.part1.rar, ad.part2.rar…` ve `ad.rar, ad.r00, ad.r01…` arşivleri tek seferde açılır
+- **Parçalı arşiv:** 7Z, ZIP ya da TAR arşivlerini parçalara bölerek oluşturun (100 MB, 700 MB, 1 GB, 4 GB,
+  4,7 GB): `ad.7z.001, ad.7z.002…`, 7-Zip ve WinRAR'ın kullandığı biçim; Kesto hangi parçadan olursa açar
+- **Quick Look:** Finder'da arşivi seçip boşluk tuşuna basın, açmadan içindeki dosyaları görün
+- **Sürükle-bırak ile çıkartma:** arşivdeki dosyaları doğrudan Finder'a ya da başka bir uygulamaya sürükleyin
+- **Anahtar Zinciri:** isterseniz arşiv şifreleri macOS Anahtar Zinciri'ne kaydedilir, bir daha sorulmaz
 - Büyük arşivlerde hızlı: arşiv iki kez okunmaz, tek dosya görüntülerken gerisi okunmaz
 - **28 dil:** dünyada en çok konuşulan 21 dil, Geleneksel Çince ve Türk dilleri (aşağıya bakın); sistem diline göre
   otomatik seçilir, **Ayarlar**'dan uygulama içinde değiştirilebilir
@@ -150,6 +155,9 @@ Sources/
     SettingsView.swift    Ayarlar penceresi
     LegacyEncoding.swift  eski ZIP dosya adı kodlamaları
     KestoApp.swift        uygulama girişi, menüler, Finder servisleri
+    PasswordStore.swift   arşiv şifrelerini Anahtar Zinciri'nde saklama
+  KestoQuickLook/
+    PreviewProvider.swift Quick Look eklentisi: Finder'da arşiv içeriğini listeler
 scripts/
   build-app.sh     .app + DMG oluşturma
   check-strings.py eksik çevirileri denetler
@@ -163,10 +171,11 @@ Tests/             motor, RAR4/RAR5, çok parçalı ve güvenlik testleri
 ## Yol haritası
 
 - [x] Finder sağ tık menüsü (Servisler / Hızlı İşlemler)
-- [ ] Finder'da arşiv içeriği için Quick Look önizlemesi
-- [ ] Sık kullanılan şifreleri Anahtar Zinciri'nde saklama
-- [ ] Arşivden Finder'a sürükleyerek çıkartma
-- [ ] Çok parçalı arşiv oluşturma (bölme)
+- [x] Finder'da arşiv içeriği için Quick Look önizlemesi
+- [x] Şifreleri Anahtar Zinciri'nde saklama
+- [x] Arşivden Finder'a sürükleyerek çıkartma
+- [x] Çok parçalı arşiv oluşturma (bölme)
+- [ ] Apple onaylı (notarized) sürüm (Apple Developer hesabı gerektirir)
 
 Katkılarınızı bekliyoruz — issue açabilir ya da pull request gönderebilirsiniz.
 

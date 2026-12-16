@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Diskda yetarli boʻsh joy yoʻq. Disk toʻlib qolmasligi uchun chiqarish toʻxtatildi (%@ yozildi).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Bu arxiv gʻayrioddiy yuqori darajada siqilgan (zip-bomba boʻlishi mumkin). Xavfsizlik uchun chiqarish toʻxtatildi (%@ yozildi).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Arxivda fayllar juda koʻp (%ld dan ortiq). Xavfsizlik uchun chiqarish toʻxtatildi.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Qismlar juda koʻp (koʻpi bilan 999). Kattaroq qism hajmini tanlang.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” allaqachon mavjud. Boshqa arxiv nomini tanlang.";
+"Parçalara bölünüyor…" = "Qismlarga boʻlinmoqda…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Kiritilgan parollarni Kalitlar toʻplamida (Keychain) saqlash";
+"Kayıtlı şifre: %ld" = "Saqlangan parollar: %ld";
+"Tümünü Sil" = "Hammasini oʻchirish";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Parollar faqat shu Mac’ning Kalitlar toʻplamida saqlanadi; Kesto ularni hech qayerga yubormaydi.";
+"Şifreler" = "Parollar";
+"Parçalara böl" = "Qismlarga boʻlish";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Bu arxiv parolini Kalitlar toʻplamida saqlash";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Bu arxivni keyingi safar ochganingizda Kesto parol soʻramaydi. Parol macOS Kalitlar toʻplamida xavfsiz saqlanadi.";
+"Bölme" = "Boʻlmaslik";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Qismlar: nom.kengaytma.001, .002… — 7-Zip, WinRAR va Kesto bilan ochiladi.";

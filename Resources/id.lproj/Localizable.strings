@@ -222,3 +222,18 @@
 "Diskte yeterli boş yer yok. Çıkartma, diski doldurmamak için durduruldu (%@ yazıldı)." = "Ruang disk tidak cukup. Ekstraksi dihentikan agar disk tidak penuh (%@ ditulis).";
 "Bu arşiv olağandışı yüksek oranda sıkıştırılmış (zip bombası olabilir). Güvenlik için çıkartma durduruldu (%@ yazıldı)." = "Arsip ini dikompresi dengan rasio yang sangat tinggi (mungkin bom zip). Ekstraksi dihentikan demi keamanan (%@ ditulis).";
 "Arşivde çok fazla dosya var (%ld üzeri). Güvenlik için çıkartma durduruldu." = "Arsip berisi terlalu banyak file (lebih dari %ld). Ekstraksi dihentikan demi keamanan.";
+
+/* v2.5 */
+"Çok fazla parça (en fazla 999). Daha büyük bir parça boyutu seçin." = "Terlalu banyak bagian (maksimal 999). Pilih ukuran bagian yang lebih besar.";
+"“%@” zaten var. Başka bir arşiv adı seçin." = "“%@” sudah ada. Pilih nama arsip lain.";
+"Parçalara bölünüyor…" = "Membagi menjadi beberapa bagian…";
+"Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Simpan kata sandi yang dimasukkan di Rantai Kunci";
+"Kayıtlı şifre: %ld" = "Kata sandi tersimpan: %ld";
+"Tümünü Sil" = "Hapus Semua";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Kata sandi hanya disimpan di Rantai Kunci Mac ini; Kesto tidak pernah mengirimkannya ke mana pun.";
+"Şifreler" = "Kata Sandi";
+"Parçalara böl" = "Bagi menjadi beberapa bagian";
+"Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Simpan kata sandi arsip ini di Rantai Kunci";
+"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto tidak akan menanyakan kata sandi saat Anda membuka arsip ini lagi. Kata sandi disimpan dengan aman di Rantai Kunci macOS.";
+"Bölme" = "Jangan bagi";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Bagian: nama.ekst.001, .002… — dapat dibuka dengan 7-Zip, WinRAR, dan Kesto.";
