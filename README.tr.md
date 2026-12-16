@@ -3,13 +3,15 @@
 <h1 align="center">UnpackFox</h1>
 <p align="center"><b>Mac için ücretsiz RAR, ZIP ve 7Z açıcı — açık kaynak, klasik görünümlü arşiv yöneticisi</b><br>
 RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO ve daha fazlası<br><br>
-<a href="../../releases/latest"><b>⬇︎ Son sürümü indir</b></a> · <a href="README.md">English</a></p>
+<a href="../../releases/latest"><b>⬇︎ UnpackFox 1.2.0'ı indir</b></a> · <a href="CHANGELOG.md">Yenilikler</a> · <a href="README.md">English</a></p>
 
 ---
 
 UnpackFox, Windows'taki klasik arşiv programlarının alışık olduğunuz düzenini Mac'e getirir:
 büyük düğmeli komut şeridi, adres çubuğu, sütunlu dosya listesi ve durum çubuğu.
 Arşivlerin içinde klasör gezer gibi dolaşırsınız.
+
+> UnpackFox, 1.2.0 sürümünden önce **Kesto** adını taşıyordu. Projenin eski bağlantıları buraya yönlenir.
 
 
 <p align="center"><img src="docs/screenshots/unpackfox-tr.gif" width="760" alt="UnpackFox: RAR arşivinde gezinme, Sihirbaz ve Ayarlar"></p>
@@ -130,7 +132,7 @@ Gereksinimler: macOS 14+, Xcode 15+ (ya da Command Line Tools).
 ```bash
 git clone https://github.com/hbrahimozdemir/UnpackFox.git
 cd UnpackFox
-./scripts/build-app.sh 1.0.0 --dmg   # build/UnpackFox.app ve build/UnpackFox-1.0.0.dmg
+./scripts/build-app.sh 1.2.0 --dmg   # build/UnpackFox.app ve build/UnpackFox-1.2.0.dmg
 swift test                           # motor testleri
 ```
 
