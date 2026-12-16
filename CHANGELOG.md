@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3
+
+- Fix: dragging files out of an archive to Finder works again (broken in 1.2.2).
+  Double-clicking a folder's name still opens it.
+
 ## 1.2.2
 
 - Fix: double-clicking a folder's name inside an archive opens it again (only the other columns worked in 1.2.1).

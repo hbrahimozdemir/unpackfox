@@ -3,7 +3,7 @@
 <h1 align="center">UnpackFox</h1>
 <p align="center"><b>Free RAR, ZIP and 7Z extractor for Mac — an open-source, classic-style archive manager</b><br>
 RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO and more<br><br>
-<a href="../../releases/latest"><b>⬇︎ Download UnpackFox 1.2.2</b></a> · <a href="https://hbrahimozdemir.github.io/unpackfox/">Website</a> · <a href="CHANGELOG.md">What's new</a> · <a href="README.tr.md">Türkçe</a></p>
+<a href="../../releases/latest"><b>⬇︎ Download UnpackFox 1.2.3</b></a> · <a href="https://hbrahimozdemir.github.io/unpackfox/">Website</a> · <a href="CHANGELOG.md">What's new</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ---
 
@@ -131,7 +131,7 @@ Requirements: macOS 14+, Xcode 15+ (or the Command Line Tools).
 ```bash
 git clone https://github.com/hbrahimozdemir/unpackfox.git
 cd UnpackFox
-./scripts/build-app.sh 1.2.2 --dmg   # build/UnpackFox.app and build/UnpackFox-1.2.2.dmg
+./scripts/build-app.sh 1.2.3 --dmg   # build/UnpackFox.app and build/UnpackFox-1.2.3.dmg
 swift test                           # engine and security tests
 ```
 
