@@ -1,0 +1,19 @@
+#!/bin/bash
+# GitHub deposunu oluşturur (ya da var olanı günceller), açıklama ve konuları ayarlar, kodu gönderir.
+# Kullanım: ./scripts/publish-github.sh [kullanıcı/depo]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+REPO="${1:-hbrahimozdemir/Kesto}"
+DESC="Mac için ücretsiz RAR, ZIP, 7Z açıcı — WinRAR tarzı, açık kaynak arşiv yöneticisi · Free RAR/ZIP/7Z extractor for macOS, a WinRAR alternative"
+TOPICS="rar,unrar,rar-extractor,winrar-alternative,mac,macos,macos-app,swift,swiftui,archive,archive-manager,zip,7z,7zip,extractor,decompression,libarchive,turkish,open-source"
+
+if gh repo view "$REPO" >/dev/null 2>&1; then
+    echo "▸ Depo zaten var: $REPO"
+else
+    echo "▸ Depo oluşturuluyor: $REPO (herkese açık)"
+    gh repo create "$REPO" --public --description "$DESC" --source . --remote origin
+fi
+git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://github.com/$REPO.git"
+gh repo edit "$REPO" --description "$DESC" --homepage "https://github.com/$REPO/releases/latest" --add-topic "$TOPICS"
+git push -u origin main
+echo "✓ https://github.com/$REPO"

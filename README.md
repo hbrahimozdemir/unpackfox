@@ -62,6 +62,36 @@ Arşivlerin içinde klasör gezer gibi dolaşırsınız.
 Arşiv dosyalarına sağ tıklayıp **Birlikte Aç → Kesto** diyebilirsiniz. Varsayılan yapmak için:
 dosyaya sağ tık → **Bilgi Al → Birlikte aç: Kesto → Tümünü Değiştir**.
 
+## Sık sorulan sorular
+
+**Mac'te RAR dosyası nasıl açılır?**
+Kesto'yu kurun, `.rar` dosyasına çift tıklayın (ya da sağ tık → **Birlikte Aç → Kesto**). İçeriği
+klasör gibi gezebilir, **Buraya Çıkart** ya da **Klasöre Çıkart** ile tek tıkla açabilirsiniz.
+Finder'da sağ tık → **Hızlı İşlemler → Kesto: Buraya Çıkart** da çalışır.
+
+**WinRAR'ın Mac sürümü var mı? Kesto WinRAR alternatifi mi?**
+WinRAR'ın grafik arayüzlü bir Mac sürümü yoktur. Kesto, WinRAR'a alışkın kullanıcılar için
+benzer düzende (komut şeridi, adres çubuğu, dosya listesi, sihirbaz) **ücretsiz bir alternatiftir**.
+Kesto, RARLAB ya da WinRAR ile bağlantılı değildir.
+
+**Çok parçalı (part1.rar, part2.rar) arşivleri açabilir mi?**
+Evet. `ad.part1.rar, ad.part2.rar…` ve `ad.rar, ad.r00, ad.r01…` arşivleri, hangi parçaya
+tıklarsanız tıklayın tek seferde açılır.
+
+**Şifreli RAR açılabilir mi?**
+Şifreli ZIP ve 7Z açılabilir. Şifreli RAR, kullanılan libarchive kitaplığı tarafından henüz
+desteklenmiyor.
+
+**Kesto RAR oluşturabilir mi?**
+Hayır. RAR biçimiyle arşiv oluşturmak yalnızca RARLAB'in lisanslı aracıyla mümkündür.
+Kesto ZIP, 7Z ve TAR.GZ/XZ/BZ2 oluşturur.
+
+**Ücretsiz mi? Reklam var mı?**
+Tamamen ücretsiz, reklamsız ve açık kaynaklıdır (MIT lisansı). İnternete bağlanmaz, veri toplamaz.
+
+**Hangi macOS sürümlerinde çalışır?**
+macOS 14 Sonoma ve sonrası; Apple Silicon (M1, M2, M3, M4…) ve Intel Mac'lerde.
+
 ## Kısayollar
 
 | Kısayol | Komut |
@@ -159,7 +189,24 @@ python3 scripts/check-strings.py
 <a id="english"></a>
 ### English
 
-**Kesto** (Esperanto for "box, chest") is a free, open-source (MIT) archive manager for macOS with a
-classic, Windows-style archiver interface, available in 27 languages. It opens RAR (v4/v5), ZIP, 7Z, TAR.*, CAB, ISO and more, and creates
-ZIP (incl. AES-256 encryption), 7Z and TAR.* archives using the libarchive library bundled with macOS.
-Build with `./scripts/build-app.sh`. The UI follows the system language and can be changed in Settings; translation fixes are welcome — see `Resources/`.
+**Kesto** (Esperanto for "box, chest") is a **free RAR, ZIP and 7Z extractor for Mac** — an open-source
+(MIT) archive manager with a classic, WinRAR-style interface (command strip, address bar, file list,
+wizard), available in 27 languages.
+
+- **Open RAR files on Mac:** RAR4 and RAR5, including multi-part `name.part1.rar` / `name.r00` archives,
+  plus ZIP, 7Z, TAR, GZ, XZ, BZ2, CAB, ISO and more
+- **Create** ZIP (with AES-256 encryption), 7Z and TAR.* archives; add to or delete from existing ones
+- **Extract Here / Extract to Folder** in one click, or from the Finder right-click menu (Quick Actions)
+- **Safe extraction:** protection against path-traversal and link attacks, Gatekeeper quarantine
+  propagation, zip-bomb and disk-space limits
+- Universal app for Apple Silicon and Intel, no third-party dependencies, no ads, no tracking
+
+**Is there WinRAR for Mac?** WinRAR has no graphical Mac version. Kesto is a free **WinRAR alternative
+for Mac** with a familiar layout. It is not affiliated with RARLAB or WinRAR, and it cannot *create* RAR
+archives (that requires RARLAB's licensed tool); it opens and extracts them.
+
+**Download:** [latest release](../../releases/latest) · **Build:** `./scripts/build-app.sh 1.0.0 --dmg`.
+The UI follows the system language and can be changed in Settings; translation fixes are welcome — see `Resources/`.
+
+<sub>Keywords: mac rar, rar for mac, open rar on mac, unrar mac, winrar mac, winrar alternative mac,
+rar extractor, 7z mac, zip mac, archive utility, macOS archiver, RAR açma, Mac RAR açıcı.</sub>
