@@ -3,7 +3,7 @@
 ## 1.2.0 — UnpackFox
 
 - **New name: UnpackFox** (formerly Kesto) and a new fox icon. The old GitHub address redirects here.
-- **Wizard button** now shows a fox holding a magic wand.
+- **Wizard** button and window now show a fox holding a magic wand, matching the app icon.
 - **Drag files out of archives into Finder** now works: drag a file or folder by its name to the
   Desktop or any Finder window and it is extracted there.
 - About window shows a short description and the project link.
