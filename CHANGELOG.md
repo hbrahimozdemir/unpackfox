@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Fix: double-clicking a folder's name inside an archive opens it again (only the other columns worked in 1.2.1).
+  Dragging out to Finder now starts from anywhere on the row.
+
 ## 1.2.1
 
 - Security: dragging a crafted ".." item out of an archive can no longer hand Finder files from outside it.

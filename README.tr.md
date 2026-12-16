@@ -3,7 +3,7 @@
 <h1 align="center">UnpackFox</h1>
 <p align="center"><b>Mac için ücretsiz RAR, ZIP ve 7Z açıcı — açık kaynak, klasik görünümlü arşiv yöneticisi</b><br>
 RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO ve daha fazlası<br><br>
-<a href="../../releases/latest"><b>⬇︎ UnpackFox 1.2.1’i indir</b></a> · <a href="https://hbrahimozdemir.github.io/unpackfox/tr/">Web sitesi</a> · <a href="CHANGELOG.md">Yenilikler</a> · <a href="README.md">English</a></p>
+<a href="../../releases/latest"><b>⬇︎ UnpackFox 1.2.2’yi indir</b></a> · <a href="https://hbrahimozdemir.github.io/unpackfox/tr/">Web sitesi</a> · <a href="CHANGELOG.md">Yenilikler</a> · <a href="README.md">English</a></p>
 
 ---
 
@@ -132,7 +132,7 @@ Gereksinimler: macOS 14+, Xcode 15+ (ya da Command Line Tools).
 ```bash
 git clone https://github.com/hbrahimozdemir/unpackfox.git
 cd UnpackFox
-./scripts/build-app.sh 1.2.1 --dmg   # build/UnpackFox.app ve build/UnpackFox-1.2.1.dmg
+./scripts/build-app.sh 1.2.2 --dmg   # build/UnpackFox.app ve build/UnpackFox-1.2.2.dmg
 swift test                           # motor testleri
 ```
 
