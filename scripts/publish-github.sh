@@ -14,6 +14,6 @@ else
     gh repo create "$REPO" --public --description "$DESC" --source . --remote origin
 fi
 git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://github.com/$REPO.git"
-gh repo edit "$REPO" --description "$DESC" --homepage "https://github.com/$REPO/releases/latest" --add-topic "$TOPICS"
+gh repo edit "$REPO" --description "$DESC" --homepage "https://hbrahimozdemir.github.io/UnpackFox/" --add-topic "$TOPICS"
 git push -u origin main
 echo "✓ https://github.com/$REPO"
