@@ -289,7 +289,11 @@ struct FileTable: View {
                     }
                     Text(item.name + (item.isEncrypted ? " *" : ""))
                         .lineLimit(1).truncationMode(.middle)
+                    Spacer(minLength: 0)
                 }
+                .contentShape(Rectangle())
+                // Finder'a sürükle: arşivdeki öğe sürükleme başlarken geçici klasöre çıkartılır
+                .onDrag { model.dragProvider(for: item) ?? NSItemProvider() }
             }
             .width(min: 180, ideal: 340)
 
@@ -312,8 +316,7 @@ struct FileTable: View {
             .width(min: 110, ideal: 140)
         } rows: {
             ForEach(model.items) { item in
-                // Finder'a sürükle: arşivdeki öğe bırakıldığı yere çıkartılır
-                TableRow(item).itemProvider { model.dragProvider(for: item) }
+                TableRow(item)
             }
         }
         .contextMenu(forSelectionType: Item.ID.self) { ids in

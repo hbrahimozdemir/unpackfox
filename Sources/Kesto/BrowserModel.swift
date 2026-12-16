@@ -883,10 +883,11 @@ final class BrowserModel: ObservableObject {
         }
     }
 
-    static let dragLog = Logger(subsystem: "io.github.kesto-app.Kesto", category: "drag")
+    nonisolated static let dragLog = Logger(subsystem: "io.github.kesto-app.Kesto", category: "drag")
 
-    /// Finder'ın dosya olarak kabul ettiği tür "public.file-url"dir. NSItemProvider(object: NSURL)
-    /// SwiftUI'de yalnızca "public.url" olarak gidiyor ve Finder bırakılanı yok sayıyor.
+    /// Finder'ın dosya olarak kabul ettiği tür "public.file-url"dir; NSURL tek başına bazı yollarda
+    /// yalnızca "public.url" olarak gidiyor. İkisi de verilir. Sürükleme, tablo satırı yerine dosya adı
+    /// hücresinden (.onDrag) başlar: SwiftUI Table'ın satır sürüklemesi Finder'a ulaşmıyor.
     nonisolated static func fileDragProvider(_ url: URL) -> NSItemProvider {
         let provider = NSItemProvider()
         provider.suggestedName = url.lastPathComponent
@@ -894,6 +895,7 @@ final class BrowserModel: ObservableObject {
             done(url.absoluteURL.dataRepresentation, nil)
             return nil
         }
+        provider.registerObject(url as NSURL, visibility: .all)
         return provider
     }
     private var dragCache: [String: URL] = [:]
