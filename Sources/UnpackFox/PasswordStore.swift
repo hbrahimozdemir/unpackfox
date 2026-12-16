@@ -4,7 +4,7 @@ import Security
 /// Arşiv şifrelerini macOS Anahtar Zinciri'nde saklar. Her arşiv için bir kayıt; anahtar, arşivin
 /// (çok parçalıysa ilk parçasının) tam yoludur. Şifreler hiçbir zaman diskte düz metin olarak tutulmaz.
 enum PasswordStore {
-    static let service = "io.github.kesto-app.Kesto.archive-password"
+    static let service = "io.github.unpackfox.UnpackFox.archive-password"
 
     static func account(for url: URL) -> String {
         ArchiveEngine.firstVolume(url).standardizedFileURL.resolvingSymlinksInPath().path
@@ -36,8 +36,8 @@ enum PasswordStore {
         guard status == errSecItemNotFound else { return false }
         var add = baseQuery(acc)
         add[kSecValueData as String] = data
-        add[kSecAttrLabel as String] = "Kesto: " + ArchiveEngine.firstVolume(url).lastPathComponent
-        add[kSecAttrDescription as String] = "Kesto archive password"
+        add[kSecAttrLabel as String] = "UnpackFox: " + ArchiveEngine.firstVolume(url).lastPathComponent
+        add[kSecAttrDescription as String] = "UnpackFox archive password"
         return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
     }
 

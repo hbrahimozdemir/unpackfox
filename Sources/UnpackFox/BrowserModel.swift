@@ -720,7 +720,7 @@ final class BrowserModel: ObservableObject {
         // Tek öğe sembolik bağlantıysa (ör. etc -> /etc) dışarı taşınmaz
         guard lstat(folder.appendingPathComponent(items[0]).path, &st) == 0, (st.st_mode & S_IFMT) != S_IFLNK else { return folder }
         let parent = folder.deletingLastPathComponent()
-        let tmp = parent.appendingPathComponent(".kesto-\(UUID().uuidString.prefix(8))")
+        let tmp = parent.appendingPathComponent(".unpackfox-\(UUID().uuidString.prefix(8))")
         do {
             try fm.moveItem(at: folder, to: tmp)
             let target = uniqueFolder(parent.appendingPathComponent(items[0]))
@@ -842,9 +842,9 @@ final class BrowserModel: ObservableObject {
         }
     }
 
-    /// "Görüntüle" ile açılan ve Finder'a sürüklenen dosyaların geçici klasörü (yalnızca Kesto'ya ait).
+    /// "Görüntüle" ile açılan ve Finder'a sürüklenen dosyaların geçici klasörü (yalnızca UnpackFox'ya ait).
     nonisolated static var viewFolder: URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("io.github.kesto-app.Kesto/view", isDirectory: true)
+        FileManager.default.temporaryDirectory.appendingPathComponent("io.github.unpackfox.UnpackFox/view", isDirectory: true)
     }
 
     // MARK: Sürükle-bırak
@@ -883,7 +883,7 @@ final class BrowserModel: ObservableObject {
         }
     }
 
-    nonisolated static let dragLog = Logger(subsystem: "io.github.kesto-app.Kesto", category: "drag")
+    nonisolated static let dragLog = Logger(subsystem: "io.github.unpackfox.UnpackFox", category: "drag")
 
     /// Finder'ın dosya olarak kabul ettiği tür "public.file-url"dir; NSURL tek başına bazı yollarda
     /// yalnızca "public.url" olarak gidiyor. İkisi de verilir. Sürükleme, tablo satırı yerine dosya adı
@@ -1076,7 +1076,7 @@ final class BrowserModel: ObservableObject {
     // MARK: Sürükle-bırak
 
     func handleDrop(_ urls: [URL]) {
-        // Kesto'nun kendi listesinden sürüklenip yine Kesto'ya bırakılanları yok say
+        // UnpackFox'nun kendi listesinden sürüklenip yine UnpackFox'ya bırakılanları yok say
         let own = Self.viewFolder.resolvingSymlinksInPath().path + "/"
         let urls = urls.filter { !$0.resolvingSymlinksInPath().path.hasPrefix(own) }
         guard !urls.isEmpty else { return }

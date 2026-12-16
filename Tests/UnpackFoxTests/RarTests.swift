@@ -1,5 +1,5 @@
 import XCTest
-@testable import Kesto
+@testable import UnpackFox
 
 /// RAR oluşturma aracı (rar) lisanslı olduğundan, testler için küçük "stored"
 /// (sıkıştırmasız) RAR4 ve RAR5 arşivlerini biçim belgesine göre elle üretiyoruz.
@@ -96,13 +96,13 @@ final class RarTests: XCTestCase {
         .init(name: "Belgeler", data: Data(), isDir: true),
         .init(name: "Belgeler/çalışma planı.txt", data: Data("Toplantı: Perşembe 14:00".utf8), isDir: false),
         .init(name: "Belgeler/şema.bin", data: Data((0..<5000).map { UInt8($0 % 251) }), isDir: false),
-        .init(name: "oku beni.txt", data: Data("Kesto RAR testi ığüşöç İ".utf8), isDir: false),
+        .init(name: "oku beni.txt", data: Data("UnpackFox RAR testi ığüşöç İ".utf8), isDir: false),
     ]
 
     override func setUp() { setlocale(LC_CTYPE, "UTF-8") }
 
     func check(_ data: Data, ext: String) throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("kesto-rar-\(UUID().uuidString)")
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("unpackfox-rar-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let rar = root.appendingPathComponent("test.\(ext)")
@@ -186,7 +186,7 @@ final class MultiVolumeTests: XCTestCase {
     var dir: URL!
     override func setUpWithError() throws {
         setlocale(LC_CTYPE, "UTF-8")
-        dir = FileManager.default.temporaryDirectory.appendingPathComponent("kesto-vol-\(UUID().uuidString)")
+        dir = FileManager.default.temporaryDirectory.appendingPathComponent("unpackfox-vol-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     }
     override func tearDownWithError() throws { try? FileManager.default.removeItem(at: dir) }
@@ -226,7 +226,7 @@ final class EarlyStopTests: XCTestCase {
     func testSelectedFileStopsEarlyAndExtractsOnlyIt() throws {
         setlocale(LC_CTYPE, "UTF-8")
         let files = RarTests().files
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("kesto-early-\(UUID().uuidString)")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("unpackfox-early-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let rar = dir.appendingPathComponent("a.rar")

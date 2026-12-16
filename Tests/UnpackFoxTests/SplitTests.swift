@@ -1,12 +1,12 @@
 import Foundation
 import XCTest
-@testable import Kesto
+@testable import UnpackFox
 
 final class SplitTests: XCTestCase {
     private var dir: URL!
 
     override func setUpWithError() throws {
-        dir = FileManager.default.temporaryDirectory.appendingPathComponent("kesto-split-\(UUID().uuidString)")
+        dir = FileManager.default.temporaryDirectory.appendingPathComponent("unpackfox-split-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     }
 
@@ -116,7 +116,7 @@ final class SplitTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: folder.appendingPathComponent("b.bin")), files["alt/b.bin"])
         let file = try BrowserModel.extractForDrag(archive: archive, id: "src/c.txt", name: "c.txt", inner: "src", password: nil)
         XCTAssertEqual(try Data(contentsOf: file), files["c.txt"])
-        XCTAssertTrue(file.path.hasPrefix(BrowserModel.viewFolder.path), "yalnızca Kesto'nun geçici klasörüne")
+        XCTAssertTrue(file.path.hasPrefix(BrowserModel.viewFolder.path), "yalnızca UnpackFox'nun geçici klasörüne")
         try? FileManager.default.removeItem(at: folder.deletingLastPathComponent())
         try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
     }

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Kesto.app'i derler, paketler ve (isteğe bağlı) DMG oluşturur.
+# UnpackFox.app'i derler, paketler ve (isteğe bağlı) DMG oluşturur.
 # Kullanım: ./scripts/build-app.sh [sürüm] [--dmg]
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -7,24 +7,24 @@ cd "$(dirname "$0")/.."
 VERSION="${1:-1.0.0}"
 # Sürüm Info.plist'e sed ile yazılıyor: yalnızca güvenli karakterler
 [[ "$VERSION" =~ ^[0-9A-Za-z.-]+$ ]] || { echo "Geçersiz sürüm: $VERSION" >&2; exit 1; }
-APP="build/Kesto.app"
+APP="build/UnpackFox.app"
 
 echo "▸ Derleniyor (release, Apple Silicon + Intel)…"
 swift build -c release --arch arm64 --arch x86_64
 BINDIR="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
-BIN="$BINDIR/Kesto"
+BIN="$BINDIR/UnpackFox"
 
 echo "▸ Paketleniyor: $APP"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN" "$APP/Contents/MacOS/Kesto"
+cp "$BIN" "$APP/Contents/MacOS/UnpackFox"
 sed "s/__VERSION__/$VERSION/g" Resources/Info.plist > "$APP/Contents/Info.plist"
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
 
 echo "▸ Quick Look eklentisi paketleniyor…"
-APPEX="$APP/Contents/PlugIns/KestoQuickLook.appex"
+APPEX="$APP/Contents/PlugIns/UnpackFoxQuickLook.appex"
 mkdir -p "$APPEX/Contents/MacOS"
-cp "$BINDIR/KestoQuickLook" "$APPEX/Contents/MacOS/KestoQuickLook"
+cp "$BINDIR/UnpackFoxQuickLook" "$APPEX/Contents/MacOS/UnpackFoxQuickLook"
 sed "s/__VERSION__/$VERSION/g" Resources/QuickLook/Info.plist > "$APPEX/Contents/Info.plist"
 
 echo "▸ Çeviriler denetleniyor…"
@@ -54,11 +54,11 @@ codesign --verify --deep --strict "$APP"
 if [[ "${2:-}" == "--dmg" ]]; then
     echo "▸ DMG oluşturuluyor…"
     STAGE="build/dmg"
-    rm -rf "$STAGE" "build/Kesto-$VERSION.dmg"
+    rm -rf "$STAGE" "build/UnpackFox-$VERSION.dmg"
     mkdir -p "$STAGE"
     cp -R "$APP" "$STAGE/"
     ln -s /Applications "$STAGE/Applications"
-    hdiutil create -volname "Kesto $VERSION" -srcfolder "$STAGE" -ov -format UDZO "build/Kesto-$VERSION.dmg" >/dev/null
-    echo "✓ build/Kesto-$VERSION.dmg"
+    hdiutil create -volname "UnpackFox $VERSION" -srcfolder "$STAGE" -ov -format UDZO "build/UnpackFox-$VERSION.dmg" >/dev/null
+    echo "✓ build/UnpackFox-$VERSION.dmg"
 fi
 echo "✓ $APP hazır"

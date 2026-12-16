@@ -1,4 +1,4 @@
-/* Kesto – Español */
+/* UnpackFox – Español */
 
 "Arşiv açılamadı: %@" = "No se ha podido abrir el archivo comprimido: %@";
 "Okuma hatası: %@" = "Error de lectura: %@";
@@ -69,7 +69,7 @@
 "Üst Klasör" = "Carpeta superior";
 "%ld dosya" = "%ld archivos";
 "Tamam" = "Aceptar";
-"Kesto GitHub Sayfası" = "Kesto en GitHub";
+"UnpackFox GitHub Sayfası" = "UnpackFox en GitHub";
 "Seçili dosyaları arşive ekle (⌥⌘A)" = "Añadir los archivos seleccionados a un archivo comprimido (⌥⌘A)";
 "Çıkartma yolu ve seçenekleri (⌥⌘E)" = "Ruta y opciones de extracción (⌥⌘E)";
 "Arşiv adlı klasöre çıkart" = "Extraer en una carpeta con el nombre del archivo comprimido";
@@ -204,11 +204,11 @@
 "Hatasız çıkartılan arşivi çöp sepetine taşı" = "Trasladar el archivo comprimido a la Papelera tras una extracción sin errores";
 "Eski ZIP dosya adı kodlaması" = "Codificación de nombres en ZIP antiguos";
 "Windows'ta oluşturulmuş eski ZIP'lerde dosya adları bozuk görünüyorsa değiştirin." = "Cámbiala si los nombres de archivo de ZIP antiguos creados en Windows se ven ilegibles.";
-"Kesto, arşivler için varsayılan uygulama." = "Kesto es la app por omisión para archivos comprimidos.";
-"RAR, ZIP, 7Z… dosyalarını çift tıklayınca Kesto ile aç." = "Abrir con Kesto los archivos RAR, ZIP, 7Z… al hacer doble clic.";
+"UnpackFox, arşivler için varsayılan uygulama." = "UnpackFox es la app por omisión para archivos comprimidos.";
+"RAR, ZIP, 7Z… dosyalarını çift tıklayınca UnpackFox ile aç." = "Abrir con UnpackFox los archivos RAR, ZIP, 7Z… al hacer doble clic.";
 "Varsayılan Yap" = "Definir por omisión";
 "Bazı türler ayarlanamadı. Finder'da dosyaya sağ tıklayıp Bilgi Al → Birlikte aç → Tümünü Değiştir yolunu kullanın." = "No se pudieron configurar algunos tipos. En el Finder, haz clic derecho en un archivo y usa Obtener información → Abrir con → Cambiar todo…";
-"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “Kesto” komutlarını kullanabilirsiniz." = "En el Finder, haz clic derecho en los archivos y usa los comandos “Kesto” de Acciones rápidas (o Servicios).";
+"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “UnpackFox” komutlarını kullanabilirsiniz." = "En el Finder, haz clic derecho en los archivos y usa los comandos “UnpackFox” de Acciones rápidas (o Servicios).";
 "Finder" = "Finder";
 
 /* v2.2 */
@@ -230,10 +230,10 @@
 "Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Guardar las contraseñas introducidas en el llavero";
 "Kayıtlı şifre: %ld" = "Contraseñas guardadas: %ld";
 "Tümünü Sil" = "Eliminar todas";
-"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Las contraseñas solo se guardan en el llavero de este Mac; Kesto nunca las envía a ningún sitio.";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez." = "Las contraseñas solo se guardan en el llavero de este Mac; UnpackFox nunca las envía a ningún sitio.";
 "Şifreler" = "Contraseñas";
 "Parçalara böl" = "Dividir en partes";
 "Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Guardar la contraseña de este archivo en el llavero";
-"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto no te pedirá la contraseña la próxima vez que abras este archivo. Se guarda de forma segura en el llavero de macOS.";
+"UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "UnpackFox no te pedirá la contraseña la próxima vez que abras este archivo. Se guarda de forma segura en el llavero de macOS.";
 "Bölme" = "No dividir";
-"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Partes: nombre.ext.001, .002… — se abren con 7-Zip, WinRAR y Kesto.";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır." = "Partes: nombre.ext.001, .002… — se abren con 7-Zip, WinRAR y UnpackFox.";

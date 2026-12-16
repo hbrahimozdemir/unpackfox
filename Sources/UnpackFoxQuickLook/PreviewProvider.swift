@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 
 /// Finder'da arşivi seçip boşluk tuşuna basınca içindeki dosyaların listesini gösterir.
 /// Yalnızca başlıklar okunur; hiçbir dosya çıkartılmaz, diske yazılmaz, ağa bağlanılmaz.
-@objc(KestoPreviewProvider)
+@objc(UnpackFoxPreviewProvider)
 final class PreviewProvider: QLPreviewProvider, QLPreviewingController {
     private static let maxRows = 2_000
 
@@ -89,7 +89,7 @@ final class PreviewProvider: QLPreviewProvider, QLPreviewingController {
         .note { color: #888; padding: 0 16px; }
         </style></head><body>
         <header><h1>\(esc(url.lastPathComponent))</h1>
-        <div class=sub>\(esc(String(format: L.summary, r.total, bf.string(fromByteCount: r.bytes))))\(r.format.isEmpty ? "" : " · " + esc(r.format)) · Kesto</div></header>
+        <div class=sub>\(esc(String(format: L.summary, r.total, bf.string(fromByteCount: r.bytes))))\(r.format.isEmpty ? "" : " · " + esc(r.format)) · UnpackFox</div></header>
         <table>\(body)</table>\(notes)
         </body></html>
         """

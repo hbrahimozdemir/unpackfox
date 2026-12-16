@@ -219,7 +219,7 @@ struct PasswordSheet: View {
             SecureField(L("Şifre"), text: $password)
                 .onSubmit(submit)
             Toggle(L("Bu arşivin şifresini Anahtar Zinciri'ne kaydet"), isOn: $remember)
-                .help(L("Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır."))
+                .help(L("UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır."))
             HStack {
                 Spacer()
                 Button(L("İptal"), action: dismiss).keyboardShortcut(.cancelAction)
@@ -318,7 +318,7 @@ struct SplitSizePicker: View {
             }
             .labelsHidden()
             if size > 0 {
-                Text(L("Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır."))
+                Text(L("Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır."))
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

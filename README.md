@@ -1,18 +1,17 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Kesto icon"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="UnpackFox icon"></p>
 
-<h1 align="center">Kesto</h1>
+<h1 align="center">UnpackFox</h1>
 <p align="center"><b>Free RAR, ZIP and 7Z extractor for Mac — an open-source, classic-style archive manager</b><br>
-<i>Kesto</i> means "box, chest" in Esperanto.<br>
 RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO and more<br><br>
 <a href="../../releases/latest"><b>⬇︎ Download the latest release</b></a> · <a href="README.tr.md">Türkçe</a></p>
 
 ---
 
-Kesto brings the familiar layout of classic Windows archivers to the Mac: a command strip with big
+UnpackFox brings the familiar layout of classic Windows archivers to the Mac: a command strip with big
 buttons, an address bar, a file list with columns and a status bar. You browse inside archives just
 like folders. If you are coming from WinRAR, you will feel at home.
 
-<p align="center"><img src="docs/screenshots/kesto-en.gif" width="760" alt="Kesto: browsing a RAR archive, the Wizard and Settings"></p>
+<p align="center"><img src="docs/screenshots/unpackfox-en.gif" width="760" alt="UnpackFox: browsing a RAR archive, the Wizard and Settings"></p>
 
 <table>
 <tr><td><img src="docs/screenshots/en-2-archive.png" alt="Browsing inside a RAR archive"></td>
@@ -35,7 +34,7 @@ like folders. If you are coming from WinRAR, you will feel at home.
 - **Multi-part RAR:** `name.part1.rar, name.part2.rar…` and `name.rar, name.r00, name.r01…` open in one go,
   whichever part you click
 - **Split archives:** create 7Z, ZIP or TAR archives in parts (100 MB, 700 MB, 1 GB, 4 GB, 4.7 GB) as
-  `name.7z.001, name.7z.002…`, the same format 7-Zip and WinRAR use; Kesto opens them from any part
+  `name.7z.001, name.7z.002…`, the same format 7-Zip and WinRAR use; UnpackFox opens them from any part
 - **Quick Look:** select an archive in Finder and press Space to see the files inside without opening it
 - **Drag files out** of an archive straight into Finder or any other app
 - **Keychain:** optionally save archive passwords in the macOS Keychain so you aren't asked again
@@ -47,7 +46,7 @@ like folders. If you are coming from WinRAR, you will feel at home.
 - Double-click a file inside an archive to open it
 - Drag and drop: drop files on the window to archive them; drop an archive to open it
 - **Finder right-click menu:** right-click files → Quick Actions / Services →
-  *Kesto: Extract Here*, *Kesto: Extract to Folder*, *Kesto: Compress*
+  *UnpackFox: Extract Here*, *UnpackFox: Extract to Folder*, *UnpackFox: Compress*
 - **Smart extract:** no nested `project/project` folder when the archive already has a single top folder
 - Optional: move a successfully extracted archive (all of its parts) to the Trash
 - **Old ZIP file names:** Turkish (CP857), Cyrillic (CP866), Japanese, Chinese, Korean, Arabic… encodings,
@@ -60,32 +59,32 @@ like folders. If you are coming from WinRAR, you will feel at home.
 - Universal app for Apple Silicon and Intel, no third-party dependencies, no ads, no tracking
 
 > **About creating RAR files:** the RAR format belongs to RARLAB, and *creating* RAR archives is only
-> possible with their licensed `rar` tool. Kesto **opens and extracts** RAR archives but does not create
+> possible with their licensed `rar` tool. UnpackFox **opens and extracts** RAR archives but does not create
 > them. For new archives, 7Z (best compression) or ZIP (widest compatibility) is recommended.
 
 ## Installation
 
-1. Download the latest `Kesto-x.y.z.dmg` from the [Releases](../../releases) page.
-2. Open the DMG and drag **Kesto** into **Applications**.
+1. Download the latest `UnpackFox-x.y.z.dmg` from the [Releases](../../releases) page.
+2. Open the DMG and drag **UnpackFox** into **Applications**.
 3. On first launch macOS may warn you, because the app is not notarized by Apple.
    Go to **System Settings → Privacy & Security → "Open Anyway"**, or run in Terminal:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/Kesto.app
+   xattr -dr com.apple.quarantine /Applications/UnpackFox.app
    ```
 
-You can right-click archives and choose **Open With → Kesto**. To make it the default: right-click
-a file → **Get Info → Open with: Kesto → Change All**, or use **Settings → Finder → Make Default**.
+You can right-click archives and choose **Open With → UnpackFox**. To make it the default: right-click
+a file → **Get Info → Open with: UnpackFox → Change All**, or use **Settings → Finder → Make Default**.
 
 ## FAQ
 
 **How do I open a RAR file on a Mac?**
-Install Kesto and double-click the `.rar` file (or right-click → **Open With → Kesto**). Browse its
+Install UnpackFox and double-click the `.rar` file (or right-click → **Open With → UnpackFox**). Browse its
 contents like a folder, then use **Extract Here** or **Extract to Folder**. Right-clicking in Finder →
-**Quick Actions → Kesto: Extract Here** works too.
+**Quick Actions → UnpackFox: Extract Here** works too.
 
-**Is there WinRAR for Mac? Is Kesto a WinRAR alternative?**
-WinRAR has no graphical Mac version. Kesto is a **free WinRAR alternative for Mac** with a similar
-layout (command strip, address bar, file list, wizard). Kesto is not affiliated with RARLAB or WinRAR.
+**Is there WinRAR for Mac? Is UnpackFox a WinRAR alternative?**
+WinRAR has no graphical Mac version. UnpackFox is a **free WinRAR alternative for Mac** with a similar
+layout (command strip, address bar, file list, wizard). UnpackFox is not affiliated with RARLAB or WinRAR.
 
 **Can it open multi-part archives (part1.rar, part2.rar)?**
 Yes. `name.part1.rar, name.part2.rar…` and `name.rar, name.r00, name.r01…` archives open in one go,
@@ -93,10 +92,10 @@ whichever part you click.
 
 **Can it open password-protected RAR files?**
 Encrypted ZIP and 7Z archives are supported. Encrypted RAR is not yet supported by libarchive, the
-library Kesto uses.
+library UnpackFox uses.
 
-**Can Kesto create RAR files?**
-No. Creating RAR archives requires RARLAB's licensed tool. Kesto creates ZIP, 7Z and TAR.GZ/XZ/BZ2.
+**Can UnpackFox create RAR files?**
+No. Creating RAR archives requires RARLAB's licensed tool. UnpackFox creates ZIP, 7Z and TAR.GZ/XZ/BZ2.
 
 **Is it free? Are there ads?**
 Completely free, ad-free and open source (MIT license). It never connects to the internet and
@@ -127,9 +126,9 @@ macOS 14 Sonoma and later, on Apple Silicon (M1, M2, M3, M4…) and Intel Macs.
 Requirements: macOS 14+, Xcode 15+ (or the Command Line Tools).
 
 ```bash
-git clone https://github.com/hbrahimozdemir/Kesto.git
-cd Kesto
-./scripts/build-app.sh 1.0.0 --dmg   # build/Kesto.app and build/Kesto-1.0.0.dmg
+git clone https://github.com/hbrahimozdemir/UnpackFox.git
+cd UnpackFox
+./scripts/build-app.sh 1.0.0 --dmg   # build/UnpackFox.app and build/UnpackFox-1.0.0.dmg
 swift test                           # engine and security tests
 ```
 
@@ -137,13 +136,13 @@ For quick runs while developing: `swift run`
 
 ## How it works
 
-Kesto uses the **libarchive** library (BSD license) that already ships with macOS; the interface is
+UnpackFox uses the **libarchive** library (BSD license) that already ships with macOS; the interface is
 written in SwiftUI. There is no external program or component to download.
 
 ```
 Sources/
   CArchive/        C bridge for libarchive (header declarations)
-  Kesto/
+  UnpackFox/
     ArchiveEngine.swift   listing, extracting, testing, creating, adding/deleting
     BrowserModel.swift    navigation, selection, commands
     MainView.swift        command strip, address bar, list, status bar
@@ -152,9 +151,9 @@ Sources/
     Localization.swift    L("…") translation helper, in-app language choice
     SettingsView.swift    Settings window
     LegacyEncoding.swift  legacy ZIP file-name encodings
-    KestoApp.swift        app entry, menus, Finder services
+    UnpackFoxApp.swift        app entry, menus, Finder services
     PasswordStore.swift   saving archive passwords in the Keychain
-  KestoQuickLook/
+  UnpackFoxQuickLook/
     PreviewProvider.swift Quick Look extension: lists archive contents in Finder
 scripts/
   build-app.sh      builds the .app and DMG
@@ -183,7 +182,7 @@ Translations were made with AI assistance; corrections from native speakers are 
 The translation keys are the Turkish source strings. For a new language, copy `Resources/en.lproj`
 to, for example, `Resources/de.lproj`, translate the right-hand side, and add the language code to
 `CFBundleLocalizations` in `Resources/Info.plist` and to `AppLanguage.supported` in
-`Sources/Kesto/Localization.swift`. To check for missing translations:
+`Sources/UnpackFox/Localization.swift`. To check for missing translations:
 
 ```bash
 python3 scripts/check-strings.py
@@ -192,7 +191,7 @@ python3 scripts/check-strings.py
 ## License
 
 [MIT](LICENSE). libarchive is BSD-2-Clause licensed and ships with macOS.
-"RAR" and "WinRAR" are trademarks of their respective owners; Kesto is not affiliated with them.
+"RAR" and "WinRAR" are trademarks of their respective owners; UnpackFox is not affiliated with them.
 
 <sub>Keywords: mac rar, rar for mac, open rar on mac, unrar mac, winrar mac, winrar alternative mac,
 rar extractor, 7z mac, zip mac, archive utility, macOS archiver, RAR açma, Mac RAR açıcı.</sub>

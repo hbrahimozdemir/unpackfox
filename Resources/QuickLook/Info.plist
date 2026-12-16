@@ -5,15 +5,15 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Kesto</string>
+	<string>UnpackFox</string>
 	<key>CFBundleExecutable</key>
-	<string>KestoQuickLook</string>
+	<string>UnpackFoxQuickLook</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.kesto-app.Kesto.QuickLook</string>
+	<string>io.github.unpackfox.UnpackFox.QuickLook</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>KestoQuickLook</string>
+	<string>UnpackFoxQuickLook</string>
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
@@ -46,7 +46,7 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.quicklook.preview</string>
 		<key>NSExtensionPrincipalClass</key>
-		<string>KestoPreviewProvider</string>
+		<string>UnpackFoxPreviewProvider</string>
 	</dict>
 </dict>
 </plist>

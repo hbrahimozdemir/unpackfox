@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "Kesto",
+    name: "UnpackFox",
     platforms: [.macOS(.v14)],
     targets: [
         // macOS'te hazır gelen libarchive (BSD lisanslı) için ince bir C köprüsü.
@@ -12,16 +12,16 @@ let package = Package(
             linkerSettings: [.linkedLibrary("archive")]
         ),
         .executableTarget(
-            name: "Kesto",
+            name: "UnpackFox",
             dependencies: ["CArchive"],
-            path: "Sources/Kesto"
+            path: "Sources/UnpackFox"
         ),
         // Finder Quick Look eklentisi (boşluk tuşu): arşivin içindekileri listeler.
-        // build-app.sh bunu Kesto.app/Contents/PlugIns/KestoQuickLook.appex olarak paketler.
+        // build-app.sh bunu UnpackFox.app/Contents/PlugIns/UnpackFoxQuickLook.appex olarak paketler.
         .executableTarget(
-            name: "KestoQuickLook",
+            name: "UnpackFoxQuickLook",
             dependencies: ["CArchive"],
-            path: "Sources/KestoQuickLook",
+            path: "Sources/UnpackFoxQuickLook",
             swiftSettings: [.unsafeFlags(["-application-extension"])],
             linkerSettings: [
                 .unsafeFlags(["-Xlinker", "-e", "-Xlinker", "_NSExtensionMain", "-Xlinker", "-application_extension"]),
@@ -32,5 +32,5 @@ let package = Package(
 )
 
 package.targets.append(
-    .testTarget(name: "KestoTests", dependencies: ["Kesto"], path: "Tests/KestoTests")
+    .testTarget(name: "UnpackFoxTests", dependencies: ["UnpackFox"], path: "Tests/UnpackFoxTests")
 )

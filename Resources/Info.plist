@@ -2,10 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key><string>Kesto</string>
-	<key>CFBundleDisplayName</key><string>Kesto</string>
-	<key>CFBundleIdentifier</key><string>io.github.kesto-app.Kesto</string>
-	<key>CFBundleExecutable</key><string>Kesto</string>
+	<key>CFBundleName</key><string>UnpackFox</string>
+	<key>CFBundleDisplayName</key><string>UnpackFox</string>
+	<key>CFBundleIdentifier</key><string>io.github.unpackfox.UnpackFox</string>
+	<key>CFBundleExecutable</key><string>UnpackFox</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
@@ -21,9 +21,9 @@
 	<key>NSServices</key>
 	<array>
 		<dict>
-			<key>NSMenuItem</key><dict><key>default</key><string>Kesto: Extract Here</string></dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>UnpackFox: Extract Here</string></dict>
 			<key>NSMessage</key><string>serviceExtractHere</string>
-			<key>NSPortName</key><string>Kesto</string>
+			<key>NSPortName</key><string>UnpackFox</string>
 			<key>NSRequiredContext</key><dict/>
 			<key>NSSendFileTypes</key>
 			<array>
@@ -40,9 +40,9 @@
 			</array>
 		</dict>
 		<dict>
-			<key>NSMenuItem</key><dict><key>default</key><string>Kesto: Extract to Folder</string></dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>UnpackFox: Extract to Folder</string></dict>
 			<key>NSMessage</key><string>serviceExtractToFolder</string>
-			<key>NSPortName</key><string>Kesto</string>
+			<key>NSPortName</key><string>UnpackFox</string>
 			<key>NSRequiredContext</key><dict/>
 			<key>NSSendFileTypes</key>
 			<array>
@@ -59,9 +59,9 @@
 			</array>
 		</dict>
 		<dict>
-			<key>NSMenuItem</key><dict><key>default</key><string>Kesto: Compress</string></dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>UnpackFox: Compress</string></dict>
 			<key>NSMessage</key><string>serviceCompress</string>
-			<key>NSPortName</key><string>Kesto</string>
+			<key>NSPortName</key><string>UnpackFox</string>
 			<key>NSRequiredContext</key><dict/>
 			<key>NSSendFileTypes</key>
 			<array>
@@ -72,7 +72,7 @@
 	<key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict>
-			<key>UTTypeIdentifier</key><string>io.github.kesto-app.split-archive</string>
+			<key>UTTypeIdentifier</key><string>io.github.unpackfox.split-archive</string>
 			<key>UTTypeDescription</key><string>Split Archive Part</string>
 			<key>UTTypeConformsTo</key>
 			<array><string>public.data</string><string>public.archive</string></array>
@@ -125,7 +125,7 @@
 				<string>public.cpio-archive</string>
 				<string>com.apple.xar-archive</string>
 				<string>public.archive</string>
-				<string>io.github.kesto-app.split-archive</string>
+				<string>io.github.unpackfox.split-archive</string>
 			</array>
 		</dict>
 		<dict>

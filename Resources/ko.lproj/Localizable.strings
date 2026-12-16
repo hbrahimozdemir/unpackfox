@@ -1,4 +1,4 @@
-/* Kesto – 한국어 */
+/* UnpackFox – 한국어 */
 
 "Arşiv açılamadı: %@" = "아카이브를 열 수 없음: %@";
 "Okuma hatası: %@" = "읽기 오류: %@";
@@ -69,7 +69,7 @@
 "Üst Klasör" = "상위 폴더";
 "%ld dosya" = "%ld개 파일";
 "Tamam" = "확인";
-"Kesto GitHub Sayfası" = "GitHub의 Kesto";
+"UnpackFox GitHub Sayfası" = "GitHub의 UnpackFox";
 "Seçili dosyaları arşive ekle (⌥⌘A)" = "선택한 파일을 아카이브에 추가(⌥⌘A)";
 "Çıkartma yolu ve seçenekleri (⌥⌘E)" = "압축 풀기 경로 및 옵션(⌥⌘E)";
 "Arşiv adlı klasöre çıkart" = "아카이브 이름의 폴더에 풀기";
@@ -204,11 +204,11 @@
 "Hatasız çıkartılan arşivi çöp sepetine taşı" = "오류 없이 압축을 푼 아카이브를 휴지통으로 이동";
 "Eski ZIP dosya adı kodlaması" = "이전 ZIP 파일의 파일 이름 인코딩";
 "Windows'ta oluşturulmuş eski ZIP'lerde dosya adları bozuk görünüyorsa değiştirin." = "Windows에서 만든 이전 ZIP 파일의 파일 이름이 깨져 보이면 변경하십시오.";
-"Kesto, arşivler için varsayılan uygulama." = "Kesto가 아카이브의 기본 앱입니다.";
-"RAR, ZIP, 7Z… dosyalarını çift tıklayınca Kesto ile aç." = "RAR, ZIP, 7Z… 파일을 이중 클릭하면 Kesto로 엽니다.";
+"UnpackFox, arşivler için varsayılan uygulama." = "UnpackFox가 아카이브의 기본 앱입니다.";
+"RAR, ZIP, 7Z… dosyalarını çift tıklayınca UnpackFox ile aç." = "RAR, ZIP, 7Z… 파일을 이중 클릭하면 UnpackFox로 엽니다.";
 "Varsayılan Yap" = "기본값으로 설정";
 "Bazı türler ayarlanamadı. Finder'da dosyaya sağ tıklayıp Bilgi Al → Birlikte aç → Tümünü Değiştir yolunu kullanın." = "일부 유형을 설정할 수 없습니다. Finder에서 파일을 오른쪽 클릭한 다음 정보 가져오기 → 다음으로 열기 → 모두 변경…을 사용하십시오.";
-"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “Kesto” komutlarını kullanabilirsiniz." = "Finder에서 파일을 오른쪽 클릭한 다음 빠른 동작(또는 서비스) 메뉴의 ‘Kesto’ 명령을 사용할 수 있습니다.";
+"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “UnpackFox” komutlarını kullanabilirsiniz." = "Finder에서 파일을 오른쪽 클릭한 다음 빠른 동작(또는 서비스) 메뉴의 ‘UnpackFox’ 명령을 사용할 수 있습니다.";
 "Finder" = "Finder";
 
 /* v2.2 */
@@ -230,10 +230,10 @@
 "Girilen şifreleri Anahtar Zinciri'ne kaydet" = "입력한 암호를 키체인에 저장";
 "Kayıtlı şifre: %ld" = "저장된 암호: %ld";
 "Tümünü Sil" = "모두 제거";
-"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "암호는 이 Mac의 키체인에만 저장되며, Kesto는 어디로도 보내지 않습니다.";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez." = "암호는 이 Mac의 키체인에만 저장되며, UnpackFox는 어디로도 보내지 않습니다.";
 "Şifreler" = "암호";
 "Parçalara böl" = "분할";
 "Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "이 압축 파일의 암호를 키체인에 저장";
-"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "다음에 이 압축 파일을 열 때 Kesto가 암호를 묻지 않습니다. 암호는 macOS 키체인에 안전하게 저장됩니다.";
+"UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "다음에 이 압축 파일을 열 때 UnpackFox가 암호를 묻지 않습니다. 암호는 macOS 키체인에 안전하게 저장됩니다.";
 "Bölme" = "분할 안 함";
-"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "분할 파일: 이름.확장자.001, .002… — 7-Zip, WinRAR, Kesto로 열 수 있습니다.";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır." = "분할 파일: 이름.확장자.001, .002… — 7-Zip, WinRAR, UnpackFox로 열 수 있습니다.";

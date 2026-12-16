@@ -1,5 +1,5 @@
 import XCTest
-@testable import Kesto
+@testable import UnpackFox
 
 /// Denetimde bulunan açıkların geri gelmemesi için.
 final class SecurityTests: XCTestCase {
@@ -9,7 +9,7 @@ final class SecurityTests: XCTestCase {
 
     override func setUpWithError() throws {
         setlocale(LC_CTYPE, "UTF-8")
-        root = fm.temporaryDirectory.appendingPathComponent("kesto-sec-\(UUID().uuidString)")
+        root = fm.temporaryDirectory.appendingPathComponent("unpackfox-sec-\(UUID().uuidString)")
         try fm.createDirectory(at: root, withIntermediateDirectories: true)
     }
 
@@ -145,7 +145,7 @@ final class SecurityTests2: XCTestCase {
 
     override func setUpWithError() throws {
         setlocale(LC_CTYPE, "UTF-8")
-        root = fm.temporaryDirectory.appendingPathComponent("kesto-sec2-\(UUID().uuidString)")
+        root = fm.temporaryDirectory.appendingPathComponent("unpackfox-sec2-\(UUID().uuidString)")
         try fm.createDirectory(at: root, withIntermediateDirectories: true)
     }
 
@@ -234,7 +234,7 @@ final class BombTests: XCTestCase {
     func testZipBombIsStopped() throws {
         setlocale(LC_CTYPE, "UTF-8")
         let fm = FileManager.default
-        let root = fm.temporaryDirectory.appendingPathComponent("kesto-bomb-\(UUID().uuidString)")
+        let root = fm.temporaryDirectory.appendingPathComponent("unpackfox-bomb-\(UUID().uuidString)")
         try fm.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: root) }
         // 20 MB sıfır → birkaç KB'lık ZIP (oran > 1000)

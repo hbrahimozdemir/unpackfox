@@ -58,7 +58,7 @@ enum ArchiveError: LocalizedError {
     }
 }
 
-/// Kesto'nun oluşturabildiği biçimler. RAR yalnızca okunabilir (RAR oluşturmak
+/// UnpackFox'nun oluşturabildiği biçimler. RAR yalnızca okunabilir (RAR oluşturmak
 /// RARLAB'in lisanslı `rar` aracını gerektirir).
 enum ArchiveFormat: String, CaseIterable, Identifiable, Sendable {
     case zip, sevenZip, tarGz, tarXz, tarBz2, tar
@@ -393,14 +393,14 @@ enum ArchiveEngine {
     }
 
     private static func makeEntry(_ e: OpaquePointer) -> ArchiveEntry {
-        let type = archive_entry_filetype(e) & mode_t(KESTO_AE_IFMT)
+        let type = archive_entry_filetype(e) & mode_t(UNPACKFOX_AE_IFMT)
         let mtime = archive_entry_mtime(e)
         return ArchiveEntry(
             path: entryPath(e),
             size: archive_entry_size_is_set(e) != 0 ? archive_entry_size(e) : 0,
             modified: mtime > 0 ? Date(timeIntervalSince1970: TimeInterval(mtime)) : nil,
-            isDirectory: type == mode_t(KESTO_AE_IFDIR),
-            isSymlink: type == mode_t(KESTO_AE_IFLNK),
+            isDirectory: type == mode_t(UNPACKFOX_AE_IFDIR),
+            isSymlink: type == mode_t(UNPACKFOX_AE_IFLNK),
             isEncrypted: archive_entry_is_encrypted(e) != 0,
             hardlinkTarget: archive_entry_hardlink(e).map { normalize(String(cString: $0)) }
         )
@@ -556,11 +556,11 @@ enum ArchiveEngine {
             }
             let path = entryPath(e)
             if let only, !matches(path, only) { skipEntry(); continue }
-            let ftype = archive_entry_filetype(e) & mode_t(KESTO_AE_IFMT)
-            let isDir = ftype == mode_t(KESTO_AE_IFDIR)
+            let ftype = archive_entry_filetype(e) & mode_t(UNPACKFOX_AE_IFMT)
+            let isDir = ftype == mode_t(UNPACKFOX_AE_IFDIR)
             if !isDir { pending?.remove(path) }
             // Yalnızca normal dosya, klasör ve sembolik bağlantı (FIFO, aygıt dosyası vb. oluşturulmaz)
-            if ftype != mode_t(KESTO_AE_IFREG) && !isDir && ftype != mode_t(KESTO_AE_IFLNK) && archive_entry_hardlink(e) == nil {
+            if ftype != mode_t(UNPACKFOX_AE_IFREG) && !isDir && ftype != mode_t(UNPACKFOX_AE_IFLNK) && archive_entry_hardlink(e) == nil {
                 warnings.append(L("Desteklenmeyen dosya türü atlandı: %@", path))
                 skipEntry(); continue
             }
@@ -684,8 +684,8 @@ enum ArchiveEngine {
             }
             guard let e else { continue }
             let path = entryPath(e)
-            let type = archive_entry_filetype(e) & mode_t(KESTO_AE_IFMT)
-            if type == mode_t(KESTO_AE_IFDIR) { continue }   // klasörlerin verisi yok
+            let type = archive_entry_filetype(e) & mode_t(UNPACKFOX_AE_IFMT)
+            if type == mode_t(UNPACKFOX_AE_IFDIR) { continue }   // klasörlerin verisi yok
             var buf: UnsafeRawPointer?
             var size = 0
             var offset: Int64 = 0
@@ -815,7 +815,7 @@ enum ArchiveEngine {
                       add: [AddItem], progress: ProgressHandler, cancel: CancelToken) throws {
         let fm = FileManager.default
         let tmp = destination.deletingLastPathComponent()
-            .appendingPathComponent(".kesto-\(UUID().uuidString).tmp")
+            .appendingPathComponent(".unpackfox-\(UUID().uuidString).tmp")
         var success = false
         defer { if !success { try? fm.removeItem(at: tmp) } }
 
@@ -898,7 +898,7 @@ enum ArchiveEngine {
             if archive_write_header(w, entry) < ARCHIVE_WARN {
                 throw ArchiveError.write("\(item.archivePath): \(errorString(w))")
             }
-            let isRegular = (archive_entry_filetype(entry) & mode_t(KESTO_AE_IFMT)) == mode_t(KESTO_AE_IFREG)
+            let isRegular = (archive_entry_filetype(entry) & mode_t(UNPACKFOX_AE_IFMT)) == mode_t(UNPACKFOX_AE_IFREG)
             if isRegular {
                 guard let fh = FileHandle(forReadingAtPath: item.source.path) else {
                     throw ArchiveError.read(L("%@ okunamadı", item.source.path))

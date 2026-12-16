@@ -1,5 +1,5 @@
 // macOS SDK libarchive'in dylib'ini içerir ama başlık dosyalarını içermez.
-// Bu dosya, Kesto'nun kullandığı libarchive fonksiyonlarını bildirir.
+// Bu dosya, UnpackFox'nun kullandığı libarchive fonksiyonlarını bildirir.
 // libarchive: BSD-2-Clause, https://www.libarchive.org
 #ifndef CARCHIVE_H
 #define CARCHIVE_H
@@ -26,10 +26,10 @@ struct archive_entry;
 #define ARCHIVE_EXTRACT_SECURE_SYMLINKS   0x0100
 #define ARCHIVE_EXTRACT_SECURE_NODOTDOT   0x0200
 
-#define KESTO_AE_IFMT  0170000
-#define KESTO_AE_IFREG 0100000
-#define KESTO_AE_IFLNK 0120000
-#define KESTO_AE_IFDIR 0040000
+#define UNPACKFOX_AE_IFMT  0170000
+#define UNPACKFOX_AE_IFREG 0100000
+#define UNPACKFOX_AE_IFLNK 0120000
+#define UNPACKFOX_AE_IFDIR 0040000
 
 /* Genel */
 const char *archive_error_string(struct archive *);

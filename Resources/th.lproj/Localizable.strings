@@ -1,4 +1,4 @@
-/* Kesto – ไทย */
+/* UnpackFox – ไทย */
 
 "Arşiv açılamadı: %@" = "ไม่สามารถเปิดไฟล์บีบอัดได้: %@";
 "Okuma hatası: %@" = "ข้อผิดพลาดในการอ่าน: %@";
@@ -69,7 +69,7 @@
 "Üst Klasör" = "โฟลเดอร์หลัก";
 "%ld dosya" = "%ld ไฟล์";
 "Tamam" = "ตกลง";
-"Kesto GitHub Sayfası" = "Kesto บน GitHub";
+"UnpackFox GitHub Sayfası" = "UnpackFox บน GitHub";
 "Seçili dosyaları arşive ekle (⌥⌘A)" = "เพิ่มไฟล์ที่เลือกลงในไฟล์บีบอัด (⌥⌘A)";
 "Çıkartma yolu ve seçenekleri (⌥⌘E)" = "ตำแหน่งและตัวเลือกการแตกไฟล์ (⌥⌘E)";
 "Arşiv adlı klasöre çıkart" = "แตกไฟล์ไปยังโฟลเดอร์ชื่อเดียวกับไฟล์บีบอัด";
@@ -204,11 +204,11 @@
 "Hatasız çıkartılan arşivi çöp sepetine taşı" = "ย้ายไฟล์บีบอัดไปที่ถังขยะหลังแตกไฟล์สำเร็จโดยไม่มีข้อผิดพลาด";
 "Eski ZIP dosya adı kodlaması" = "การเข้ารหัสชื่อไฟล์ใน ZIP รุ่นเก่า";
 "Windows'ta oluşturulmuş eski ZIP'lerde dosya adları bozuk görünüyorsa değiştirin." = "เปลี่ยนค่านี้หากชื่อไฟล์ใน ZIP รุ่นเก่าที่สร้างบน Windows แสดงผลผิดเพี้ยน";
-"Kesto, arşivler için varsayılan uygulama." = "Kesto เป็นแอปเริ่มต้นสำหรับไฟล์บีบอัด";
-"RAR, ZIP, 7Z… dosyalarını çift tıklayınca Kesto ile aç." = "เปิดไฟล์ RAR, ZIP, 7Z… ด้วย Kesto เมื่อคลิกสองครั้ง";
+"UnpackFox, arşivler için varsayılan uygulama." = "UnpackFox เป็นแอปเริ่มต้นสำหรับไฟล์บีบอัด";
+"RAR, ZIP, 7Z… dosyalarını çift tıklayınca UnpackFox ile aç." = "เปิดไฟล์ RAR, ZIP, 7Z… ด้วย UnpackFox เมื่อคลิกสองครั้ง";
 "Varsayılan Yap" = "ตั้งเป็นค่าเริ่มต้น";
 "Bazı türler ayarlanamadı. Finder'da dosyaya sağ tıklayıp Bilgi Al → Birlikte aç → Tümünü Değiştir yolunu kullanın." = "ไม่สามารถตั้งค่าบางประเภทได้ ใน Finder ให้คลิกขวาที่ไฟล์แล้วใช้ ดูข้อมูล → เปิดด้วย → เปลี่ยนทั้งหมด…";
-"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “Kesto” komutlarını kullanabilirsiniz." = "ใน Finder ให้คลิกขวาที่ไฟล์แล้วใช้คำสั่ง “Kesto” ในเมนู การทำงานด่วน (หรือ บริการ)";
+"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “UnpackFox” komutlarını kullanabilirsiniz." = "ใน Finder ให้คลิกขวาที่ไฟล์แล้วใช้คำสั่ง “UnpackFox” ในเมนู การทำงานด่วน (หรือ บริการ)";
 "Finder" = "Finder";
 
 /* v2.2 */
@@ -230,10 +230,10 @@
 "Girilen şifreleri Anahtar Zinciri'ne kaydet" = "บันทึกรหัสผ่านที่ป้อนไว้ในพวงกุญแจ";
 "Kayıtlı şifre: %ld" = "รหัสผ่านที่บันทึกไว้: %ld";
 "Tümünü Sil" = "ลบทั้งหมด";
-"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "รหัสผ่านจะถูกเก็บไว้ในพวงกุญแจของ Mac เครื่องนี้เท่านั้น Kesto จะไม่ส่งไปที่ใดเลย";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez." = "รหัสผ่านจะถูกเก็บไว้ในพวงกุญแจของ Mac เครื่องนี้เท่านั้น UnpackFox จะไม่ส่งไปที่ใดเลย";
 "Şifreler" = "รหัสผ่าน";
 "Parçalara böl" = "แบ่งเป็นส่วน";
 "Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "บันทึกรหัสผ่านของไฟล์บีบอัดนี้ในพวงกุญแจ";
-"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto จะไม่ถามรหัสผ่านในครั้งต่อไปที่คุณเปิดไฟล์บีบอัดนี้ รหัสผ่านจะถูกเก็บอย่างปลอดภัยในพวงกุญแจ macOS";
+"UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "UnpackFox จะไม่ถามรหัสผ่านในครั้งต่อไปที่คุณเปิดไฟล์บีบอัดนี้ รหัสผ่านจะถูกเก็บอย่างปลอดภัยในพวงกุญแจ macOS";
 "Bölme" = "ไม่แบ่ง";
-"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "ส่วน: ชื่อ.นามสกุล.001, .002… — เปิดได้ด้วย 7-Zip, WinRAR และ Kesto";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır." = "ส่วน: ชื่อ.นามสกุล.001, .002… — เปิดได้ด้วย 7-Zip, WinRAR และ UnpackFox";

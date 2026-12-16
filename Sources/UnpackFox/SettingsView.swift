@@ -49,7 +49,7 @@ enum DockProgress {
     }
 }
 
-/// Kesto'yu arşiv türleri için varsayılan uygulama yapar.
+/// UnpackFox'yu arşiv türleri için varsayılan uygulama yapar.
 enum DefaultApp {
     static let types: [UTType] = [
         "com.rarlab.rar-archive", "org.7-zip.7-zip-archive", "public.zip-archive", "public.tar-archive",
@@ -155,7 +155,7 @@ struct SettingsView: View {
                     }
                     .disabled(savedPasswords == 0)
                 }
-                Text(L("Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez."))
+                Text(L("Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez."))
                     .font(.caption).foregroundStyle(.secondary)
             } header: {
                 Label(L("Şifreler"), systemImage: "key")
@@ -165,10 +165,10 @@ struct SettingsView: View {
             Section {
                 HStack {
                     if isDefault {
-                        Label(L("Kesto, arşivler için varsayılan uygulama."), systemImage: "checkmark.circle.fill")
+                        Label(L("UnpackFox, arşivler için varsayılan uygulama."), systemImage: "checkmark.circle.fill")
                             .foregroundStyle(.green)
                     } else {
-                        Text(L("RAR, ZIP, 7Z… dosyalarını çift tıklayınca Kesto ile aç."))
+                        Text(L("RAR, ZIP, 7Z… dosyalarını çift tıklayınca UnpackFox ile aç."))
                         Spacer()
                         Button(L("Varsayılan Yap")) {
                             DefaultApp.makeDefault { ok in
@@ -182,7 +182,7 @@ struct SettingsView: View {
                     Text(L("Bazı türler ayarlanamadı. Finder'da dosyaya sağ tıklayıp Bilgi Al → Birlikte aç → Tümünü Değiştir yolunu kullanın."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                Text(L("Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “Kesto” komutlarını kullanabilirsiniz."))
+                Text(L("Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “UnpackFox” komutlarını kullanabilirsiniz."))
                     .font(.caption).foregroundStyle(.secondary)
             } header: {
                 Label(L("Finder"), systemImage: "folder")

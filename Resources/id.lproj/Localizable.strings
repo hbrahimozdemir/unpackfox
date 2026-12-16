@@ -1,4 +1,4 @@
-/* Kesto – Bahasa Indonesia */
+/* UnpackFox – Bahasa Indonesia */
 
 "Arşiv açılamadı: %@" = "Tidak dapat membuka arsip: %@";
 "Okuma hatası: %@" = "Kesalahan membaca: %@";
@@ -69,7 +69,7 @@
 "Üst Klasör" = "Folder Induk";
 "%ld dosya" = "%ld file";
 "Tamam" = "OK";
-"Kesto GitHub Sayfası" = "Kesto di GitHub";
+"UnpackFox GitHub Sayfası" = "UnpackFox di GitHub";
 "Seçili dosyaları arşive ekle (⌥⌘A)" = "Tambahkan file yang dipilih ke arsip (⌥⌘A)";
 "Çıkartma yolu ve seçenekleri (⌥⌘E)" = "Jalur dan pilihan ekstraksi (⌥⌘E)";
 "Arşiv adlı klasöre çıkart" = "Ekstrak ke folder bernama sama dengan arsip";
@@ -204,11 +204,11 @@
 "Hatasız çıkartılan arşivi çöp sepetine taşı" = "Pindahkan arsip ke Tempat Sampah setelah ekstraksi berhasil";
 "Eski ZIP dosya adı kodlaması" = "Enkode nama file ZIP lama";
 "Windows'ta oluşturulmuş eski ZIP'lerde dosya adları bozuk görünüyorsa değiştirin." = "Ubah ini jika nama file dalam ZIP lama yang dibuat di Windows tampak rusak.";
-"Kesto, arşivler için varsayılan uygulama." = "Kesto adalah app default untuk arsip.";
-"RAR, ZIP, 7Z… dosyalarını çift tıklayınca Kesto ile aç." = "Buka file RAR, ZIP, 7Z… dengan Kesto saat diklik dua kali.";
+"UnpackFox, arşivler için varsayılan uygulama." = "UnpackFox adalah app default untuk arsip.";
+"RAR, ZIP, 7Z… dosyalarını çift tıklayınca UnpackFox ile aç." = "Buka file RAR, ZIP, 7Z… dengan UnpackFox saat diklik dua kali.";
 "Varsayılan Yap" = "Jadikan Default";
 "Bazı türler ayarlanamadı. Finder'da dosyaya sağ tıklayıp Bilgi Al → Birlikte aç → Tümünü Değiştir yolunu kullanın." = "Beberapa jenis tidak dapat diatur. Di Finder, klik kanan file lalu gunakan Dapatkan Info → Buka dengan → Ubah Semua…";
-"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “Kesto” komutlarını kullanabilirsiniz." = "Di Finder, klik kanan file lalu gunakan perintah “Kesto” di menu Tindakan Cepat (atau Layanan).";
+"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “UnpackFox” komutlarını kullanabilirsiniz." = "Di Finder, klik kanan file lalu gunakan perintah “UnpackFox” di menu Tindakan Cepat (atau Layanan).";
 "Finder" = "Finder";
 
 /* v2.2 */
@@ -230,10 +230,10 @@
 "Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Simpan kata sandi yang dimasukkan di Rantai Kunci";
 "Kayıtlı şifre: %ld" = "Kata sandi tersimpan: %ld";
 "Tümünü Sil" = "Hapus Semua";
-"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Kata sandi hanya disimpan di Rantai Kunci Mac ini; Kesto tidak pernah mengirimkannya ke mana pun.";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez." = "Kata sandi hanya disimpan di Rantai Kunci Mac ini; UnpackFox tidak pernah mengirimkannya ke mana pun.";
 "Şifreler" = "Kata Sandi";
 "Parçalara böl" = "Bagi menjadi beberapa bagian";
 "Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Simpan kata sandi arsip ini di Rantai Kunci";
-"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto tidak akan menanyakan kata sandi saat Anda membuka arsip ini lagi. Kata sandi disimpan dengan aman di Rantai Kunci macOS.";
+"UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "UnpackFox tidak akan menanyakan kata sandi saat Anda membuka arsip ini lagi. Kata sandi disimpan dengan aman di Rantai Kunci macOS.";
 "Bölme" = "Jangan bagi";
-"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Bagian: nama.ekst.001, .002… — dapat dibuka dengan 7-Zip, WinRAR, dan Kesto.";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır." = "Bagian: nama.ekst.001, .002… — dapat dibuka dengan 7-Zip, WinRAR, dan UnpackFox.";

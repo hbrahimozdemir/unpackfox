@@ -1,4 +1,4 @@
-/* Kesto – বাংলা */
+/* UnpackFox – বাংলা */
 
 "Arşiv açılamadı: %@" = "আর্কাইভ খোলা যায়নি: %@";
 "Okuma hatası: %@" = "পড়তে ত্রুটি: %@";
@@ -69,7 +69,7 @@
 "Üst Klasör" = "প্যারেন্ট ফোল্ডার";
 "%ld dosya" = "%ld টি ফাইল";
 "Tamam" = "ঠিক আছে";
-"Kesto GitHub Sayfası" = "GitHub-এ Kesto";
+"UnpackFox GitHub Sayfası" = "GitHub-এ UnpackFox";
 "Seçili dosyaları arşive ekle (⌥⌘A)" = "নির্বাচিত ফাইলগুলো আর্কাইভে যোগ করুন (⌥⌘A)";
 "Çıkartma yolu ve seçenekleri (⌥⌘E)" = "এক্সট্র্যাক্ট পাথ ও বিকল্প (⌥⌘E)";
 "Arşiv adlı klasöre çıkart" = "আর্কাইভের নামে ফোল্ডারে এক্সট্র্যাক্ট করুন";
@@ -204,11 +204,11 @@
 "Hatasız çıkartılan arşivi çöp sepetine taşı" = "ত্রুটি ছাড়া এক্সট্র্যাক্ট হলে আর্কাইভটি ট্র্যাশে সরান";
 "Eski ZIP dosya adı kodlaması" = "পুরনো ZIP ফাইলের ফাইলনামের এনকোডিং";
 "Windows'ta oluşturulmuş eski ZIP'lerde dosya adları bozuk görünüyorsa değiştirin." = "Windows-এ তৈরি পুরনো ZIP ফাইলের ফাইলনাম বিকৃত দেখালে এটি পরিবর্তন করুন।";
-"Kesto, arşivler için varsayılan uygulama." = "Kesto আর্কাইভের ডিফল্ট অ্যাপ।";
-"RAR, ZIP, 7Z… dosyalarını çift tıklayınca Kesto ile aç." = "RAR, ZIP, 7Z… ফাইলে ডাবল-ক্লিক করলে Kesto দিয়ে খুলুন।";
+"UnpackFox, arşivler için varsayılan uygulama." = "UnpackFox আর্কাইভের ডিফল্ট অ্যাপ।";
+"RAR, ZIP, 7Z… dosyalarını çift tıklayınca UnpackFox ile aç." = "RAR, ZIP, 7Z… ফাইলে ডাবল-ক্লিক করলে UnpackFox দিয়ে খুলুন।";
 "Varsayılan Yap" = "ডিফল্ট করুন";
 "Bazı türler ayarlanamadı. Finder'da dosyaya sağ tıklayıp Bilgi Al → Birlikte aç → Tümünü Değiştir yolunu kullanın." = "কিছু ধরন সেট করা যায়নি। Finder-এ ফাইলে রাইট-ক্লিক করে তথ্য দেখুন → এর মাধ্যমে খুলুন → সব পরিবর্তন করুন… ব্যবহার করুন।";
-"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “Kesto” komutlarını kullanabilirsiniz." = "Finder-এ ফাইলে রাইট-ক্লিক করে দ্রুত কাজ (বা পরিষেবা) মেনু থেকে “Kesto” কমান্ডগুলো ব্যবহার করতে পারেন।";
+"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “UnpackFox” komutlarını kullanabilirsiniz." = "Finder-এ ফাইলে রাইট-ক্লিক করে দ্রুত কাজ (বা পরিষেবা) মেনু থেকে “UnpackFox” কমান্ডগুলো ব্যবহার করতে পারেন।";
 "Finder" = "Finder";
 
 /* v2.2 */
@@ -230,10 +230,10 @@
 "Girilen şifreleri Anahtar Zinciri'ne kaydet" = "দেওয়া পাসওয়ার্ড কিচেনে সংরক্ষণ করুন";
 "Kayıtlı şifre: %ld" = "সংরক্ষিত পাসওয়ার্ড: %ld";
 "Tümünü Sil" = "সব সরান";
-"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "পাসওয়ার্ড শুধু এই Mac-এর কিচেনে রাখা হয়; Kesto কখনো কোথাও পাঠায় না।";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez." = "পাসওয়ার্ড শুধু এই Mac-এর কিচেনে রাখা হয়; UnpackFox কখনো কোথাও পাঠায় না।";
 "Şifreler" = "পাসওয়ার্ড";
 "Parçalara böl" = "অংশে ভাগ করুন";
 "Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "এই আর্কাইভের পাসওয়ার্ড কিচেনে সংরক্ষণ করুন";
-"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "পরের বার এই আর্কাইভ খুললে Kesto পাসওয়ার্ড চাইবে না। এটি macOS কিচেনে নিরাপদে রাখা হয়।";
+"UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "পরের বার এই আর্কাইভ খুললে UnpackFox পাসওয়ার্ড চাইবে না। এটি macOS কিচেনে নিরাপদে রাখা হয়।";
 "Bölme" = "ভাগ করবেন না";
-"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "অংশ: নাম.এক্সটেনশন.001, .002… — 7-Zip, WinRAR ও Kesto দিয়ে খোলে।";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır." = "অংশ: নাম.এক্সটেনশন.001, .002… — 7-Zip, WinRAR ও UnpackFox দিয়ে খোলে।";

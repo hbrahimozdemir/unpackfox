@@ -1,4 +1,4 @@
-/* Kesto – 简体中文 */
+/* UnpackFox – 简体中文 */
 
 "Arşiv açılamadı: %@" = "无法打开归档：%@";
 "Okuma hatası: %@" = "读取错误：%@";
@@ -69,7 +69,7 @@
 "Üst Klasör" = "上级文件夹";
 "%ld dosya" = "%ld 个文件";
 "Tamam" = "好";
-"Kesto GitHub Sayfası" = "Kesto GitHub 页面";
+"UnpackFox GitHub Sayfası" = "UnpackFox GitHub 页面";
 "Seçili dosyaları arşive ekle (⌥⌘A)" = "将所选文件添加到归档（⌥⌘A）";
 "Çıkartma yolu ve seçenekleri (⌥⌘E)" = "解压路径和选项（⌥⌘E）";
 "Arşiv adlı klasöre çıkart" = "解压到以归档命名的文件夹";
@@ -204,11 +204,11 @@
 "Hatasız çıkartılan arşivi çöp sepetine taşı" = "解压成功后将归档移到废纸篓";
 "Eski ZIP dosya adı kodlaması" = "旧 ZIP 文件的文件名编码";
 "Windows'ta oluşturulmuş eski ZIP'lerde dosya adları bozuk görünüyorsa değiştirin." = "如果在 Windows 上创建的旧 ZIP 文件中的文件名显示为乱码，请更改此项。";
-"Kesto, arşivler için varsayılan uygulama." = "Kesto 是归档的默认应用。";
-"RAR, ZIP, 7Z… dosyalarını çift tıklayınca Kesto ile aç." = "连按 RAR、ZIP、7Z… 文件时用 Kesto 打开。";
+"UnpackFox, arşivler için varsayılan uygulama." = "UnpackFox 是归档的默认应用。";
+"RAR, ZIP, 7Z… dosyalarını çift tıklayınca UnpackFox ile aç." = "连按 RAR、ZIP、7Z… 文件时用 UnpackFox 打开。";
 "Varsayılan Yap" = "设为默认";
 "Bazı türler ayarlanamadı. Finder'da dosyaya sağ tıklayıp Bilgi Al → Birlikte aç → Tümünü Değiştir yolunu kullanın." = "部分类型无法设置。请在访达中右键点按文件，然后使用“显示简介”→“打开方式”→“全部更改…”。";
-"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “Kesto” komutlarını kullanabilirsiniz." = "在访达中右键点按文件，然后在“快速操作”（或“服务”）菜单中使用“Kesto”命令。";
+"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “UnpackFox” komutlarını kullanabilirsiniz." = "在访达中右键点按文件，然后在“快速操作”（或“服务”）菜单中使用“UnpackFox”命令。";
 "Finder" = "访达";
 
 /* v2.2 */
@@ -230,10 +230,10 @@
 "Girilen şifreleri Anahtar Zinciri'ne kaydet" = "将输入的密码存储在钥匙串中";
 "Kayıtlı şifre: %ld" = "已存储的密码：%ld";
 "Tümünü Sil" = "全部移除";
-"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "密码仅存储在这台 Mac 的钥匙串中；Kesto 绝不会将其发送到任何地方。";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez." = "密码仅存储在这台 Mac 的钥匙串中；UnpackFox 绝不会将其发送到任何地方。";
 "Şifreler" = "密码";
 "Parçalara böl" = "分卷";
 "Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "将此归档的密码存储在钥匙串中";
-"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "下次打开此归档时，Kesto 不会再要求输入密码。密码安全地存储在 macOS 钥匙串中。";
+"UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "下次打开此归档时，UnpackFox 不会再要求输入密码。密码安全地存储在 macOS 钥匙串中。";
 "Bölme" = "不分卷";
-"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "分卷：名称.扩展名.001、.002… — 可用 7-Zip、WinRAR 和 Kesto 打开。";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır." = "分卷：名称.扩展名.001、.002… — 可用 7-Zip、WinRAR 和 UnpackFox 打开。";

@@ -7,10 +7,10 @@
 "Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Girilen şifreleri Anahtar Zinciri'ne kaydet";
 "Kayıtlı şifre: %ld" = "Kayıtlı şifre: %ld";
 "Tümünü Sil" = "Tümünü Sil";
-"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez.";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez." = "Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez.";
 "Şifreler" = "Şifreler";
 "Parçalara böl" = "Parçalara böl";
 "Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Bu arşivin şifresini Anahtar Zinciri'ne kaydet";
-"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır.";
+"UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır.";
 "Bölme" = "Bölme";
-"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır.";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır." = "Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır.";

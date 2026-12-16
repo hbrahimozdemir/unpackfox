@@ -1,5 +1,5 @@
 // Uygulama ikonunu kodla çizer: scripts/build-app.sh tarafından çağrılır.
-// Kullanım: swift scripts/make-icon.swift <çıktı.iconset klasörü> [kesto|chest|files|folder|clamp|parcel|layers]
+// Kullanım: swift scripts/make-icon.swift <çıktı.iconset klasörü> [unpackfox|chest|files|folder|clamp|parcel|layers]
 //           swift scripts/make-icon.swift --preview <çıktı.png>   (üç seçeneği yan yana)
 import AppKit
 
@@ -76,7 +76,7 @@ func shadow(_ s: CGFloat) {
     sh.set()
 }
 
-/// A: Kesto (sandık) kemerle sıkıştırılmış.
+/// A: UnpackFox (sandık) kemerle sıkıştırılmış.
 func drawChest(_ rect: NSRect, _ s: CGFloat) {
     let body = NSRect(x: rect.minX + rect.width * 0.17, y: rect.minY + rect.height * 0.13, width: rect.width * 0.66, height: rect.height * 0.66)
     let beltY = body.minY + body.height * 0.47
@@ -263,8 +263,8 @@ func drawLayers(_ rect: NSRect, _ s: CGFloat) {
     arrow.fill()
 }
 
-/// Kesto: dosya sekmeleri ve iki yandan sıkışan arşiv kutusu.
-func drawKesto(_ rect: NSRect, _ s: CGFloat) {
+/// UnpackFox: dosya sekmeleri ve iki yandan sıkışan arşiv kutusu.
+func drawUnpackFox(_ rect: NSRect, _ s: CGFloat) {
     let cx = rect.midX
     func panel(_ width: CGFloat, _ y: CGFloat, _ height: CGFloat, _ radius: CGFloat) -> NSBezierPath {
         let bounds = NSRect(x: cx - width * s / 2, y: y * s, width: width * s, height: height * s)
@@ -355,7 +355,7 @@ func drawIcon(_ variant: String, size: CGFloat) -> NSImage {
         let rect = r.insetBy(dx: 100 * s, dy: 100 * s)
         background(rect, s: s)
         switch variant {
-        case "kesto": drawKesto(rect, s)
+        case "unpackfox": drawUnpackFox(rect, s)
         case "files": drawFiles(rect, s)
         case "folder": drawFolder(rect, s)
         case "clamp": drawClamp(rect, s)
@@ -401,7 +401,7 @@ if args.count > 2, args[1] == "--preview" {
 }
 
 let out = URL(fileURLWithPath: args[1])
-let variant = args.count > 2 ? args[2] : "kesto"
+let variant = args.count > 2 ? args[2] : "unpackfox"
 try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 for base in [16, 32, 128, 256, 512] {
     for scale in [1, 2] {

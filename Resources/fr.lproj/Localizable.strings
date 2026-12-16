@@ -1,4 +1,4 @@
-/* Kesto – Français */
+/* UnpackFox – Français */
 
 "Arşiv açılamadı: %@" = "Impossible d’ouvrir l’archive : %@";
 "Okuma hatası: %@" = "Erreur de lecture : %@";
@@ -69,7 +69,7 @@
 "Üst Klasör" = "Dossier parent";
 "%ld dosya" = "%ld fichiers";
 "Tamam" = "OK";
-"Kesto GitHub Sayfası" = "Kesto sur GitHub";
+"UnpackFox GitHub Sayfası" = "UnpackFox sur GitHub";
 "Seçili dosyaları arşive ekle (⌥⌘A)" = "Ajouter les fichiers sélectionnés à une archive (⌥⌘A)";
 "Çıkartma yolu ve seçenekleri (⌥⌘E)" = "Destination et options d’extraction (⌥⌘E)";
 "Arşiv adlı klasöre çıkart" = "Extraire dans un dossier portant le nom de l’archive";
@@ -204,11 +204,11 @@
 "Hatasız çıkartılan arşivi çöp sepetine taşı" = "Placer l’archive dans la corbeille après une extraction réussie";
 "Eski ZIP dosya adı kodlaması" = "Encodage des noms de fichier des anciens ZIP";
 "Windows'ta oluşturulmuş eski ZIP'lerde dosya adları bozuk görünüyorsa değiştirin." = "Modifiez ce réglage si les noms de fichier des anciens ZIP créés sous Windows sont illisibles.";
-"Kesto, arşivler için varsayılan uygulama." = "Kesto est l’app par défaut pour les archives.";
-"RAR, ZIP, 7Z… dosyalarını çift tıklayınca Kesto ile aç." = "Ouvrir les fichiers RAR, ZIP, 7Z… avec Kesto par un double-clic.";
+"UnpackFox, arşivler için varsayılan uygulama." = "UnpackFox est l’app par défaut pour les archives.";
+"RAR, ZIP, 7Z… dosyalarını çift tıklayınca UnpackFox ile aç." = "Ouvrir les fichiers RAR, ZIP, 7Z… avec UnpackFox par un double-clic.";
 "Varsayılan Yap" = "Définir par défaut";
 "Bazı türler ayarlanamadı. Finder'da dosyaya sağ tıklayıp Bilgi Al → Birlikte aç → Tümünü Değiştir yolunu kullanın." = "Certains types n’ont pas pu être définis. Dans le Finder, cliquez avec le bouton droit sur un fichier et utilisez Lire les informations → Ouvrir avec → Tout modifier…";
-"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “Kesto” komutlarını kullanabilirsiniz." = "Dans le Finder, cliquez avec le bouton droit sur des fichiers et utilisez les commandes “Kesto” du menu Actions rapides (ou Services).";
+"Finder'da dosyalara sağ tıklayıp Hızlı İşlemler (ya da Servisler) menüsünden “UnpackFox” komutlarını kullanabilirsiniz." = "Dans le Finder, cliquez avec le bouton droit sur des fichiers et utilisez les commandes “UnpackFox” du menu Actions rapides (ou Services).";
 "Finder" = "Finder";
 
 /* v2.2 */
@@ -230,10 +230,10 @@
 "Girilen şifreleri Anahtar Zinciri'ne kaydet" = "Enregistrer les mots de passe saisis dans le trousseau";
 "Kayıtlı şifre: %ld" = "Mots de passe enregistrés : %ld";
 "Tümünü Sil" = "Tout supprimer";
-"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; Kesto hiçbir yere göndermez." = "Les mots de passe sont stockés uniquement dans le trousseau de ce Mac ; Kesto ne les envoie jamais nulle part.";
+"Şifreler yalnızca bu Mac'in Anahtar Zinciri'nde saklanır; UnpackFox hiçbir yere göndermez." = "Les mots de passe sont stockés uniquement dans le trousseau de ce Mac ; UnpackFox ne les envoie jamais nulle part.";
 "Şifreler" = "Mots de passe";
 "Parçalara böl" = "Découper en parties";
 "Bu arşivin şifresini Anahtar Zinciri'ne kaydet" = "Enregistrer le mot de passe de cette archive dans le trousseau";
-"Kesto bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "Kesto ne vous demandera plus le mot de passe à la prochaine ouverture de cette archive. Il est stocké en toute sécurité dans le trousseau macOS.";
+"UnpackFox bu arşivi bir daha açtığınızda şifreyi sormaz. Şifre macOS Anahtar Zinciri'nde güvenle saklanır." = "UnpackFox ne vous demandera plus le mot de passe à la prochaine ouverture de cette archive. Il est stocké en toute sécurité dans le trousseau macOS.";
 "Bölme" = "Ne pas découper";
-"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve Kesto ile açılır." = "Parties : nom.ext.001, .002… — s’ouvrent avec 7-Zip, WinRAR et Kesto.";
+"Parçalar: ad.uzantı.001, .002… — 7-Zip, WinRAR ve UnpackFox ile açılır." = "Parties : nom.ext.001, .002… — s’ouvrent avec 7-Zip, WinRAR et UnpackFox.";

@@ -3,15 +3,15 @@ import ImageIO
 import SwiftUI
 import UniformTypeIdentifiers
 import XCTest
-@testable import Kesto
+@testable import UnpackFox
 
 /// README için ekran görüntüleri ve GIF üretir. Normal test çalıştırmasında atlanır.
-/// Kullanım: KESTO_SCREENSHOTS=docs/screenshots swift test --filter ScreenshotTests
+/// Kullanım: UNPACKFOX_SCREENSHOTS=docs/screenshots swift test --filter ScreenshotTests
 @MainActor
 final class ScreenshotTests: XCTestCase {
     func testGenerateScreenshots() throws {
-        guard let outPath = ProcessInfo.processInfo.environment["KESTO_SCREENSHOTS"] else {
-            throw XCTSkip("KESTO_SCREENSHOTS ayarlı değil")
+        guard let outPath = ProcessInfo.processInfo.environment["UNPACKFOX_SCREENSHOTS"] else {
+            throw XCTSkip("UNPACKFOX_SCREENSHOTS ayarlı değil")
         }
         setlocale(LC_CTYPE, "UTF-8")
         _ = NSApplication.shared
@@ -41,7 +41,7 @@ final class ScreenshotTests: XCTestCase {
             let main = MainView(model: model).environmentObject(OpenRouter.shared)
             let mainSize = CGSize(width: 980, height: 600)
 
-            frames.append(try snapshot(main, size: mainSize, title: "Kesto"))
+            frames.append(try snapshot(main, size: mainSize, title: "UnpackFox"))
             try save(frames.last!, out.appendingPathComponent("\(lang)-1-folder.png"))
 
             model.openArchive(archive)
@@ -68,7 +68,7 @@ final class ScreenshotTests: XCTestCase {
             frames.append(try onWindow(snapshot(SettingsView(), size: CGSize(width: 500, height: 560), title: L("Ayarlar")), size: mainSize))
             try save(frames.last!, out.appendingPathComponent("\(lang)-4-settings.png"))
 
-            try writeGIF(frames, to: out.appendingPathComponent("kesto-\(lang).gif"), width: 760)
+            try writeGIF(frames, to: out.appendingPathComponent("unpackfox-\(lang).gif"), width: 760)
         }
     }
 
@@ -84,7 +84,7 @@ final class ScreenshotTests: XCTestCase {
 
     private func makeDemoFolder() throws -> URL {
         let fm = FileManager.default
-        let root = fm.temporaryDirectory.appendingPathComponent("kesto-shots-\(UUID().uuidString)")
+        let root = fm.temporaryDirectory.appendingPathComponent("unpackfox-shots-\(UUID().uuidString)")
         let desk = root.appendingPathComponent("Desktop")
         let src = root.appendingPathComponent("src")
         try fm.createDirectory(at: desk, withIntermediateDirectories: true)
@@ -106,7 +106,7 @@ final class ScreenshotTests: XCTestCase {
         try file("\(docs)/\(n("gezi-plani.xlsx"))", 58_000)
         try file(n("notlar.txt"), 4_200)
         let zip = desk.appendingPathComponent(n("Tatil Fotoğrafları") + " 2026.rar")
-        // Örnek RAR5 arşivi (Kesto RAR oluşturmaz; testlerdeki RarFixture ile elle üretilir)
+        // Örnek RAR5 arşivi (UnpackFox RAR oluşturmaz; testlerdeki RarFixture ile elle üretilir)
         var files: [RarFixture.File] = []
         for case let rel as String in fm.enumerator(atPath: src.path)! {
             var isDir: ObjCBool = false

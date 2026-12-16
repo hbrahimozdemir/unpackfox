@@ -60,7 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Önceki oturumda "Görüntüle" ile açılan geçici dosyaları siler. Yalnızca açılışta ve yalnızca
-    /// Kesto'nun kendi klasöründe: kapanışta silinseydi başka bir uygulamada açık dosyalar kaybolurdu.
+    /// UnpackFox'nun kendi klasöründe: kapanışta silinseydi başka bir uygulamada açık dosyalar kaybolurdu.
     private func cleanTemporaryFiles() {
         try? FileManager.default.removeItem(at: BrowserModel.viewFolder)
     }
@@ -76,7 +76,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct KestoApp: App {
+struct UnpackFoxApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @StateObject private var router = OpenRouter.shared
 
@@ -86,7 +86,7 @@ struct KestoApp: App {
                 .environmentObject(router)
         }
         .defaultSize(width: 920, height: 580)
-        .commands { KestoCommands() }
+        .commands { UnpackFoxCommands() }
 
         Settings {
             SettingsView()
@@ -94,7 +94,7 @@ struct KestoApp: App {
     }
 }
 
-struct KestoCommands: Commands {
+struct UnpackFoxCommands: Commands {
     @AppStorage(AppLanguage.defaultsKey) private var language = ""   // dil değişince menüler yenilenir
     @FocusedObject private var model: BrowserModel?
 
@@ -118,7 +118,7 @@ struct KestoCommands: Commands {
             Button(L("Üst Klasör")) { model?.goUp() }.keyboardShortcut(.delete, modifiers: [.command, .option])
         }
         CommandGroup(replacing: .help) {
-            Link(L("Kesto GitHub Sayfası"), destination: URL(string: "https://github.com/hbrahimozdemir/Kesto")!)
+            Link(L("UnpackFox GitHub Sayfası"), destination: URL(string: "https://github.com/hbrahimozdemir/UnpackFox")!)
         }
     }
 }
