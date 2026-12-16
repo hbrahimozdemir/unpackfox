@@ -86,9 +86,9 @@ klasör gibi gezebilir, **Buraya Çıkart** ya da **Klasöre Çıkart** ile tek 
 Finder'da sağ tık → **Hızlı İşlemler → UnpackFox: Buraya Çıkart** da çalışır.
 
 **WinRAR'ın Mac sürümü var mı? UnpackFox WinRAR alternatifi mi?**
-WinRAR'ın grafik arayüzlü bir Mac sürümü yoktur. UnpackFox, WinRAR'a alışkın kullanıcılar için
-benzer düzende (komut şeridi, adres çubuğu, dosya listesi, sihirbaz) **ücretsiz bir alternatiftir**.
-UnpackFox, RARLAB ya da WinRAR ile bağlantılı değildir.
+WinRAR'ın grafik arayüzlü bir Mac sürümü yoktur. UnpackFox, klasik arşiv düzenine (komut şeridi,
+adres çubuğu, dosya listesi, sihirbaz) sahip, **WinRAR'a ücretsiz bir alternatiftir**.
+UnpackFox, RARLAB ya da WinRAR ile bağlantılı değildir ve onlar tarafından desteklenmez.
 
 **Çok parçalı (part1.rar, part2.rar) arşivleri açabilir mi?**
 Evet. `ad.part1.rar, ad.part2.rar…` ve `ad.rar, ad.r00, ad.r01…` arşivleri, hangi parçaya
@@ -197,6 +197,7 @@ python3 scripts/check-strings.py
 ## Lisans
 
 [MIT](LICENSE). libarchive BSD-2-Clause lisanslıdır ve macOS ile birlikte gelir.
-"RAR" ve "WinRAR", sahiplerinin ticari markalarıdır; UnpackFox bu ürünlerle bağlantılı değildir.
+"RAR" ve "WinRAR", sahiplerinin ticari markalarıdır; UnpackFox bu ürünlerle bağlantılı değildir ve
+onlar tarafından desteklenmez. Mac ve macOS, Apple Inc.'in ticari markalarıdır.
 
 ---

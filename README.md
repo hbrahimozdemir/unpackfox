@@ -85,8 +85,9 @@ contents like a folder, then use **Extract Here** or **Extract to Folder**. Righ
 **Quick Actions → UnpackFox: Extract Here** works too.
 
 **Is there WinRAR for Mac? Is UnpackFox a WinRAR alternative?**
-WinRAR has no graphical Mac version. UnpackFox is a **free WinRAR alternative for Mac** with a similar
-layout (command strip, address bar, file list, wizard). UnpackFox is not affiliated with RARLAB or WinRAR.
+WinRAR has no graphical Mac version. UnpackFox is a **free alternative to WinRAR for Mac** with a classic
+archiver layout (command strip, address bar, file list, wizard). UnpackFox is not affiliated with or
+endorsed by RARLAB or WinRAR.
 
 **Can it open multi-part archives (part1.rar, part2.rar)?**
 Yes. `name.part1.rar, name.part2.rar…` and `name.rar, name.r00, name.r01…` archives open in one go,
@@ -193,7 +194,8 @@ python3 scripts/check-strings.py
 ## License
 
 [MIT](LICENSE). libarchive is BSD-2-Clause licensed and ships with macOS.
-"RAR" and "WinRAR" are trademarks of their respective owners; UnpackFox is not affiliated with them.
+"RAR" and "WinRAR" are trademarks of their respective owners; UnpackFox is not affiliated with or endorsed
+by them. Mac and macOS are trademarks of Apple Inc.
 
 <sub>Keywords: mac rar, rar for mac, open rar on mac, unrar mac, winrar mac, winrar alternative mac,
 rar extractor, 7z mac, zip mac, archive utility, macOS archiver, RAR açma, Mac RAR açıcı.</sub>
