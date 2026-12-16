@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UnpackFox — Free RAR Extractor for Mac (WinRAR alternative)</title>
+<meta name="description" content="UnpackFox is a free, open-source RAR, ZIP and 7Z extractor for macOS with a classic WinRAR-style interface, a step-by-step wizard and 28 languages. No ads, no tracking.">
+<link rel="canonical" href="https://hbrahimozdemir.github.io/UnpackFox/">
+<link rel="alternate" hreflang="en" href="https://hbrahimozdemir.github.io/UnpackFox/">
+<link rel="alternate" hreflang="tr" href="https://hbrahimozdemir.github.io/UnpackFox/tr/">
+<link rel="alternate" hreflang="x-default" href="https://hbrahimozdemir.github.io/UnpackFox/">
+<link rel="icon" href="icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UnpackFox — Free RAR Extractor for Mac (WinRAR alternative)">
+<meta property="og:description" content="UnpackFox is a free, open-source RAR, ZIP and 7Z extractor for macOS with a classic WinRAR-style interface, a step-by-step wizard and 28 languages. No ads, no tracking.">
+<meta property="og:url" content="https://hbrahimozdemir.github.io/UnpackFox/">
+<meta property="og:image" content="https://hbrahimozdemir.github.io/UnpackFox/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "UnpackFox", "operatingSystem": "macOS 14+", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.2.0", "description": "UnpackFox is a free, open-source RAR, ZIP and 7Z extractor for macOS with a classic WinRAR-style interface, a step-by-step wizard and 28 languages. No ads, no tracking.", "url": "https://hbrahimozdemir.github.io/UnpackFox/", "downloadUrl": "https://github.com/hbrahimozdemir/UnpackFox/releases/latest", "image": "https://hbrahimozdemir.github.io/UnpackFox/icon-512.png", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I open a RAR file on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Install UnpackFox and double-click the .rar file. Browse its contents like a folder, then click Extract to Folder or Extract Here. You can also right-click it in Finder → Quick Actions → UnpackFox: Extract Here."}}, {"@type": "Question", "name": "Is there WinRAR for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "WinRAR has no graphical Mac version. UnpackFox is a free WinRAR alternative for Mac with a similar layout: command strip, address bar, file list and wizard. It is not affiliated with RARLAB or WinRAR."}}, {"@type": "Question", "name": "Can it open multi-part RAR files (part1.rar, part2.rar)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. name.part1.rar, name.part2.rar… and name.rar, name.r00, name.r01… open in one go, whichever part you click."}}, {"@type": "Question", "name": "Is UnpackFox really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is open source under the MIT license, has no ads, never connects to the internet and collects no data."}}, {"@type": "Question", "name": "Can UnpackFox create RAR files?", "acceptedAnswer": {"@type": "Answer", "text": "No. Creating RAR archives requires RARLAB's licensed tool. UnpackFox creates ZIP, 7Z and TAR archives."}}, {"@type": "Question", "name": "macOS says the app can't be opened. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "UnpackFox is not notarized by Apple yet. Right-click UnpackFox in Applications and choose Open, then confirm once."}}]}]</script>
+<style>
+:root{--bg:#faf8ff;--fg:#1d1530;--muted:#5d5475;--card:#fff;--line:#e8e2f5;--accent:#7a3cf0;--accent2:#ee5aa8}
+@media (prefers-color-scheme:dark){:root{--bg:#120d1c;--fg:#f2eefb;--muted:#a89dc2;--card:#1c1529;--line:#2d2440}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--fg);text-decoration:none}
+nav .brand img{width:34px;height:34px}
+nav .links a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:15px}
+.hero{text-align:center;padding:40px 0 24px}
+.hero img.icon{width:148px;height:148px;filter:drop-shadow(0 14px 28px rgba(122,60,240,.35))}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
+.lead{max-width:680px;margin:0 auto;color:var(--muted);font-size:19px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 10px}
+.btn{display:inline-block;padding:14px 24px;border-radius:14px;font-weight:650;text-decoration:none;font-size:17px}
+.btn.primary{color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 8px 22px rgba(122,60,240,.35)}
+.btn.ghost{color:var(--fg);background:var(--card);border:1px solid var(--line)}
+.req{color:var(--muted);font-size:14px}
+.shot{margin:36px auto 0;max-width:900px}
+.shot img{width:100%;border-radius:16px;box-shadow:0 24px 60px rgba(40,10,90,.25);display:block}
+h2{font-size:30px;text-align:center;margin:72px 0 28px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .e{font-size:28px}.card h3{margin:8px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:15.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px auto;max-width:780px}
+summary{font-weight:650;cursor:pointer}details p{color:var(--muted);margin:10px 0 0}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:64px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="icon-512.png" alt="">UnpackFox</a>
+  <div class="links"><a href="tr/" hreflang="tr">Türkçe</a><a href="https://github.com/hbrahimozdemir/UnpackFox">GitHub</a></div>
+</nav>
+<header class="hero">
+  <img class="icon" src="icon-512.png" alt="UnpackFox icon" width="148" height="148">
+  <h1>Open RAR files on your Mac</h1>
+  <p class="lead">UnpackFox is a free, open-source archive manager for macOS. Extract RAR, ZIP and 7Z, create ZIP and 7Z, and browse inside archives like folders — with the classic layout you know from WinRAR.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/hbrahimozdemir/UnpackFox/releases/latest">⬇︎ Download for Mac · v1.2.0</a>
+    <a class="btn ghost" href="https://github.com/hbrahimozdemir/UnpackFox">View on GitHub</a>
+  </div>
+  <div class="req">Free · macOS 14 or later · Apple Silicon &amp; Intel · 3 MB</div>
+  <div class="shot"><img src="screenshots/unpackfox-en.gif" alt="UnpackFox browsing a RAR archive" loading="lazy"></div>
+</header>
+<main>
+<h2>Everything you need from an archiver</h2>
+<div class="grid">
+<div class="card"><div class="e">📦</div><h3>RAR, ZIP, 7Z and more</h3><p>RAR4 and RAR5, ZIP, 7Z, TAR, GZ, XZ, BZ2, CAB, ISO… including multi-part RAR archives.</p></div>
+<div class="card"><div class="e">🪄</div><h3>Wizard</h3><p>Extract in three clicks: the Desktop is chosen for you and files go into a folder named after the archive.</p></div>
+<div class="card"><div class="e">🖱️</div><h3>Finder integration</h3><p>Right-click → Extract Here, Extract to Folder or Compress. Press Space for a Quick Look preview.</p></div>
+<div class="card"><div class="e">🧩</div><h3>Create and split</h3><p>Create ZIP and 7Z archives, encrypted ZIP (AES-256) and split archives (100 MB, 700 MB, 4 GB…).</p></div>
+<div class="card"><div class="e">🛡️</div><h3>Safe by design</h3><p>Protection against path, symlink and zip-bomb attacks; downloaded files keep macOS quarantine.</p></div>
+<div class="card"><div class="e">🌍</div><h3>28 languages</h3><p>English, Türkçe, 中文, Español, हिन्दी, العربية, Русский, 日本語, Deutsch, Français and more.</p></div>
+</div>
+<h2>Questions</h2>
+<details><summary>How do I open a RAR file on a Mac?</summary><p>Install UnpackFox and double-click the .rar file. Browse its contents like a folder, then click Extract to Folder or Extract Here. You can also right-click it in Finder → Quick Actions → UnpackFox: Extract Here.</p></details>
+<details><summary>Is there WinRAR for Mac?</summary><p>WinRAR has no graphical Mac version. UnpackFox is a free WinRAR alternative for Mac with a similar layout: command strip, address bar, file list and wizard. It is not affiliated with RARLAB or WinRAR.</p></details>
+<details><summary>Can it open multi-part RAR files (part1.rar, part2.rar)?</summary><p>Yes. name.part1.rar, name.part2.rar… and name.rar, name.r00, name.r01… open in one go, whichever part you click.</p></details>
+<details><summary>Is UnpackFox really free?</summary><p>Yes. It is open source under the MIT license, has no ads, never connects to the internet and collects no data.</p></details>
+<details><summary>Can UnpackFox create RAR files?</summary><p>No. Creating RAR archives requires RARLAB&#x27;s licensed tool. UnpackFox creates ZIP, 7Z and TAR archives.</p></details>
+<details><summary>macOS says the app can&#x27;t be opened. What do I do?</summary><p>UnpackFox is not notarized by Apple yet. Right-click UnpackFox in Applications and choose Open, then confirm once.</p></details>
+</main>
+<footer>UnpackFox is free and open-source software (MIT). RAR and WinRAR are trademarks of their respective owners; UnpackFox is not affiliated with them.<br><a href="https://github.com/hbrahimozdemir/UnpackFox">github.com/hbrahimozdemir/UnpackFox</a></footer>
+</div>
+</body>
+</html>

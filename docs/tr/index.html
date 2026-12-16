@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UnpackFox — Mac için ücretsiz RAR açıcı (WinRAR alternatifi)</title>
+<meta name="description" content="UnpackFox, Mac için ücretsiz ve açık kaynak RAR, ZIP ve 7Z açıcıdır. WinRAR&#x27;a benzer klasik arayüz, adım adım sihirbaz ve 28 dil. Reklam yok, veri toplamaz.">
+<link rel="canonical" href="https://hbrahimozdemir.github.io/UnpackFox/tr/">
+<link rel="alternate" hreflang="en" href="https://hbrahimozdemir.github.io/UnpackFox/">
+<link rel="alternate" hreflang="tr" href="https://hbrahimozdemir.github.io/UnpackFox/tr/">
+<link rel="alternate" hreflang="x-default" href="https://hbrahimozdemir.github.io/UnpackFox/">
+<link rel="icon" href="../icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UnpackFox — Mac için ücretsiz RAR açıcı (WinRAR alternatifi)">
+<meta property="og:description" content="UnpackFox, Mac için ücretsiz ve açık kaynak RAR, ZIP ve 7Z açıcıdır. WinRAR&#x27;a benzer klasik arayüz, adım adım sihirbaz ve 28 dil. Reklam yok, veri toplamaz.">
+<meta property="og:url" content="https://hbrahimozdemir.github.io/UnpackFox/tr/">
+<meta property="og:image" content="https://hbrahimozdemir.github.io/UnpackFox/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "UnpackFox", "operatingSystem": "macOS 14+", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.2.0", "description": "UnpackFox, Mac için ücretsiz ve açık kaynak RAR, ZIP ve 7Z açıcıdır. WinRAR'a benzer klasik arayüz, adım adım sihirbaz ve 28 dil. Reklam yok, veri toplamaz.", "url": "https://hbrahimozdemir.github.io/UnpackFox/tr/", "downloadUrl": "https://github.com/hbrahimozdemir/UnpackFox/releases/latest", "image": "https://hbrahimozdemir.github.io/UnpackFox/icon-512.png", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mac'te RAR dosyası nasıl açılır?", "acceptedAnswer": {"@type": "Answer", "text": "UnpackFox'u kurun ve .rar dosyasına çift tıklayın. İçini klasör gibi gezin, sonra Klasöre Çıkart ya da Buraya Çıkart'a basın. Finder'da sağ tık → Hızlı İşlemler → UnpackFox: Buraya Çıkart da olur."}}, {"@type": "Question", "name": "WinRAR'ın Mac sürümü var mı?", "acceptedAnswer": {"@type": "Answer", "text": "WinRAR'ın grafik arayüzlü bir Mac sürümü yok. UnpackFox, benzer düzene sahip ücretsiz bir WinRAR alternatifidir: komut şeridi, adres çubuğu, dosya listesi ve sihirbaz. RARLAB veya WinRAR ile bağlantısı yoktur."}}, {"@type": "Question", "name": "Çok parçalı RAR (part1.rar, part2.rar) açılır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. ad.part1.rar, ad.part2.rar… ve ad.rar, ad.r00, ad.r01… arşivleri hangi parçaya tıklarsanız tıklayın tek seferde açılır."}}, {"@type": "Question", "name": "UnpackFox gerçekten ücretsiz mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. MIT lisanslı açık kaynak yazılımdır; reklam yok, internete bağlanmaz ve veri toplamaz."}}, {"@type": "Question", "name": "UnpackFox RAR dosyası oluşturabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. RAR oluşturmak RARLAB'in lisanslı aracını gerektirir. UnpackFox ZIP, 7Z ve TAR arşivleri oluşturur."}}, {"@type": "Question", "name": "macOS uygulamanın açılamadığını söylüyor, ne yapmalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "UnpackFox henüz Apple onaylı (notarized) değil. Uygulamalar klasöründe UnpackFox'a sağ tıklayıp Aç deyin ve bir kez onaylayın."}}]}]</script>
+<style>
+:root{--bg:#faf8ff;--fg:#1d1530;--muted:#5d5475;--card:#fff;--line:#e8e2f5;--accent:#7a3cf0;--accent2:#ee5aa8}
+@media (prefers-color-scheme:dark){:root{--bg:#120d1c;--fg:#f2eefb;--muted:#a89dc2;--card:#1c1529;--line:#2d2440}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--fg);text-decoration:none}
+nav .brand img{width:34px;height:34px}
+nav .links a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:15px}
+.hero{text-align:center;padding:40px 0 24px}
+.hero img.icon{width:148px;height:148px;filter:drop-shadow(0 14px 28px rgba(122,60,240,.35))}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
+.lead{max-width:680px;margin:0 auto;color:var(--muted);font-size:19px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 10px}
+.btn{display:inline-block;padding:14px 24px;border-radius:14px;font-weight:650;text-decoration:none;font-size:17px}
+.btn.primary{color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 8px 22px rgba(122,60,240,.35)}
+.btn.ghost{color:var(--fg);background:var(--card);border:1px solid var(--line)}
+.req{color:var(--muted);font-size:14px}
+.shot{margin:36px auto 0;max-width:900px}
+.shot img{width:100%;border-radius:16px;box-shadow:0 24px 60px rgba(40,10,90,.25);display:block}
+h2{font-size:30px;text-align:center;margin:72px 0 28px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .e{font-size:28px}.card h3{margin:8px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:15.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px auto;max-width:780px}
+summary{font-weight:650;cursor:pointer}details p{color:var(--muted);margin:10px 0 0}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:64px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="../"><img src="../icon-512.png" alt="">UnpackFox</a>
+  <div class="links"><a href="../" hreflang="en">English</a><a href="https://github.com/hbrahimozdemir/UnpackFox">GitHub</a></div>
+</nav>
+<header class="hero">
+  <img class="icon" src="../icon-512.png" alt="UnpackFox icon" width="148" height="148">
+  <h1>Mac&#x27;te RAR dosyalarını açın</h1>
+  <p class="lead">UnpackFox, macOS için ücretsiz ve açık kaynak bir arşiv yöneticisidir. RAR, ZIP ve 7Z açar; ZIP ve 7Z oluşturur; arşivlerin içinde klasör gezer gibi dolaşırsınız — WinRAR&#x27;dan alışık olduğunuz klasik düzenle.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/hbrahimozdemir/UnpackFox/releases/latest">⬇︎ Mac için indir · v1.2.0</a>
+    <a class="btn ghost" href="https://github.com/hbrahimozdemir/UnpackFox">GitHub&#x27;da incele</a>
+  </div>
+  <div class="req">Ücretsiz · macOS 14 ve sonrası · Apple Silicon ve Intel · 3 MB</div>
+  <div class="shot"><img src="../screenshots/unpackfox-tr.gif" alt="UnpackFox ile RAR arşivinin içi" loading="lazy"></div>
+</header>
+<main>
+<h2>Bir arşiv programından beklediğiniz her şey</h2>
+<div class="grid">
+<div class="card"><div class="e">📦</div><h3>RAR, ZIP, 7Z ve fazlası</h3><p>RAR4 ve RAR5, ZIP, 7Z, TAR, GZ, XZ, BZ2, CAB, ISO… çok parçalı RAR arşivleri dahil.</p></div>
+<div class="card"><div class="e">🪄</div><h3>Sihirbaz</h3><p>Üç tıkla çıkartın: hedef olarak Masaüstü seçili gelir, dosyalar arşiv adında bir klasöre çıkar.</p></div>
+<div class="card"><div class="e">🖱️</div><h3>Finder ile uyumlu</h3><p>Sağ tık → Buraya Çıkart, Klasöre Çıkart ya da Sıkıştır. Boşluk tuşuyla Quick Look önizlemesi.</p></div>
+<div class="card"><div class="e">🧩</div><h3>Oluşturma ve bölme</h3><p>ZIP ve 7Z oluşturma, şifreli ZIP (AES-256) ve parçalı arşiv (100 MB, 700 MB, 4 GB…).</p></div>
+<div class="card"><div class="e">🛡️</div><h3>Güvenli</h3><p>Yol, sembolik bağlantı ve zip bombası saldırılarına karşı korumalı; indirilen dosyalar karantina işaretini korur.</p></div>
+<div class="card"><div class="e">🌍</div><h3>28 dil</h3><p>Türkçe, English, Azərbaycanca, Oʻzbekcha, Қазақша, 中文, Español, العربية, Русский ve daha fazlası.</p></div>
+</div>
+<h2>Sık sorulan sorular</h2>
+<details><summary>Mac&#x27;te RAR dosyası nasıl açılır?</summary><p>UnpackFox&#x27;u kurun ve .rar dosyasına çift tıklayın. İçini klasör gibi gezin, sonra Klasöre Çıkart ya da Buraya Çıkart&#x27;a basın. Finder&#x27;da sağ tık → Hızlı İşlemler → UnpackFox: Buraya Çıkart da olur.</p></details>
+<details><summary>WinRAR&#x27;ın Mac sürümü var mı?</summary><p>WinRAR&#x27;ın grafik arayüzlü bir Mac sürümü yok. UnpackFox, benzer düzene sahip ücretsiz bir WinRAR alternatifidir: komut şeridi, adres çubuğu, dosya listesi ve sihirbaz. RARLAB veya WinRAR ile bağlantısı yoktur.</p></details>
+<details><summary>Çok parçalı RAR (part1.rar, part2.rar) açılır mı?</summary><p>Evet. ad.part1.rar, ad.part2.rar… ve ad.rar, ad.r00, ad.r01… arşivleri hangi parçaya tıklarsanız tıklayın tek seferde açılır.</p></details>
+<details><summary>UnpackFox gerçekten ücretsiz mi?</summary><p>Evet. MIT lisanslı açık kaynak yazılımdır; reklam yok, internete bağlanmaz ve veri toplamaz.</p></details>
+<details><summary>UnpackFox RAR dosyası oluşturabilir mi?</summary><p>Hayır. RAR oluşturmak RARLAB&#x27;in lisanslı aracını gerektirir. UnpackFox ZIP, 7Z ve TAR arşivleri oluşturur.</p></details>
+<details><summary>macOS uygulamanın açılamadığını söylüyor, ne yapmalıyım?</summary><p>UnpackFox henüz Apple onaylı (notarized) değil. Uygulamalar klasöründe UnpackFox&#x27;a sağ tıklayıp Aç deyin ve bir kez onaylayın.</p></details>
+</main>
+<footer>UnpackFox ücretsiz ve açık kaynak bir yazılımdır (MIT). RAR ve WinRAR, sahiplerinin ticari markalarıdır; UnpackFox onlarla bağlantılı değildir.<br><a href="https://github.com/hbrahimozdemir/UnpackFox">github.com/hbrahimozdemir/UnpackFox</a></footer>
+</div>
+</body>
+</html>

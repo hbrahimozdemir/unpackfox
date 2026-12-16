@@ -3,7 +3,7 @@
 <h1 align="center">UnpackFox</h1>
 <p align="center"><b>Free RAR, ZIP and 7Z extractor for Mac — an open-source, classic-style archive manager</b><br>
 RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO and more<br><br>
-<a href="../../releases/latest"><b>⬇︎ Download UnpackFox 1.2.0</b></a> · <a href="CHANGELOG.md">What's new</a> · <a href="README.tr.md">Türkçe</a></p>
+<a href="../../releases/latest"><b>⬇︎ Download UnpackFox 1.2.0</b></a> · <a href="https://hbrahimozdemir.github.io/UnpackFox/">Website</a> · <a href="CHANGELOG.md">What's new</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ---
 

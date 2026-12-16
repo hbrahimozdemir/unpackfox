@@ -3,7 +3,7 @@
 <h1 align="center">UnpackFox</h1>
 <p align="center"><b>Mac için ücretsiz RAR, ZIP ve 7Z açıcı — açık kaynak, klasik görünümlü arşiv yöneticisi</b><br>
 RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO ve daha fazlası<br><br>
-<a href="../../releases/latest"><b>⬇︎ UnpackFox 1.2.0'ı indir</b></a> · <a href="CHANGELOG.md">Yenilikler</a> · <a href="README.md">English</a></p>
+<a href="../../releases/latest"><b>⬇︎ UnpackFox 1.2.0'ı indir</b></a> · <a href="https://hbrahimozdemir.github.io/UnpackFox/tr/">Web sitesi</a> · <a href="CHANGELOG.md">Yenilikler</a> · <a href="README.md">English</a></p>
 
 ---
 
