@@ -3,7 +3,7 @@
 <h1 align="center">UnpackFox</h1>
 <p align="center"><b>Free RAR, ZIP and 7Z extractor for Mac — an open-source, classic-style archive manager</b><br>
 RAR · ZIP · 7Z · TAR · GZ · XZ · BZ2 · CAB · ISO and more<br><br>
-<a href="../../releases/latest"><b>⬇︎ Download UnpackFox 1.2.0</b></a> · <a href="https://hbrahimozdemir.github.io/unpackfox/">Website</a> · <a href="CHANGELOG.md">What's new</a> · <a href="README.tr.md">Türkçe</a></p>
+<a href="../../releases/latest"><b>⬇︎ Download UnpackFox 1.2.1</b></a> · <a href="https://hbrahimozdemir.github.io/unpackfox/">Website</a> · <a href="CHANGELOG.md">What's new</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ---
 
@@ -11,7 +11,7 @@ UnpackFox brings the familiar layout of classic Windows archivers to the Mac: a 
 buttons, an address bar, a file list with columns and a status bar. You browse inside archives just
 like folders. If you are coming from WinRAR, you will feel at home.
 
-> UnpackFox was called **Kesto** before version 1.2.0. Old links to the project redirect here.
+> UnpackFox was called **Kesto** before version 1.2.1. Old links to the project redirect here.
 
 <p align="center"><img src="docs/screenshots/unpackfox-en.gif" width="760" alt="UnpackFox: browsing a RAR archive, the Wizard and Settings"></p>
 
@@ -131,7 +131,7 @@ Requirements: macOS 14+, Xcode 15+ (or the Command Line Tools).
 ```bash
 git clone https://github.com/hbrahimozdemir/unpackfox.git
 cd UnpackFox
-./scripts/build-app.sh 1.2.0 --dmg   # build/UnpackFox.app and build/UnpackFox-1.2.0.dmg
+./scripts/build-app.sh 1.2.1 --dmg   # build/UnpackFox.app and build/UnpackFox-1.2.1.dmg
 swift test                           # engine and security tests
 ```
 

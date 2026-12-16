@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://hbrahimozdemir.github.io/unpackfox/"
 REPO = "https://github.com/hbrahimozdemir/unpackfox"
 DOWNLOAD = REPO + "/releases/latest"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 
 T = {
     "en": dict(
