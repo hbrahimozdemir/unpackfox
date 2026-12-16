@@ -118,7 +118,7 @@ struct UnpackFoxCommands: Commands {
             Button(L("Üst Klasör")) { model?.goUp() }.keyboardShortcut(.delete, modifiers: [.command, .option])
         }
         CommandGroup(replacing: .help) {
-            Link(L("UnpackFox GitHub Sayfası"), destination: URL(string: "https://github.com/hbrahimozdemir/UnpackFox")!)
+            Link(L("UnpackFox GitHub Sayfası"), destination: URL(string: "https://github.com/hbrahimozdemir/unpackfox")!)
         }
     }
 }

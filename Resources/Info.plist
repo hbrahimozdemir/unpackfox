@@ -17,7 +17,7 @@
 	<key>LSMinimumSystemVersion</key><string>14.0</string>
 	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
 	<key>NSHighResolutionCapable</key><true/>
-	<key>NSHumanReadableCopyright</key><string>Free RAR, ZIP &amp; 7Z extractor for Mac · MIT License · github.com/hbrahimozdemir/UnpackFox</string>
+	<key>NSHumanReadableCopyright</key><string>Free RAR, ZIP &amp; 7Z extractor for Mac · MIT License · github.com/hbrahimozdemir/unpackfox</string>
 	<key>NSServices</key>
 	<array>
 		<dict>

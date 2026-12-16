@@ -6,8 +6,8 @@ Usage: python3 scripts/make-site.py
 import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://hbrahimozdemir.github.io/UnpackFox/"
-REPO = "https://github.com/hbrahimozdemir/UnpackFox"
+SITE = "https://hbrahimozdemir.github.io/unpackfox/"
+REPO = "https://github.com/hbrahimozdemir/unpackfox"
 DOWNLOAD = REPO + "/releases/latest"
 VERSION = "1.2.0"
 
