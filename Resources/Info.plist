@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key><string>Kesto</string>
+	<key>CFBundleDisplayName</key><string>Kesto</string>
+	<key>CFBundleIdentifier</key><string>io.github.kesto-app.Kesto</string>
+	<key>CFBundleExecutable</key><string>Kesto</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
+	<key>CFBundleVersion</key><string>__VERSION__</string>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array><string>en</string><string>zh-Hans</string><string>es</string><string>hi</string><string>ar</string><string>pt-BR</string><string>bn</string><string>ru</string><string>ja</string><string>de</string><string>fr</string><string>tr</string><string>ko</string><string>it</string><string>vi</string><string>id</string><string>pl</string><string>uk</string><string>fa</string><string>th</string><string>nl</string><string>az</string><string>uz</string><string>kk</string><string>ky</string><string>tk</string><string>tt</string></array>
+	<key>CFBundleAllowMixedLocalizations</key><true/>
+	<key>LSMinimumSystemVersion</key><string>14.0</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSHumanReadableCopyright</key><string>MIT License</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>Kesto: Extract Here</string></dict>
+			<key>NSMessage</key><string>serviceExtractHere</string>
+			<key>NSPortName</key><string>Kesto</string>
+			<key>NSRequiredContext</key><dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>com.rarlab.rar-archive</string>
+				<string>org.7-zip.7-zip-archive</string>
+				<string>public.zip-archive</string>
+				<string>public.archive</string>
+				<string>public.tar-archive</string>
+				<string>org.gnu.gnu-zip-archive</string>
+				<string>org.tukaani.xz-archive</string>
+				<string>public.bzip2-archive</string>
+				<string>com.microsoft.cab</string>
+				<string>public.iso-image</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>Kesto: Extract to Folder</string></dict>
+			<key>NSMessage</key><string>serviceExtractToFolder</string>
+			<key>NSPortName</key><string>Kesto</string>
+			<key>NSRequiredContext</key><dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>com.rarlab.rar-archive</string>
+				<string>org.7-zip.7-zip-archive</string>
+				<string>public.zip-archive</string>
+				<string>public.archive</string>
+				<string>public.tar-archive</string>
+				<string>org.gnu.gnu-zip-archive</string>
+				<string>org.tukaani.xz-archive</string>
+				<string>public.bzip2-archive</string>
+				<string>com.microsoft.cab</string>
+				<string>public.iso-image</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>Kesto: Compress</string></dict>
+			<key>NSMessage</key><string>serviceCompress</string>
+			<key>NSPortName</key><string>Kesto</string>
+			<key>NSRequiredContext</key><dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key><string>com.rarlab.rar-archive</string>
+			<key>UTTypeDescription</key><string>RAR Archive</string>
+			<key>UTTypeConformsTo</key><array><string>public.data</string><string>public.archive</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key><array><string>rar</string></array>
+				<key>public.mime-type</key><array><string>application/vnd.rar</string><string>application/x-rar-compressed</string></array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key><string>org.7-zip.7-zip-archive</string>
+			<key>UTTypeDescription</key><string>7-Zip Archive</string>
+			<key>UTTypeConformsTo</key><array><string>public.data</string><string>public.archive</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key><array><string>7z</string></array>
+				<key>public.mime-type</key><array><string>application/x-7z-compressed</string></array>
+			</dict>
+		</dict>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key><string>Arşiv</string>
+			<key>CFBundleTypeRole</key><string>Editor</string>
+			<key>LSHandlerRank</key><string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.rarlab.rar-archive</string>
+				<string>public.zip-archive</string>
+				<string>org.7-zip.7-zip-archive</string>
+				<string>public.tar-archive</string>
+				<string>org.gnu.gnu-zip-archive</string>
+				<string>org.gnu.gnu-zip-tar-archive</string>
+				<string>org.tukaani.xz-archive</string>
+				<string>public.bzip2-archive</string>
+				<string>public.tar-bzip2-archive</string>
+				<string>com.microsoft.cab</string>
+				<string>public.iso-image</string>
+				<string>public.cpio-archive</string>
+				<string>com.apple.xar-archive</string>
+				<string>public.archive</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key><string>Dosya ve Klasör</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>None</string>
+			<key>LSItemContentTypes</key>
+			<array><string>public.item</string></array>
+		</dict>
+	</array>
+</dict>
+</plist>
