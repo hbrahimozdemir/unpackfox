@@ -73,8 +73,7 @@ struct WizardSheet: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            Image(systemName: "wand.and.stars")
-                .font(.system(size: 28)).symbolRenderingMode(.hierarchical).foregroundStyle(.pink.gradient)
+            WizardIcon(size: 44)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Sihirbaz")).font(.title3.bold())
                 Text(stepTitle).font(.callout).foregroundStyle(.secondary)

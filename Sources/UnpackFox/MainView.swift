@@ -137,6 +137,25 @@ struct CommandStrip: View {
 }
 
 /// Şeridin ortasındaki büyük, renkli Sihirbaz düğmesi.
+/// Asa tutan tilki (Resources/WizardFox.png); yoksa sihirli değnek sembolü.
+struct WizardIcon: View {
+    let size: CGFloat
+    static let image: NSImage? = {
+        if let dir = AppLanguage.resourcesDirectory,
+           let img = NSImage(contentsOf: dir.appendingPathComponent("WizardFox.png")) { return img }
+        return Bundle.main.url(forResource: "WizardFox", withExtension: "png").flatMap(NSImage.init(contentsOf:))
+    }()
+    var body: some View {
+        if let img = Self.image {
+            Image(nsImage: img).resizable().interpolation(.high).scaledToFit()
+                .frame(width: size, height: size)
+                .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
+        } else {
+            Image(systemName: "wand.and.stars").font(.system(size: size * 0.8, weight: .semibold))
+        }
+    }
+}
+
 struct WizardButton: View {
     let action: () -> Void
     @State private var hover = false
@@ -144,8 +163,7 @@ struct WizardButton: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 3) {
-                Image(systemName: "wand.and.stars")
-                    .font(.system(size: 24, weight: .semibold))
+                WizardIcon(size: 34)
                 Text(L("Sihirbaz"))
                     .font(.system(size: 12, weight: .semibold))
                     .lineLimit(1)

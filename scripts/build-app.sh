@@ -20,6 +20,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/UnpackFox"
 sed "s/__VERSION__/$VERSION/g" Resources/Info.plist > "$APP/Contents/Info.plist"
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
+[[ -f Resources/WizardFox.png ]] && cp Resources/WizardFox.png "$APP/Contents/Resources/"
 
 echo "▸ Quick Look eklentisi paketleniyor…"
 APPEX="$APP/Contents/PlugIns/UnpackFoxQuickLook.appex"
