@@ -171,12 +171,12 @@ final class BrowserModel: ObservableObject {
     var statusText: String {
         let sel = selectedItems
         if !sel.isEmpty {
-            let size = sel.reduce(Int64(0)) { $0 + ($1.isDirectory ? 0 : $1.size) }
+            let size = sel.reduce(Int64(0)) { satAdd($0, $1.isDirectory ? 0 : $1.size) }
             return L("Seçili: %ld öğe, %@", sel.count, Fmt.bytes(size))
         }
         let files = items.filter { !$0.isDirectory && !$0.isParent }
         let dirs = items.filter { $0.isDirectory && !$0.isParent }.count
-        let size = files.reduce(Int64(0)) { $0 + $1.size }
+        let size = files.reduce(Int64(0)) { satAdd($0, $1.size) }
         return L("Toplam %ld klasör ve %ld dosyada %@", dirs, files.count, Fmt.bytes(size))
     }
 
@@ -272,12 +272,14 @@ final class BrowserModel: ObservableObject {
     }
 
     private func closeArchive() {
+        dragCache = [:]
         archiveEntries = []
         archiveListing = nil
         tree = [:]
     }
 
     private func loadArchive(_ url: URL, then: @escaping () -> Void) {
+        dragCache = [:]
         let password = knownPassword(url)
         Task {
             let result = await Task.detached { Result { try ArchiveEngine.list(url, password: password) } }.value
@@ -301,11 +303,9 @@ final class BrowserModel: ObservableObject {
     }
 
     private func askPassword(for url: URL, message: String, retry: @escaping () -> Void) {
-        // Elimizdeki şifre işe yaramadıysa (ör. Anahtar Zinciri'ndeki eski şifre) onu unut.
-        if passwords[url] != nil {
-            passwords[url] = nil
-            PasswordStore.remove(for: url)
-        }
+        // Elimizdeki şifre işe yaramadıysa bu oturum için unut. Anahtar Zinciri'ndeki kayıt sessizce
+        // silinmez; kullanıcı yeni şifreyi "kaydet" ile girerse üzerine yazılır.
+        passwords[url] = nil
         let request = PasswordRequest(url: url, message: message) { [weak self] pw, remember in
             self?.passwords[url] = pw
             if remember { PasswordStore.save(pw, for: url) }
@@ -330,11 +330,17 @@ final class BrowserModel: ObservableObject {
         }
     }
 
+    /// "a/../b", ".", "/x" gibi yollar ağaçta gösterilmez (çıkartmada da atlanır).
+    nonisolated static func isCleanPath(_ p: String) -> Bool {
+        !p.hasPrefix("/") && !p.split(separator: "/", omittingEmptySubsequences: false)
+            .contains { $0.isEmpty || $0 == "." || $0 == ".." }
+    }
+
     /// Arşiv girdilerinden klasör ağacı kurar (eksik klasör girdilerini de üretir).
     private func buildTree() {
         var dirs: [String: (date: Date?, encrypted: Bool)] = ["": (nil, false)]
         var files: [String: [Item]] = [:]
-        for e in archiveEntries {
+        for e in archiveEntries where Self.isCleanPath(e.path) {
             var parent = (e.path as NSString).deletingLastPathComponent
             if e.isDirectory {
                 dirs[e.path] = (e.modified, false)
@@ -361,10 +367,10 @@ final class BrowserModel: ObservableObject {
         for (parent, list) in files { t[parent, default: []].append(contentsOf: list) }
         // klasör boyutlarını hesapla
         var dirSizes: [String: Int64] = [:]
-        for e in archiveEntries where !e.isDirectory {
+        for e in archiveEntries where !e.isDirectory && Self.isCleanPath(e.path) {
             var p = (e.path as NSString).deletingLastPathComponent
             while !p.isEmpty {
-                dirSizes[p, default: 0] += e.size
+                dirSizes[p] = satAdd(dirSizes[p] ?? 0, e.size)
                 p = (p as NSString).deletingLastPathComponent
             }
         }
@@ -526,8 +532,8 @@ final class BrowserModel: ObservableObject {
         let splitSize = req.intoExisting ? 0 : req.splitSize
         if splitSize > 0 {
             // Bölünecek arşiv var olan bir arşive eklenmez; eski parçaların üzerine de yazılmaz.
-            let firstPart = URL(fileURLWithPath: dest.path + ".001")
-            if let taken = [dest, firstPart].first(where: { FileManager.default.fileExists(atPath: $0.path) }) {
+            let taken0 = FileManager.default.fileExists(atPath: dest.path) ? [dest] : []
+            if let taken = (taken0 + ArchiveEngine.existingNumberedParts(of: dest)).first {
                 message = Message(title: L("Arşivleme başarısız"),
                                   text: L("“%@” zaten var. Başka bir arşiv adı seçin.", taken.lastPathComponent))
                 return
@@ -538,7 +544,9 @@ final class BrowserModel: ObservableObject {
         let existingPW = knownPassword(dest)
         // Aynı biçimde bir arşiv zaten varsa, WinRAR gibi ona ekle.
         let existing: URL? = FileManager.default.fileExists(atPath: dest.path) && ArchiveFormat.detect(dest) == req.format ? dest : nil
-        let writePW = (password?.isEmpty == false) ? password : (existing != nil ? existingPW : nil)
+        // Eski şifre yalnızca var olan arşiv gerçekten şifreliyse kullanılır; şifresiz arşiv sessizce şifrelenmez.
+        let existingEncrypted = existing.map { (try? ArchiveEngine.list($0, password: existingPW).hasEncrypted) ?? true } ?? false
+        let writePW = (password?.isEmpty == false) ? password : (existingEncrypted ? existingPW : nil)
         let sources = req.sources
         let inner = req.innerFolder
         let format = req.format
@@ -867,15 +875,15 @@ final class BrowserModel: ObservableObject {
             if let cached = dragCache[key], FileManager.default.fileExists(atPath: cached.path) {
                 return Self.fileDragProvider(cached)
             }
-            Self.dragLog.notice("drag start: \(item.name, privacy: .public)")
+            Self.dragLog.debug("drag start")
             do {
                 let file = try Self.extractForDrag(archive: url, id: item.id, name: item.name,
                                                    inner: inner, password: knownPassword(url))
                 dragCache[key] = file
-                Self.dragLog.notice("drag ready: \(file.lastPathComponent, privacy: .public)")
+                Self.dragLog.debug("drag ready")
                 return Self.fileDragProvider(file)
             } catch {
-                Self.dragLog.error("drag failed: \(error.localizedDescription, privacy: .public)")
+                Self.dragLog.error("drag failed: \(error.localizedDescription, privacy: .private)")
                 if handlePasswordError(error, archive: url, retry: {}) { return nil }
                 show(error)
                 return nil
@@ -902,13 +910,20 @@ final class BrowserModel: ObservableObject {
 
     nonisolated static func extractForDrag(archive: URL, id: String, name: String, inner: String,
                                            password: String?) throws -> URL {
+        guard isCleanPath(id), !name.isEmpty, name != ".", name != "..", !name.contains("/") else {
+            throw ArchiveError.read(L("“%@” normal bir dosya değil (ör. bağlantı); güvenlik nedeniyle açılmadı.", name))
+        }
         let tmp = viewFolder.appendingPathComponent("drag-" + UUID().uuidString, isDirectory: true)
         _ = try ArchiveEngine.extract(archive, to: tmp, only: [id], stripPrefix: inner, password: password,
                                       overwrite: .overwrite, progress: { _, _ in }, cancel: CancelToken())
         let out = tmp.appendingPathComponent(name)
         // Yalnızca normal dosya ya da klasör verilir; sembolik bağlantı verilmez.
+        // Verilen yol, bu sürüklemenin geçici klasörünün doğrudan içinde olmalı.
+        let realTmp = (tmp.path as NSString).resolvingSymlinksInPath
+        let realOut = (out.path as NSString).resolvingSymlinksInPath
         var st = stat()
-        guard lstat(out.path, &st) == 0,
+        guard (realOut as NSString).deletingLastPathComponent == realTmp,
+              lstat(out.path, &st) == 0,
               (st.st_mode & S_IFMT) == S_IFREG || (st.st_mode & S_IFMT) == S_IFDIR else {
             throw ArchiveError.read(L("“%@” normal bir dosya değil (ör. bağlantı); güvenlik nedeniyle açılmadı.", name))
         }
@@ -1018,7 +1033,7 @@ final class BrowserModel: ObservableObject {
                 self.summary = ArchiveSummary(
                     url: url, formatName: l.formatName,
                     fileCount: l.entries.filter { !$0.isDirectory }.count, folderCount: folders.count,
-                    totalSize: l.entries.reduce(0) { $0 + $1.size }, archiveSize: size, encrypted: l.hasEncrypted)
+                    totalSize: l.entries.reduce(0) { satAdd($0, $1.size) }, archiveSize: size, encrypted: l.hasEncrypted)
             case .failure(let error):
                 self.show(error)
             }

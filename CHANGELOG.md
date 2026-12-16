@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1
+
+- Security: dragging a crafted ".." item out of an archive can no longer hand Finder files from outside it.
+- Splitting an archive never overwrites or deletes existing `.001`, `.002`… files.
+- Archives that claim impossible file sizes no longer crash the app or the Quick Look preview.
+- A saved Keychain password is no longer deleted silently when it fails, and adding files to an
+  unencrypted archive no longer encrypts it with an old saved password.
+- Dragged items are refreshed when the archive changes; file names are no longer written to the system log.
+
 ## 1.2.0 — UnpackFox
 
 - **New name: UnpackFox** (formerly Kesto) and a new fox icon. The old GitHub address redirects here.

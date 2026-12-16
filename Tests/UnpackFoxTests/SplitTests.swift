@@ -120,4 +120,38 @@ final class SplitTests: XCTestCase {
         try? FileManager.default.removeItem(at: folder.deletingLastPathComponent())
         try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
     }
+
+    // Denetim 3: bulgu 1 — ".." adlı öğe sürüklenince geçici klasörün dışı verilmemeli
+    func testDragRejectsDotDotItems() throws {
+        let fx = Bundle.module.url(forResource: "Fixtures", withExtension: nil)!
+        for (file, id, name, inner) in [("dots.tar", "a/..", "..", "a"), ("rootdotdot.tar", "..", "..", "")] {
+            XCTAssertThrowsError(try BrowserModel.extractForDrag(archive: fx.appendingPathComponent(file), id: id,
+                                                                 name: name, inner: inner, password: nil), file)
+        }
+        XCTAssertFalse(BrowserModel.isCleanPath("a/../b"))
+        XCTAssertFalse(BrowserModel.isCleanPath("./x"))
+        XCTAssertTrue(BrowserModel.isCleanPath("a/b.txt"))
+    }
+
+    // Denetim 3: bulgu 2 — bölme, var olan parçaların üzerine yazmamalı ve onları silmemeli
+    func testSplitNeverTouchesExistingParts() throws {
+        let src = dir.appendingPathComponent("x.bin")
+        try Data(repeating: 7, count: 3_000_000).write(to: src)
+        let mine = URL(fileURLWithPath: src.path + ".002")
+        try Data("kullanicinin dosyasi".utf8).write(to: mine)
+        XCTAssertEqual(ArchiveEngine.existingNumberedParts(of: src).map(\.lastPathComponent), ["x.bin.002"])
+        XCTAssertThrowsError(try ArchiveEngine.split(src, partSize: 1_000_000, cancel: CancelToken()))
+        XCTAssertEqual(try String(contentsOf: mine, encoding: .utf8), "kullanicinin dosyasi")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: src.path), "asıl dosya kalmalı")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: src.path + ".001"), "yarım kalan parça silinmeli")
+    }
+
+    // Denetim 3: bulgu 3 — sahte dev boyutlar taşma ile çökertmemeli
+    func testHugeFakeSizesDoNotOverflow() throws {
+        let fx = Bundle.module.url(forResource: "Fixtures", withExtension: nil)!
+        let l = try ArchiveEngine.list(fx.appendingPathComponent("bigsize.zip"), password: nil)
+        XCTAssertFalse(l.entries.isEmpty)
+        XCTAssertTrue(l.entries.allSatisfy { $0.size <= 1 << 40 })
+        XCTAssertEqual(satAdd(.max, 1), .max)
+    }
 }

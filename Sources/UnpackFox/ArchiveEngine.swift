@@ -3,6 +3,14 @@ import CArchive
 
 // MARK: - Veri tipleri
 
+/// Arşivin bildirdiği boyut sahte olabilir (ör. Zip64 ile Int64.max): toplamlar taşmasın diye sınırlanır.
+func clampSize(_ s: Int64) -> Int64 { min(max(s, 0), 1 << 40) }
+
+/// Taşmayan toplama: sınırı aşarsa Int64.max'ta durur.
+func satAdd(_ a: Int64, _ b: Int64) -> Int64 {
+    let (r, o) = a.addingReportingOverflow(b); return o ? .max : r
+}
+
 struct ArchiveEntry: Hashable, Sendable {
     let path: String          // "klasor/dosya.txt" (baştaki ./ ve sondaki / yok)
     let size: Int64
@@ -257,6 +265,16 @@ enum ArchiveEngine {
         return [url]
     }
 
+    /// "ad.001", "ad.002"… biçiminde zaten var olan parçalar (bölmeden önce denetlenir).
+    static func existingNumberedParts(of url: URL) -> [URL] {
+        let dir = url.deletingLastPathComponent(), base = url.lastPathComponent
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
+        return names.filter { n in
+            guard n.hasPrefix(base + "."), n.count == base.count + 4 else { return false }
+            return n.suffix(3).allSatisfy(\.isNumber)
+        }.sorted().map { dir.appendingPathComponent($0) }
+    }
+
     /// Bir arşivi "ad.7z.001, ad.7z.002…" parçalarına böler ve asıl dosyayı siler.
     /// Arşiv tek parçaya sığıyorsa dokunulmaz. 7-Zip, WinRAR ve The Unarchiver bu parçaları açabilir.
     static func split(_ url: URL, partSize: Int64, cancel: CancelToken) throws -> [URL] {
@@ -272,11 +290,15 @@ enum ArchiveEngine {
             var index = 1
             while true {
                 let part = URL(fileURLWithPath: url.path + String(format: ".%03d", index))
-                guard fm.createFile(atPath: part.path, contents: nil),
-                      let out = FileHandle(forWritingAtPath: part.path) else {
-                    throw ArchiveError.write(part.lastPathComponent)
+                // O_EXCL: var olan bir dosyanın (ör. kullanıcının başka bir .002'si) üzerine asla yazılmaz.
+                let fd = open(part.path, O_WRONLY | O_CREAT | O_EXCL, 0o644)
+                guard fd >= 0 else {
+                    throw ArchiveError.write(errno == EEXIST
+                        ? L("“%@” zaten var. Başka bir arşiv adı seçin.", part.lastPathComponent)
+                        : part.lastPathComponent)
                 }
-                parts.append(part)
+                parts.append(part)   // yalnızca bu çağrının oluşturduğu parçalar listelenir (hata olursa silinir)
+                let out = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
                 var written: Int64 = 0
                 var eof = false
                 while written < partSize {
@@ -397,7 +419,7 @@ enum ArchiveEngine {
         let mtime = archive_entry_mtime(e)
         return ArchiveEntry(
             path: entryPath(e),
-            size: archive_entry_size_is_set(e) != 0 ? archive_entry_size(e) : 0,
+            size: archive_entry_size_is_set(e) != 0 ? clampSize(archive_entry_size(e)) : 0,
             modified: mtime > 0 ? Date(timeIntervalSince1970: TimeInterval(mtime)) : nil,
             isDirectory: type == mode_t(UNPACKFOX_AE_IFDIR),
             isSymlink: type == mode_t(UNPACKFOX_AE_IFLNK),
@@ -826,7 +848,7 @@ enum ArchiveEngine {
         }
 
         let replaced = Set(add.map(\.archivePath))
-        var total: Int64 = add.reduce(0) { $0 + $1.size }
+        var total: Int64 = add.reduce(0) { satAdd($0, $1.size) }
         if let existing {
             let oldEntries = try list(existing, password: existingPassword).entries
             func dropped(_ p: String) -> Bool { matches(p, remove) || replaced.contains(p) }
@@ -834,7 +856,7 @@ enum ArchiveEngine {
             if let broken = oldEntries.first(where: { !dropped($0.path) && ($0.hardlinkTarget.map(dropped) ?? false) }) {
                 throw ArchiveError.unsupported(L("“%@” başka bir dosyaya bağlı (hard link). Bağlantının hedefi silinemez veya değiştirilemez.", broken.path))
             }
-            total += oldEntries.filter { !dropped($0.path) }.reduce(0) { $0 + $1.size }
+            total = satAdd(total, oldEntries.filter { !dropped($0.path) }.reduce(0) { satAdd($0, $1.size) })
         }
         var done: Int64 = 0
         var lastReport = Date.distantPast

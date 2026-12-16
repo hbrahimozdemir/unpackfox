@@ -44,8 +44,8 @@ final class PreviewProvider: QLPreviewProvider, QLPreviewingController {
             let isDir = archive_entry_filetype(entry) == 0o040000 || path.hasSuffix("/")
             if path.hasSuffix("/") { path.removeLast() }
             if path.isEmpty { continue }
-            let size = archive_entry_size(entry)
-            if !isDir { total += 1; bytes += size }
+            let size = min(max(archive_entry_size(entry), 0), 1 << 40)   // sahte boyutlar taşma yapmasın
+            if !isDir { total += 1; bytes = bytes.addingReportingOverflow(size).overflow ? .max : bytes + size }
             if rows.count < maxRows {
                 rows.append(Row(path: path, size: size, isDir: isDir, encrypted: archive_entry_is_encrypted(entry) != 0))
             }

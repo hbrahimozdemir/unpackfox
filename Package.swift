@@ -32,5 +32,6 @@ let package = Package(
 )
 
 package.targets.append(
-    .testTarget(name: "UnpackFoxTests", dependencies: ["UnpackFox"], path: "Tests/UnpackFoxTests")
+    .testTarget(name: "UnpackFoxTests", dependencies: ["UnpackFox"], path: "Tests/UnpackFoxTests",
+                resources: [.copy("Fixtures")])
 )
